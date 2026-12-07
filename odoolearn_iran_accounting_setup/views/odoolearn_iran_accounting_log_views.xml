@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List View: OdooLearn Iran Accounting Log -->
+    <record id="view_odoolearn_iran_accounting_log_list" model="ir.ui.view">
+        <field name="name">odoolearn.iran.accounting.log.list</field>
+        <field name="model">odoolearn.iran.accounting.log</field>
+        <field name="arch" type="xml">
+            <list string="لاگ‌های اجرای پیکربندی حسابداری ایران" create="false" edit="false">
+                <field name="execution_date"/>
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="user_id"/>
+                <field name="action_type"/>
+                <field name="accounts_created_count"/>
+                <field name="accounts_reused_count"/>
+                <field name="journals_created_count"/>
+                <field name="taxes_created_count"/>
+                <field name="state" widget="badge" decoration-success="state == 'success'" decoration-warning="state == 'warning'" decoration-danger="state == 'failed'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Form View: OdooLearn Iran Accounting Log -->
+    <record id="view_odoolearn_iran_accounting_log_form" model="ir.ui.view">
+        <field name="name">odoolearn.iran.accounting.log.form</field>
+        <field name="model">odoolearn.iran.accounting.log</field>
+        <field name="arch" type="xml">
+            <form string="گزارش جزئیات لاگ پیکربندی" create="false" edit="false">
+                <header>
+                    <field name="state" widget="statusbar" statusbar_visible="success,warning,failed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name" string="عنوان عملیات"/>
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group string="اطلاعات اجرا">
+                            <field name="execution_date"/>
+                            <field name="user_id"/>
+                            <field name="company_id"/>
+                            <field name="action_type"/>
+                        </group>
+                        <group string="آمار رکوردهای عملیات">
+                            <field name="accounts_created_count"/>
+                            <field name="accounts_reused_count"/>
+                            <field name="journals_created_count"/>
+                            <field name="taxes_created_count"/>
+                            <field name="fiscal_positions_created_count"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="خلاصه عملیات" name="summary">
+                            <field name="summary" widget="text"/>
+                        </page>
+                        <page string="گزارش تفصیلی وقایع" name="details">
+                            <field name="details" widget="html"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Search View: OdooLearn Iran Accounting Log -->
+    <record id="view_odoolearn_iran_accounting_log_search" model="ir.ui.view">
+        <field name="name">odoolearn.iran.accounting.log.search</field>
+        <field name="model">odoolearn.iran.accounting.log</field>
+        <field name="arch" type="xml">
+            <search string="جستجوی لاگ‌ها">
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="user_id"/>
+                <filter string="موفق" name="filter_success" domain="[('state', '=', 'success')]"/>
+                <filter string="همراه با هشدار / خطا" name="filter_warning" domain="[('state', 'in', ('warning', 'failed'))]"/>
+                <separator/>
+                <group>
+                    <filter string="شرکت" name="group_company" domain="" context="{'group_by': 'company_id'}"/>
+                    <filter string="کاربر" name="group_user" domain="" context="{'group_by': 'user_id'}"/>
+                    <filter string="وضعیت" name="group_state" domain="" context="{'group_by': 'state'}"/>
+                    <filter string="تاریخ" name="group_date" domain="" context="{'group_by': 'execution_date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

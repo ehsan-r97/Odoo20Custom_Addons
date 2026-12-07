@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OdooLearn AI Integration | ماژول هوش مصنوعی اودولرن</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <style>
+        :root {
+            --primary-color: #714B67;
+            --secondary-color: #017E84;
+            --accent-gradient: linear-gradient(135deg, #714B67 0%, #017E84 100%);
+            --avalai-color: #0284c7;
+            --gapgpt-color: #7c3aed;
+        }
+        body {
+            font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.8;
+        }
+        .hero-banner {
+            background: var(--accent-gradient);
+            color: white;
+            padding: 50px 20px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 25px rgba(113, 75, 103, 0.2);
+        }
+        .badge-tag {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 13px;
+            margin: 4px;
+            display: inline-block;
+        }
+        .feature-card {
+            background: white;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+            padding: 24px;
+            margin-bottom: 24px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px -2px rgba(0, 0, 0, 0.08);
+            border-color: #cbd5e1;
+        }
+        .provider-card-avalai {
+            border-top: 5px solid var(--avalai-color);
+        }
+        .provider-card-gapgpt {
+            border-top: 5px solid var(--gapgpt-color);
+        }
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 16px;
+        }
+        .step-badge {
+            width: 32px;
+            height: 32px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        .table-custom th {
+            background-color: #f1f5f9;
+            color: #334155;
+        }
+        .code-box {
+            background: #1e293b;
+            color: #38bdf8;
+            padding: 12px 18px;
+            border-radius: 8px;
+            direction: ltr;
+            text-align: left;
+            font-family: monospace;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body class="p-3 p-md-5">
+
+<div class="container-fluid" style="max-width: 1100px;">
+
+    <!-- Hero Banner -->
+    <div class="hero-banner text-center">
+        <h1 class="display-6 fw-bold mb-3">ماژول اتصال هوش مصنوعی اودولرن برای اودو ۲۰</h1>
+        <p class="lead mb-4">اتصال بدون تحریم به AvalAI و GapGPT با پشتیبانی کامل راست‌چین (RTL) و تحلیل فروش شمسی</p>
+        <div class="d-flex flex-wrap justify-content-center">
+            <span class="badge-tag">نسخه ۲۰.۰ اودو</span>
+            <span class="badge-tag">پشتیبانی همزمان AvalAI و GapGPT</span>
+            <span class="badge-tag">مدل‌های DeepSeek Chat &amp; Reasoner</span>
+            <span class="badge-tag">راست‌چین کامل چت و چتر</span>
+            <span class="badge-tag">گزارش‌گیری دقیق ماه‌های شمسی</span>
+            <span class="badge-tag">توسعه‌یافته توسط سینا محمدی (odoolearn.ir)</span>
+        </div>
+    </div>
+
+    <!-- Provider Highlights -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="feature-card provider-card-avalai">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="fw-bold mb-0" style="color: var(--avalai-color);">پشتیبانی از AvalAI (اول آی‌آی)</h4>
+                    <span class="badge bg-primary">avalai.ir</span>
+                </div>
+                <p class="text-muted">
+                    دسترسی پرسرعت و پایدار به پرچمداران هوش مصنوعی جهان بدون فیلترشکن. پشتیبانی از مدل‌های اختصاصی DeepSeek، GPT-4o و Gemini با امکان شارژ ریالی حساب.
+                </p>
+                <div class="code-box mb-2">Endpoint: https://api.avalai.ir/v1</div>
+                <small class="text-secondary">دریافت API Key: <a href="https://chat.avalai.ir/platform/api-keys" target="_blank">chat.avalai.ir/platform/api-keys</a></small>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="feature-card provider-card-gapgpt">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="fw-bold mb-0" style="color: var(--gapgpt-color);">پشتیبانی از GapGPT (گپ‌جی‌پی‌تی)</h4>
+                    <span class="badge bg-purple" style="background-color: var(--gapgpt-color); color: #fff;">gapgpt.app</span>
+                </div>
+                <p class="text-muted">
+                    اتصال سریع به پلتفرم ابری GapGPT با پایداری فوق‌العاده بالا و کمترین تأخیر در پاسخگویی. سازگار با فرمت استاندارد OpenAI Chat Completions.
+                </p>
+                <div class="code-box mb-2">Endpoint: https://api.gapgpt.app/v1</div>
+                <small class="text-secondary">دریافت API Key: <a href="https://gapgpt.app" target="_blank">gapgpt.app</a></small>
+            </div>
+        </div>
+    </div>
+
+    <!-- Key Features Section -->
+    <div class="feature-card mb-4">
+        <h3 class="fw-bold mb-4 border-bottom pb-3">قابلیت‌های برجسته ماژول</h3>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="p-3 bg-light rounded-3 h-100">
+                    <h5 class="fw-bold text-primary">۱. انتخاب آسان سرویس‌دهنده</h5>
+                    <p class="text-muted small">در بخش تنظیمات عمومی اودو، با یک کلیک بین AvalAI، GapGPT یا سرور سفارشی سوئیچ کرده و کلیدهای مربوطه را مدیریت کنید.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="p-3 bg-light rounded-3 h-100">
+                    <h5 class="fw-bold text-success">۲. راست‌چین کامل (RTL)</h5>
+                    <p class="text-muted small">نمایش کاملاً استاندارد و زیبای متون فارسی در پنجره چت (Discuss)، چتر (Chatter) و دستیار هوشمند با حفظ چپ‌چین برای کدهای برنامه.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="p-3 bg-light rounded-3 h-100">
+                    <h5 class="fw-bold text-info">۳. تحلیل فروش شمسی بدون توهم</h5>
+                    <p class="text-muted small">ابزار هوشمند دریافت جمع فروش، مالیات، مرجوعی‌ها و کالاهای پرفروش برای ماه‌های شمسی (فروردین تا اسفند) مستقیم از دیتابیس.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="p-3 bg-light rounded-3 h-100">
+                    <h5 class="fw-bold text-warning">۴. مدل‌های به‌صرفه DeepSeek</h5>
+                    <p class="text-muted small">کاهش بیش از ۸۰ درصدی هزینه‌های توکن با مدل‌های پرقدرت deepseek-chat و مدل استدلالی deepseek-reasoner.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="p-3 bg-light rounded-3 h-100">
+                    <h5 class="fw-bold text-danger">۵. مدیریت خطاهای فارسی</h5>
+                    <p class="text-muted small">ترجمه و راهنمایی شفاف تمام خطاهای شبکه، اتمام موجودی، نامعتبر بودن کلید و بار سرور به زبان فارسی با نشانی شارژ حساب.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="p-3 bg-light rounded-3 h-100">
+                    <h5 class="fw-bold text-secondary">۶. دکمه تست ارتباط در تنظیمات</h5>
+                    <p class="text-muted small">راستی‌آزمایی درجا و تست آنی صحت کلید و پاسخگویی مدل هوش مصنوعی در همان صفحه تنظیمات بدون نیاز به باز کردن چت.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step by Step Setup Guide -->
+    <div class="feature-card mb-4">
+        <h3 class="fw-bold mb-4 border-bottom pb-3">راهنمای راه‌اندازی و استفاده گام‌به‌گام</h3>
+
+        <div class="mb-4">
+            <h5 class="fw-bold"><span class="step-badge">۱</span> نصب ماژول</h5>
+            <p class="text-muted ms-4">
+                ماژول را در پوشه افزونه‌های اختصاصی (custom_addons) قرار داده، لیست برنامه‌ها را به‌روزرسانی (Update Apps List) کرده و ماژول <b>OdooLearn AI Integration</b> را نصب فرمایید.
+            </p>
+        </div>
+
+        <div class="mb-4">
+            <h5 class="fw-bold"><span class="step-badge">۲</span> رفتن به تنظیمات</h5>
+            <p class="text-muted ms-4">
+                به منوی <b>تنظیمات ‣ تنظیمات عمومی ‣ اتصال هوش مصنوعی اودولرن</b> مراجعه کنید.
+            </p>
+        </div>
+
+        <div class="mb-4">
+            <h5 class="fw-bold"><span class="step-badge">۳</span> انتخاب ارائه‌دهنده و ثبت کلید API</h5>
+            <p class="text-muted ms-4">
+                گزینه <b>AvalAI</b> یا <b>GapGPT</b> را انتخاب نموده، کلید دسترسی دریافتی از پنل مربوطه را جای‌گذاری فرمایید و مدل پیشنهادی (مثل DeepSeek Chat یا GPT-4o Mini) را انتخاب کنید.
+            </p>
+        </div>
+
+        <div class="mb-4">
+            <h5 class="fw-bold"><span class="step-badge">۴</span> تست ارتباط و ذخیره</h5>
+            <p class="text-muted ms-4">
+                روی دکمه <b>تست و راستی‌آزمایی ارتباط با هوش مصنوعی</b> کلیک کنید تا از اتصال سالم و دریافت پاسخ اطمینان حاصل شود؛ سپس دکمه <b>ذخیره</b> را بزنید.
+            </p>
+        </div>
+    </div>
+
+    <!-- Supported Models Table -->
+    <div class="feature-card mb-4">
+        <h4 class="fw-bold mb-3">مدل‌های پیشنهادی و موارد استفاده</h4>
+        <div class="table-responsive">
+            <table class="table table-bordered table-custom">
+                <thead>
+                    <tr>
+                        <th>شناسه مدل (Model ID)</th>
+                        <th>دسته‌بندی</th>
+                        <th>کاربرد بهینه در اودو</th>
+                        <th>ارائه‌دهنده</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><b>deepseek-chat</b></td>
+                        <td>مکالمه و پردازش سریع</td>
+                        <td>چت روزمره، پاسخ‌دهی به کاربران، پشتیبانی فارسی، کم‌هزینه‌ترین</td>
+                        <td>AvalAI / GapGPT</td>
+                    </tr>
+                    <tr>
+                        <td><b>deepseek-reasoner</b></td>
+                        <td>استدلال عمیق و تفکر گام‌به‌گام</td>
+                        <td>تحلیل حسابداری پیچیده، حل مسائل منطقی، گزارش‌های خاص</td>
+                        <td>AvalAI / GapGPT</td>
+                    </tr>
+                    <tr>
+                        <td><b>gpt-4o-mini</b></td>
+                        <td>سریع و سبک OpenAI</td>
+                        <td>پاسخ‌های خلاصه در چتر، اجرای توابع و ابزارهای سیستم</td>
+                        <td>AvalAI / GapGPT</td>
+                    </tr>
+                    <tr>
+                        <td><b>gpt-4o</b></td>
+                        <td>پرچمدار چندوجهی</td>
+                        <td>تحلیل متون و اسناد سنگین، وظایف پیچیده هوش مصنوعی</td>
+                        <td>AvalAI / GapGPT</td>
+                    </tr>
+                    <tr>
+                        <td><b>gemini-2.5-flash</b></td>
+                        <td>سرعت بالا گوگل</td>
+                        <td>پاسخ‌دهی آنی و ترجمه سریع میان فارسی و سایر زبان‌ها</td>
+                        <td>AvalAI / GapGPT</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Developer & Support Info -->
+    <div class="feature-card text-center py-4">
+        <h5 class="fw-bold mb-2">توسعه و پشتیبانی: سینا محمدی (مجموعه اودولرن)</h5>
+        <p class="text-muted mb-3">مرجع آموزش تخصصی، ماژول‌های بومی‌سازی و استقرار اودو در ایران</p>
+        <div>
+            <a href="https://odoolearn.ir" target="_blank" class="btn btn-outline-primary px-4 fw-bold">
+                🌐 مشاهده سایت odoolearn.ir
+            </a>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

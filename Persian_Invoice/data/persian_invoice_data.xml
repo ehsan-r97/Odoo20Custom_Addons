@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="profile_corporate_classic" model="persian.invoice.profile">
+            <field name="name">شخص حقوقی و شرکتی (کلاسیک رسمی)</field>
+            <field name="sequence">1</field>
+            <field name="company_id" eval="False"/>
+            <field name="profile_type">corporate</field>
+            <field name="is_default" eval="True"/>
+            <field name="invoice_template">classic</field>
+            <field name="quotation_template">classic</field>
+            <field name="font_family">BYekan</field>
+        </record>
+
+        <record id="profile_individual_modern" model="persian.invoice.profile">
+            <field name="name">شخص حقیقی (مدرن)</field>
+            <field name="sequence">2</field>
+            <field name="company_id" eval="False"/>
+            <field name="profile_type">individual</field>
+            <field name="invoice_template">modern</field>
+            <field name="quotation_template">modern</field>
+            <field name="font_family">BYekan</field>
+            <field name="show_buyer_tax_info" eval="True"/>
+        </record>
+
+        <record id="profile_retail" model="persian.invoice.profile">
+            <field name="name">فروشگاهی و خرده‌فروشی (Retail)</field>
+            <field name="sequence">3</field>
+            <field name="company_id" eval="False"/>
+            <field name="profile_type">retail</field>
+            <field name="invoice_template">retail</field>
+            <field name="quotation_template">retail</field>
+            <field name="font_family">BYekan</field>
+            <field name="is_informal" eval="True"/>
+            <field name="col_tax" eval="False"/>
+            <field name="col_after_discount" eval="False"/>
+        </record>
+
+        <record id="profile_service" model="persian.invoice.profile">
+            <field name="name">شرکت خدماتی و پیمانکاری (Service)</field>
+            <field name="sequence">4</field>
+            <field name="company_id" eval="False"/>
+            <field name="profile_type">service</field>
+            <field name="invoice_template">service</field>
+            <field name="quotation_template">service</field>
+            <field name="font_family">BNazanin</field>
+            <field name="label_seller">مجری</field>
+            <field name="label_buyer">کارفرما</field>
+            <field name="label_item_desc">شرح خدمات</field>
+            <field name="show_bank_info" eval="True"/>
+        </record>
+
+        <record id="profile_manufacturing" model="persian.invoice.profile">
+            <field name="name">تولیدی و صنعتی (کد کالا + QR)</field>
+            <field name="sequence">5</field>
+            <field name="company_id" eval="False"/>
+            <field name="profile_type">manufacturing</field>
+            <field name="invoice_template">modern</field>
+            <field name="quotation_template">classic</field>
+            <field name="font_family">BYekan</field>
+            <field name="col_code" eval="True"/>
+            <field name="show_qr_code" eval="True"/>
+        </record>
+
+        <record id="profile_contracting" model="persian.invoice.profile">
+            <field name="name">پیمانکاری رسمی</field>
+            <field name="sequence">6</field>
+            <field name="company_id" eval="False"/>
+            <field name="profile_type">contracting</field>
+            <field name="invoice_template">service</field>
+            <field name="quotation_template">service</field>
+            <field name="font_family">BNazanin</field>
+            <field name="label_seller">پیمانکار</field>
+            <field name="label_buyer">کارفرما</field>
+            <field name="label_payable">خالص پرداختنی</field>
+            <field name="show_bank_info" eval="True"/>
+        </record>
+    </data>
+</odoo>

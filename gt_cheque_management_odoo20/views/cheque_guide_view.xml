@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- نمای فرم راهنمای جامع و داشبورد آموزش چک -->
+    <record id="cheque_guide_view_form" model="ir.ui.view">
+        <field name="name">cheque.guide.form</field>
+        <field name="model">cheque.guide</field>
+        <field name="arch" type="xml">
+            <form string="راهنمای جامع و داشبورد مدیریت چک" create="0" delete="0" edit="0">
+                <sheet>
+                    <!-- هدر خوش‌آمدگویی و معرفی -->
+                    <div class="row align-items-center mb-4 p-3 rounded" style="background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: white;">
+                        <div class="col-md-9">
+                            <h2 class="fw-bold mb-1">سامانه جامع مدیریت چک و اسناد تجاری (اودو ۲۰)</h2>
+                            <p class="mb-0 fs-6 opacity-75">
+                                راهنمای جامع کاربری، ماتریس صدور اسناد حسابداری دوبل، بومی‌سازی صیادی و سوالات متداول (FAQ)
+                            </p>
+                        </div>
+                        <div class="col-md-3 text-start">
+                            <button name="action_open_reports" type="object" string="گزارش جامع چاپی (PDF)" class="btn btn-light fw-bold shadow-sm"/>
+                        </div>
+                    </div>
+
+                    <!-- کارت‌های آماری و دسترسی سریع -->
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-3">
+                            <div class="card shadow-sm border-0 bg-primary text-white p-3 rounded text-center">
+                                <h6 class="text-uppercase mb-1 opacity-75">چک‌های دریافتی</h6>
+                                <h2 class="fw-bold mb-2"><field name="incoming_count" readonly="1"/></h2>
+                                <button name="action_open_incoming_cheques" type="object" string="مشاهده لیست دریافتی" class="btn btn-sm btn-light text-primary fw-bold w-100"/>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card shadow-sm border-0 bg-secondary text-white p-3 rounded text-center">
+                                <h6 class="text-uppercase mb-1 opacity-75">چک‌های پرداختی</h6>
+                                <h2 class="fw-bold mb-2"><field name="outgoing_count" readonly="1"/></h2>
+                                <button name="action_open_outgoing_cheques" type="object" string="مشاهده لیست پرداختی" class="btn btn-sm btn-light text-secondary fw-bold w-100"/>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card shadow-sm border-0 bg-warning text-dark p-3 rounded text-center">
+                                <h6 class="text-uppercase mb-1 opacity-75">در جریان وصول (نزد بانک)</h6>
+                                <h2 class="fw-bold mb-2"><field name="deposit_count" readonly="1"/></h2>
+                                <span class="badge bg-light text-dark">منتظر موعد سررسید</span>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="card shadow-sm border-0 bg-danger text-white p-3 rounded text-center">
+                                <h6 class="text-uppercase mb-1 opacity-75">سررسید گذشته (معوق)</h6>
+                                <h2 class="fw-bold mb-2"><field name="overdue_count" readonly="1"/></h2>
+                                <button name="action_open_overdue_cheques" type="object" string="پیگیری و اقدام فوری" class="btn btn-sm btn-light text-danger fw-bold w-100"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- تب‌های آموزشی، ماتریس اسناد و سوالات متداول -->
+                    <notebook>
+                        <!-- تب ۱: چرخه گام‌به‌گام گردش چک -->
+                        <page string="چرخه گام‌به‌گام گردش چک" name="workflow_cycle">
+                            <div class="p-2">
+                                <h4 class="text-primary fw-bold mb-3 border-bottom pb-2">چرخه عمر چک‌های دریافتی از مشتریان</h4>
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-4">
+                                        <div class="card h-100 border-primary shadow-sm p-3">
+                                            <h5 class="fw-bold text-primary">۱. دریافت و ثبت اولیه چک</h5>
+                                            <p class="text-muted small">
+                                                چک از مشتری دریافت شده و در گاوصندوق شرکت قرار می‌گیرد. با ثبت این گام، فوراً مانده بدهی مشتری کاهش یافته و حساب اسناد دریافتنی نزد صندوق بدهکار می‌شود.
+                                            </p>
+                                            <span class="badge bg-primary">بدهکار: اسناد دریافتنی صندوق</span>
+                                            <span class="badge bg-light text-dark mt-1">بستانکار: حساب بدهکاران تجاری مشتری</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="card h-100 border-info shadow-sm p-3">
+                                            <h5 class="fw-bold text-info">۲. واگذاری به بانک (خواباندن به حساب)</h5>
+                                            <p class="text-muted small">
+                                                چک به شعبه بانک تحویل داده می‌شود تا در موعد سررسید وصول گردد. چک از صندوق خارج و در جریان وصول نزد بانک قرار می‌گیرد (بانک هنوز شارژ نمی‌شود).
+                                            </p>
+                                            <span class="badge bg-info">بدهکار: اسناد در جریان وصول بانک</span>
+                                            <span class="badge bg-light text-dark mt-1">بستانکار: اسناد دریافتنی صندوق</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="card h-100 border-success shadow-sm p-3">
+                                            <h5 class="fw-bold text-success">۳. وصول و نقد شدن قطعی</h5>
+                                            <p class="text-muted small">
+                                                وجه چک توسط بانک وصول و به حساب جاری شرکت واریز می‌گردد. در این لحظه موجودی بانک افزایش می‌یابد و حساب اسناد واسط تسویه می‌شود.
+                                            </p>
+                                            <span class="badge bg-success">بدهکار: حساب جاری بانک (۱ سطر)</span>
+                                            <span class="badge bg-light text-dark mt-1">بستانکار: اسناد در جریان وصول</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="card h-100 border-secondary shadow-sm p-3">
+                                            <h5 class="fw-bold text-secondary">۴. واگذاری به شخص ثالث (خرج چک)</h5>
+                                            <p class="text-muted small">
+                                                چک دریافتی ظهرنویسی شده و بابت خرید یا تسویه حساب به تامین‌کننده دیگر واگذار می‌شود. بدهی ما به تامین‌کننده جدید کسر می‌گردد.
+                                            </p>
+                                            <span class="badge bg-secondary">بدهکار: بستانکاران تجاری (تامین‌کننده)</span>
+                                            <span class="badge bg-light text-dark mt-1">بستانکار: اسناد دریافتنی شرکت</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="card h-100 border-danger shadow-sm p-3">
+                                            <h5 class="fw-bold text-danger">۵. برگشت چک (نکول و واخواست)</h5>
+                                            <p class="text-muted small">
+                                                در صورت عدم موجودی، چک برگشت زده می‌شود. سیستم به صورت خودکار سند معکوس صادر کرده و مشتری صادرکننده را مجدداً بدهکار می‌کند.
+                                            </p>
+                                            <span class="badge bg-danger">بدهکار: حساب دریافتنی مشتری</span>
+                                            <span class="badge bg-light text-dark mt-1">بستانکار: اسناد دریافتنی / در جریان وصول</span>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="card h-100 border-warning shadow-sm p-3">
+                                            <h5 class="fw-bold text-dark">۶. استرداد لاشه چک یا ابطال</h5>
+                                            <p class="text-muted small">
+                                                در صورت تعویض چک یا توافق طرفین، لاشه چک به مشتری عودت داده شده و وضعیت چک در سیستم به استرداد تغییر پیدا می‌کند.
+                                            </p>
+                                            <span class="badge bg-warning text-dark">ابطال یا عودت اسناد دوبل</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </page>
+
+                        <!-- تب ۲: ماتریس اسناد حسابداری دوبل -->
+                        <page string="ماتریس اسناد دوبل حسابداری" name="accounting_matrix">
+                            <div class="p-2 table-responsive">
+                                <h4 class="text-primary fw-bold mb-3 border-bottom pb-2">جدول استاندارد اسناد دوبل مالی در تمامی حالات</h4>
+                                <table class="table table-bordered table-striped text-center align-middle" style="font-size: 13px;">
+                                    <thead class="table-dark">
+                                        <tr>
+                                            <th>ردیف</th>
+                                            <th>مرحله گردش کار</th>
+                                            <th>نوع چک</th>
+                                            <th>طرف بدهکار (Dr)</th>
+                                            <th>طرف بستانکار (Cr)</th>
+                                            <th>تاثیر مالی</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>۱</td>
+                                            <td>ثبت اولیه چک دریافتی</td>
+                                            <td><span class="badge bg-primary">دریافتی</span></td>
+                                            <td class="fw-bold text-success">اسناد دریافتنی تجاری (نزد صندوق)</td>
+                                            <td class="text-danger">حساب دریافتنی مشتری (معین مشتری)</td>
+                                            <td>تسویه بدهی مشتری و ایجاد دارایی اسناد نزد شرکت</td>
+                                        </tr>
+                                        <tr>
+                                            <td>۲</td>
+                                            <td>خواباندن چک به حساب بانک</td>
+                                            <td><span class="badge bg-primary">دریافتی</span></td>
+                                            <td class="fw-bold text-success">اسناد در جریان وصول (نزد بانک)</td>
+                                            <td class="text-danger">اسناد دریافتنی تجاری (نزد صندوق)</td>
+                                            <td>انتقال مسئولیت چک از صندوق شرکت به شعبه بانک</td>
+                                        </tr>
+                                        <tr>
+                                            <td>۳</td>
+                                            <td>وصول و واریز چک دریافتی</td>
+                                            <td><span class="badge bg-primary">دریافتی</span></td>
+                                            <td class="fw-bold text-success">حساب جاری بانک اصلی (تنها ۱ سطر)</td>
+                                            <td class="text-danger">اسناد در جریان وصول (یا نزد صندوق)</td>
+                                            <td>افزایش موجودی نقد بانک و صفر شدن حساب واسط</td>
+                                        </tr>
+                                        <tr>
+                                            <td>۴</td>
+                                            <td>واگذاری و خرج چک به شخص ثالث</td>
+                                            <td><span class="badge bg-primary">دریافتی</span></td>
+                                            <td class="fw-bold text-success">حساب پرداختنی تامین‌کننده جدید</td>
+                                            <td class="text-danger">اسناد دریافتنی تجاری</td>
+                                            <td>تسویه بدهی شرکت به تامین‌کننده جدید از محل چک</td>
+                                        </tr>
+                                        <tr>
+                                            <td>۵</td>
+                                            <td>ثبت صدور چک پرداختی</td>
+                                            <td><span class="badge bg-secondary">پرداختی</span></td>
+                                            <td class="fw-bold text-success">حساب پرداختنی تامین‌کننده</td>
+                                            <td class="text-danger">اسناد پرداختنی تجاری (چک‌های صادره)</td>
+                                            <td>تسویه بدهی تامین‌کننده و ایجاد تعهد اسناد شرکت</td>
+                                        </tr>
+                                        <tr>
+                                            <td>۶</td>
+                                            <td>پاس شدن چک پرداختی از بانک</td>
+                                            <td><span class="badge bg-secondary">پرداختی</span></td>
+                                            <td class="fw-bold text-success">اسناد پرداختنی تجاری</td>
+                                            <td class="text-danger">حساب جاری بانک اصلی شرکت</td>
+                                            <td>کسر قطعی وجه از موجودی حساب بانکی شرکت</td>
+                                        </tr>
+                                        <tr>
+                                            <td>۷</td>
+                                            <td>برگشت چک دریافتی (واخواست)</td>
+                                            <td><span class="badge bg-primary">دریافتی</span></td>
+                                            <td class="fw-bold text-success">حساب دریافتنی مشتری</td>
+                                            <td class="text-danger">اسناد دریافتنی / در جریان وصول</td>
+                                            <td>بدهکار شدن مجدد مشتری بابت چک بی‌محل</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </page>
+
+                        <!-- تب ۳: سوالات متداول (FAQ) -->
+                        <page string="سوالات متداول (FAQ)" name="faq_section">
+                            <div class="p-2">
+                                <h4 class="text-primary fw-bold mb-3 border-bottom pb-2">پرسش‌ها و پاسخ‌های پرتکرار حسابداری چک</h4>
+                                
+                                <div class="accordion" id="chequeFaqAccordion">
+                                    <div class="card mb-3 shadow-sm border-0">
+                                        <div class="card-body">
+                                            <h5 class="fw-bold text-primary">سؤال ۱: تفاوت «حساب اسناد دریافتنی نزد صندوق» با «اسناد در جریان وصول» چیست؟</h5>
+                                            <p class="text-muted mb-0">
+                                                <strong>پاسخ:</strong> حساب «اسناد نزد صندوق» زمانی است که برگه چک در شرکت یا گاوصندوق فیزیکی شما قرار دارد. حساب «اسناد در جریان وصول» زمانی استفاده می‌شود که چک را چند روز قبل از سررسید به شعبه بانک تحویل می‌دهید تا بانک آن را در نوبت وصول قرار دهد. تفکیک این دو حساب باعث شفافیت در حسابرسی و کنترل فیزیکی برگه چک‌ها می‌گردد.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div class="card mb-3 shadow-sm border-0">
+                                        <div class="card-body">
+                                            <h5 class="fw-bold text-primary">سؤال ۲: چرا در مرحله خواباندن چک به حساب، مستقیماً حساب جاری بانک بدهکار نمی‌شود؟</h5>
+                                            <p class="text-muted mb-0">
+                                                <strong>پاسخ:</strong> طبق استانداردهای حسابداری، تا زمانی که چک وصول قطعی نشده باشد، وجهی به حساب بانک واریز نشده است و نباید موجودی بانک را افزایش داد. اگر بانک بدهکار شود، صورت‌حساب بانک با دفاتر مالی تطابق نخواهد داشت. به همین دلیل سیستم از حساب واسط «اسناد در جریان وصول» استفاده می‌کند.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div class="card mb-3 shadow-sm border-0">
+                                        <div class="card-body">
+                                            <h5 class="fw-bold text-primary">سؤال ۳: سامانه صیاد چگونه پشتیبانی می‌شود و چه کاربردی دارد؟</h5>
+                                            <p class="text-muted mb-0">
+                                                <strong>پاسخ:</strong> در این ماژول فیلد شناسه ۱۶ رقمی صیاد با پالایش خودکار اعداد فارسی، حذف فاصله‌ها و اعتبارسنجی دقیق طول ۱۶ رقم تعبیه شده است. همچنین وضعیت ثبت در سامانه صیاد، تایید توسط گیرنده و وضعیت استعلام جهت مدیریت ریسک در دسترس است.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div class="card mb-3 shadow-sm border-0">
+                                        <div class="card-body">
+                                            <h5 class="fw-bold text-primary">سؤال ۴: چگونه چک‌های سررسید گذشته (معوق) را پیگیری کنیم؟</h5>
+                                            <p class="text-muted mb-0">
+                                                <strong>پاسخ:</strong> ماژول به صورت خودکار چک‌هایی که تاریخ سررسید آن‌ها گذشته ولی هنوز تعیین تکلیف (وصول یا برگشت) نشده‌اند را با برچسب هشدار قرمز مشخص می‌کند. در نمای جستجو فیلتر «سررسید گذشته (معوق)» و «سررسید امروز» برای استخراج سریع تعبیه شده است.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- اکشن باز کردن راهنمای جامع -->
+    <record id="action_cheque_guide" model="ir.actions.server">
+        <field name="name">راهنمای جامع و سوالات متداول چک</field>
+        <field name="model_id" ref="model_cheque_guide"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_guide()</field>
+    </record>
+
+</odoo>

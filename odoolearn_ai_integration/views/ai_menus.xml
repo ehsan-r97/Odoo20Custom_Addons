@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- View: ai.agent list view -->
+    <record id="view_ai_agent_tree_odoolearn" model="ir.ui.view">
+        <field name="name">ai.agent.tree.odoolearn</field>
+        <field name="model">ai.agent</field>
+        <field name="arch" type="xml">
+            <list string="عامل‌های هوش مصنوعی">
+                <field name="sequence" widget="handle"/>
+                <field name="name" string="نام عامل هوشمند"/>
+                <field name="subtitle" string="توضیح کوتاه / سمت"/>
+                <field name="is_system_agent" string="عامل پیش‌فرض سیستم" widget="boolean_toggle"/>
+                <field name="active" string="وضعیت فعال" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- View: ai.agent form view -->
+    <record id="view_ai_agent_form_odoolearn" model="ir.ui.view">
+        <field name="name">ai.agent.form.odoolearn</field>
+        <field name="model">ai.agent</field>
+        <field name="arch" type="xml">
+            <form string="عامل هوش مصنوعی">
+                <sheet>
+                    <field name="image_128" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <label for="name" string="نام عامل هوشمند"/>
+                        <h1><field name="name" placeholder="مثال: کارشناس هوشمند مالی و فروش..."/></h1>
+                        <h3><field name="subtitle" placeholder="سمت یا نقش عامل هوشمند..."/></h3>
+                    </div>
+                    <group>
+                        <group string="اطلاعات هویتی و دسترسی">
+                            <field name="active" widget="boolean_toggle"/>
+                            <field name="is_system_agent" readonly="1"/>
+                            <field name="partner_id" readonly="1"/>
+                        </group>
+                        <group string="تنظیمات مدل زبانی">
+                            <field name="embedding_model"/>
+                            <field name="restrict_to_sources"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="دستورالعمل سیستمی و پرامپت (System Prompt)">
+                            <field name="system_prompt" placeholder="وظایف، نقش و نحوه تعامل این عامل را وارد نمایید..."/>
+                        </page>
+                        <page string="مهارت‌ها و ابزارها (Skills &amp; Tools)">
+                            <field name="skill_ids"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action: AI Agents List -->
+    <record id="action_odoolearn_ai_agents" model="ir.actions.act_window">
+        <field name="name">عامل‌ها و دستیاران هوش مصنوعی</field>
+        <field name="res_model">ai.agent</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_ai_agent_tree_odoolearn')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_ai_agent_form_odoolearn')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                تعریف و مدیریت عامل‌های هوشمند اودو ۲۰
+            </p>
+            <p>
+                می‌توانید عامل‌های هوشمند جدید با پرامپت‌ها و مهارت‌های دلخواه سازمانی اضافه کنید.
+            </p>
+        </field>
+    </record>
+
+    <!-- Action: AI Integration Settings -->
+    <record id="action_odoolearn_ai_settings" model="ir.actions.act_window">
+        <field name="name">تنظیمات اتصال هوش مصنوعی (AvalAI / GapGPT)</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'module': 'odoolearn_ai_integration'}</field>
+    </record>
+
+    <!-- Top-level Menu: هوش مصنوعی -->
+    <menuitem id="menu_odoolearn_ai_root"
+              name="هوش مصنوعی"
+              web_icon="odoolearn_ai_integration,static/description/icon.png"
+              sequence="15"
+              groups="base.group_user"/>
+
+    <!-- Category Menu: دستیاران و عامل‌ها -->
+    <menuitem id="menu_odoolearn_ai_agents_category"
+              name="عامل‌ها و دستیاران"
+              parent="menu_odoolearn_ai_root"
+              sequence="10"/>
+
+    <menuitem id="menu_odoolearn_ai_agents_list"
+              name="عامل‌های هوش مصنوعی (AI Agents)"
+              parent="menu_odoolearn_ai_agents_category"
+              action="action_odoolearn_ai_agents"
+              sequence="10"/>
+
+    <menuitem id="menu_odoolearn_ai_chat"
+              name="محیط چت و گفتگو (Discuss AI)"
+              parent="menu_odoolearn_ai_agents_category"
+              action="mail.action_discuss"
+              sequence="20"/>
+
+    <!-- Category Menu: پیکربندی -->
+    <menuitem id="menu_odoolearn_ai_config_category"
+              name="پیکربندی و درگاه‌ها"
+              parent="menu_odoolearn_ai_root"
+              sequence="20"
+              groups="base.group_system"/>
+
+    <menuitem id="menu_odoolearn_ai_config"
+              name="تنظیمات اتصال به سرویس‌ها و مدل‌ها"
+              parent="menu_odoolearn_ai_config_category"
+              action="action_odoolearn_ai_settings"
+              sequence="10"/>
+</odoo>

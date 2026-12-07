@@ -1,0 +1,313 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* gt_cheque_management
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-07 00:00+0000\n"
+"PO-Revision-Date: 2026-10-07 00:00+0000\n"
+"Last-Translator: Antigravity <antigravity@google.com>\n"
+"Language-Team: Persian (Farsi) <fa@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"Language: fa\n"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.model,name:gt_cheque_management_odoo18.model_cheque_manage
+#: model:ir.model,name:gt_cheque_management.model_cheque_manage
+msgid "مدیریت چک"
+msgstr "مدیریت چک و اسناد تجاری"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.model,name:gt_cheque_management_odoo18.model_cheque_guide
+#: model:ir.model,name:gt_cheque_management.model_cheque_guide
+msgid "آموزش جامع صفر تا صد مدیریت چک و اسناد تجاری"
+msgstr "آموزش جامع صفر تا صد مدیریت چک و اسناد تجاری"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.model,name:gt_cheque_management_odoo18.model_cheque_cash_wizard
+#: model:ir.model,name:gt_cheque_management.model_cheque_cash_wizard
+msgid "ویزارد وصول و پاس شدن چک"
+msgstr "ویزارد وصول و پاس شدن چک"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.model,name:gt_cheque_management_odoo18.model_cheque_transfer_wizard
+#: model:ir.model,name:gt_cheque_management.model_cheque_transfer_wizard
+msgid "ویزارد واگذاری و خرج کردن چک به شخص ثالث"
+msgstr "ویزارد واگذاری و خرج کردن چک به شخص ثالث"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.model,name:gt_cheque_management_odoo18.model_cheque_report_wizard
+#: model:ir.model,name:gt_cheque_management.model_cheque_report_wizard
+msgid "ویزارد گزارش چک‌ها"
+msgstr "ویزارد گزارش چک‌ها"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.actions.act_window,name:gt_cheque_management_odoo18.action_cheque_manage
+#: model:ir.actions.act_window,name:gt_cheque_management.action_cheque_manage
+#: model:ir.ui.menu,name:gt_cheque_management_odoo18.menu_incoming_cheque_root
+#: model:ir.ui.menu,name:gt_cheque_management.menu_incoming_cheque_root
+#: model:ir.ui.menu,name:gt_cheque_management_odoo18.menu_incoming_cheque_management
+#: model:ir.ui.menu,name:gt_cheque_management.menu_incoming_cheque_management
+msgid "Incoming Cheques"
+msgstr "چک‌های دریافتی"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.actions.act_window,name:gt_cheque_management_odoo18.action_cheque_manage_outgoing
+#: model:ir.actions.act_window,name:gt_cheque_management.action_cheque_manage_outgoing
+#: model:ir.ui.menu,name:gt_cheque_management_odoo18.menu_outgoing_cheque_root
+#: model:ir.ui.menu,name:gt_cheque_management.menu_outgoing_cheque_root
+#: model:ir.ui.menu,name:gt_cheque_management_odoo18.menu_outgoing_cheque_management
+#: model:ir.ui.menu,name:gt_cheque_management.menu_outgoing_cheque_management
+msgid "Outgoing Cheques"
+msgstr "چک‌های پرداختی"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.ui.menu,name:gt_cheque_management_odoo18.menu_cheque_root
+#: model:ir.ui.menu,name:gt_cheque_management.menu_cheque_root
+#: model:ir.ui.menu,name:gt_cheque_management_odoo18.main_menu_incoming_cheque_management
+#: model:ir.ui.menu,name:gt_cheque_management.main_menu_incoming_cheque_management
+msgid "Cheque Management"
+msgstr "مدیریت چک"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.ui.menu,name:gt_cheque_management_odoo18.menu_cheque_report_root
+#: model:ir.ui.menu,name:gt_cheque_management.menu_cheque_report_root
+#: model:ir.ui.menu,name:gt_cheque_management_odoo18.cheque_report_id
+#: model:ir.ui.menu,name:gt_cheque_management.cheque_report_id
+#: model:ir.ui.menu,name:gt_cheque_management_odoo18.cheque_report_account_id
+#: model:ir.ui.menu,name:gt_cheque_management.cheque_report_account_id
+msgid "Cheque Reports"
+msgstr "گزارشات چک"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.ui.menu,name:gt_cheque_management_odoo18.menu_cheque_guide_root
+#: model:ir.ui.menu,name:gt_cheque_management.menu_cheque_guide_root
+#: model:ir.ui.menu,name:gt_cheque_management_odoo18.menu_cheque_guide_accounting
+#: model:ir.ui.menu,name:gt_cheque_management.menu_cheque_guide_accounting
+msgid "Cheque User Guide"
+msgstr "آموزش و راهنمای صفر تا صد"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.model.fields,field_description:gt_cheque_management_odoo18.field_cheque_manage__amount
+#: model:ir.model.fields,field_description:gt_cheque_management.field_cheque_manage__amount
+msgid "Amount"
+msgstr "مبلغ چک"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.model.fields,field_description:gt_cheque_management_odoo18.field_cheque_manage__cheque_no
+#: model:ir.model.fields,field_description:gt_cheque_management.field_cheque_manage__cheque_no
+msgid "Cheque Number"
+msgstr "شماره سریال چک"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.model.fields,field_description:gt_cheque_management_odoo18.field_cheque_manage__sayad_no
+#: model:ir.model.fields,field_description:gt_cheque_management.field_cheque_manage__sayad_no
+msgid "Sayad ID"
+msgstr "شناسه ۱۶ رقمی صیادی"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.model.fields,field_description:gt_cheque_management_odoo18.field_cheque_manage__bank_name
+#: model:ir.model.fields,field_description:gt_cheque_management.field_cheque_manage__bank_name
+msgid "Bank Name"
+msgstr "بانک صادرکننده"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.model.fields,field_description:gt_cheque_management_odoo18.field_cheque_manage__bank_branch
+#: model:ir.model.fields,field_description:gt_cheque_management.field_cheque_manage__bank_branch
+msgid "Bank Branch"
+msgstr "شعبه بانک"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.model.fields,field_description:gt_cheque_management_odoo18.field_cheque_manage__account_number
+#: model:ir.model.fields,field_description:gt_cheque_management.field_cheque_manage__account_number
+msgid "Account Number"
+msgstr "شماره حساب صادرکننده"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.model.fields,field_description:gt_cheque_management_odoo18.field_cheque_manage__cheque_date
+#: model:ir.model.fields,field_description:gt_cheque_management.field_cheque_manage__cheque_date
+msgid "Cheque Due Date"
+msgstr "تاریخ سررسید چک"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.model.fields,field_description:gt_cheque_management_odoo18.field_cheque_manage__cheque_receive_date
+#: model:ir.model.fields,field_description:gt_cheque_management.field_cheque_manage__cheque_receive_date
+msgid "Received / Issued Date"
+msgstr "تاریخ صدور / دریافت"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.model.fields,field_description:gt_cheque_management_odoo18.field_cheque_manage__cashed_date
+#: model:ir.model.fields,field_description:gt_cheque_management.field_cheque_manage__cashed_date
+msgid "Cashed Date"
+msgstr "تاریخ وصول / پاس شدن"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.model.fields,field_description:gt_cheque_management_odoo18.field_cheque_manage__return_date
+#: model:ir.model.fields,field_description:gt_cheque_management.field_cheque_manage__return_date
+msgid "Returned Date"
+msgstr "تاریخ استرداد / برگشت"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.model.fields,field_description:gt_cheque_management_odoo18.field_cheque_manage__state
+#: model:ir.model.fields,field_description:gt_cheque_management.field_cheque_manage__state
+msgid "Status"
+msgstr "وضعیت چک"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.model.fields,field_description:gt_cheque_management_odoo18.field_cheque_manage__debit_account
+#: model:ir.model.fields,field_description:gt_cheque_management.field_cheque_manage__debit_account
+msgid "Debit Account"
+msgstr "حساب اسناد دریافتنی (نزد صندوق)"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.model.fields,field_description:gt_cheque_management_odoo18.field_cheque_manage__credit_account
+#: model:ir.model.fields,field_description:gt_cheque_management.field_cheque_manage__credit_account
+msgid "Credit Account"
+msgstr "حساب اسناد پرداختنی (چک‌های صادره)"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.model.fields,field_description:gt_cheque_management_odoo18.field_cheque_manage__bank_account
+#: model:ir.model.fields,field_description:gt_cheque_management.field_cheque_manage__bank_account
+msgid "Bank Account"
+msgstr "حساب بانکی / اسناد در جریان وصول"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.model.fields,field_description:gt_cheque_management_odoo18.field_cheque_manage__journal_id
+#: model:ir.model.fields,field_description:gt_cheque_management.field_cheque_manage__journal_id
+msgid "Journal"
+msgstr "دفتر روزنامه عملیات چک"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.model.fields,field_description:gt_cheque_management_odoo18.field_cheque_manage__payer
+#: model:ir.model.fields,field_description:gt_cheque_management.field_cheque_manage__payer
+msgid "Partner / Payee"
+msgstr "طرف حساب"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.model.fields,field_description:gt_cheque_management_odoo18.field_cheque_manage__transferred_to
+#: model:ir.model.fields,field_description:gt_cheque_management.field_cheque_manage__transferred_to
+msgid "Transferred To"
+msgstr "واگذار شده به (خرج چک)"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.model.fields,field_description:gt_cheque_management_odoo18.field_cheque_manage__transfer_date
+#: model:ir.model.fields,field_description:gt_cheque_management.field_cheque_manage__transfer_date
+msgid "Transfer Date"
+msgstr "تاریخ واگذاری / خرج چک"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.model.fields,field_description:gt_cheque_management_odoo18.field_cheque_manage__cheq_type
+#: model:ir.model.fields,field_description:gt_cheque_management.field_cheque_manage__cheq_type
+msgid "Cheque Type"
+msgstr "نوع چک"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.model.fields.selection,name:gt_cheque_management_odoo18.selection__cheque_manage__cheq_type__incoming
+#: model:ir.model.fields.selection,name:gt_cheque_management.selection__cheque_manage__cheq_type__incoming
+msgid "Incoming Cheque (دریافتی)"
+msgstr "چک دریافتی (اسناد دریافتنی)"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.model.fields.selection,name:gt_cheque_management_odoo18.selection__cheque_manage__cheq_type__outgoing
+#: model:ir.model.fields.selection,name:gt_cheque_management.selection__cheque_manage__cheq_type__outgoing
+msgid "Outgoing Cheque (پرداختی)"
+msgstr "چک پرداختی (اسناد پرداختنی)"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.model.fields.selection,name:gt_cheque_management_odoo18.selection__cheque_manage__state__draft
+#: model:ir.model.fields.selection,name:gt_cheque_management.selection__cheque_manage__state__draft
+msgid "Draft (پیش‌نویس)"
+msgstr "پیش‌نویس"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.model.fields.selection,name:gt_cheque_management_odoo18.selection__cheque_manage__state__register
+#: model:ir.model.fields.selection,name:gt_cheque_management.selection__cheque_manage__state__register
+msgid "Registered (ثبت شده)"
+msgstr "ثبت شده (نزد شرکت)"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.model.fields.selection,name:gt_cheque_management_odoo18.selection__cheque_manage__state__deposit
+#: model:ir.model.fields.selection,name:gt_cheque_management.selection__cheque_manage__state__deposit
+msgid "Deposited (خوابانده به حساب)"
+msgstr "خوابانده به حساب (بانک)"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.model.fields.selection,name:gt_cheque_management_odoo18.selection__cheque_manage__state__done
+#: model:ir.model.fields.selection,name:gt_cheque_management.selection__cheque_manage__state__done
+msgid "Done / Cashed (وصول شده)"
+msgstr "وصول شده (پاس شده)"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.model.fields.selection,name:gt_cheque_management_odoo18.selection__cheque_manage__state__transfer
+#: model:ir.model.fields.selection,name:gt_cheque_management.selection__cheque_manage__state__transfer
+msgid "Transferred (انتقال یافته / خرج شده)"
+msgstr "واگذار شده (خرج شده)"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.model.fields.selection,name:gt_cheque_management_odoo18.selection__cheque_manage__state__bounce
+#: model:ir.model.fields.selection,name:gt_cheque_management.selection__cheque_manage__state__bounce
+msgid "Bounced (برگشت خورده)"
+msgstr "برگشت خورده (نکول)"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.model.fields.selection,name:gt_cheque_management_odoo18.selection__cheque_manage__state__return
+#: model:ir.model.fields.selection,name:gt_cheque_management.selection__cheque_manage__state__return
+msgid "Returned (مسترد شده)"
+msgstr "مسترد شده (عودت لاشه)"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.model.fields.selection,name:gt_cheque_management_odoo18.selection__cheque_manage__state__cancel
+#: model:ir.model.fields.selection,name:gt_cheque_management.selection__cheque_manage__state__cancel
+msgid "Cancelled (ابطال شده)"
+msgstr "ابطال شده"
+
+#. module: gt_cheque_management_odoo18
+#. module: gt_cheque_management
+#: model:ir.model.fields,name:gt_cheque_management_odoo18.field_cheque_manage__holding_account
+#: model:ir.model.fields,name:gt_cheque_management.field_cheque_manage__holding_account
+msgid "حساب اسناد در جریان وصول (نزد بانک)"
+msgstr "حساب اسناد در جریان وصول (نزد بانک)"

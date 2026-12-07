@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit Pay Run Search View -->
+    <record id="hr_payslip_run_filter_persian" model="ir.ui.view">
+        <field name="name">hr.payslip.run.search.persian</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="inherit_id" ref="hr_payroll.hr_payslip_run_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="jalali_period" string="دوره حقوقی (شمسی)"/>
+                <field name="jalali_date_start" string="تاریخ شروع (شمسی)"/>
+                <field name="jalali_date_end" string="تاریخ پایان (شمسی)"/>
+            </xpath>
+            <xpath expr="//group" position="inside">
+                <filter string="دوره حقوقی شمسی" name="group_by_jalali_period" context="{'group_by': 'jalali_period'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Inherit Pay Run List View -->
+    <record id="hr_payslip_run_view_list_persian" model="ir.ui.view">
+        <field name="name">hr.payslip.run.list.persian</field>
+        <field name="model">hr.payslip.run</field>
+        <field name="inherit_id" ref="hr_payroll.hr_payslip_run_view_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="jalali_period" optional="show" string="دوره شمسی"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_inherit_persian_invoice_note" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.persian.invoice.note</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='other_information']" position="before">
+                <page string="توضیحات پیش‌فاکتور" name="quotation_persian_notes">
+                    <div class="d-flex align-items-center justify-content-between mb-3 p-2 bg-light rounded border">
+                        <div class="d-flex align-items-center gap-2">
+                            <field name="show_report_note" widget="boolean_toggle"/>
+                            <label for="show_report_note" string="چاپ این توضیحات در پیش‌فاکتور" class="fw-bold mb-0"/>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button name="action_load_default_note" type="object" string="بارگذاری متن پیش‌فرض" icon="fa-refresh" class="btn btn-sm btn-outline-primary"/>
+                            <button name="action_clear_note" type="object" string="پاک کردن متن" icon="fa-trash-o" class="btn btn-sm btn-outline-danger"/>
+                            <button name="action_open_terms_settings" type="object" string="تنظیم متن‌های پیش‌فرض" icon="fa-cog" class="btn btn-sm btn-outline-secondary"/>
+                            <button name="action_open_alt_print_wizard" type="object" string="چاپ با قالب دیگر" icon="fa-print" class="btn btn-sm btn-outline-info"/>
+                            <button name="action_refresh_print_snapshot" type="object" string="به‌روزرسانی اسنپ‌شات" icon="fa-refresh" class="btn btn-sm btn-outline-secondary"/>
+                        </div>
+                    </div>
+                    <group string="تنظیمات چاپ اختصاصی این سفارش" col="4">
+                        <field name="persian_profile_id"/>
+                        <field name="persian_template"/>
+                    </group>
+                    <field name="note" nolabel="1" placeholder="توضیحات و شرایط پیش‌فاکتور جهت چاپ را در اینجا وارد یا ویرایش نمایید..."/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

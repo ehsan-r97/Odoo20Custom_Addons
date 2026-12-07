@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Suggested Chart of Accounts Reference Data for Iranian Companies -->
+    <!-- Managed dynamically, safely and idempotently via Setup Wizard & OdooLearn Engine -->
+    <data noupdate="1">
+    </data>
+</odoo>

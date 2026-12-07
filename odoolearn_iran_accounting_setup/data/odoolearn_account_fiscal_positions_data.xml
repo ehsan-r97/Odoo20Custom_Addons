@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Iranian Fiscal Positions Data Definitions (OdooLearn.ir) -->
+    <data noupdate="1">
+        <!-- Managed dynamically and safely with automated tax mappings by OdooLearn Engine per active company -->
+    </data>
+</odoo>

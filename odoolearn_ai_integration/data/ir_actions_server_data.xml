@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Server Action / AI Tool for Jalali Sales Analytics -->
+    <record id="ir_actions_server_get_sales_analytics" model="ir.actions.server">
+        <field name="name">AI Tool: Get Jalali Sales Analytics (گزارش تجمیعی فروش شمسی)</field>
+        <field name="ai_tool_name">ai_tool_get_sales_analytics</field>
+        <field name="state">code</field>
+        <field name="use_in_ai" eval="True"/>
+        <field name="model_id" ref="ai.model_ai_tool"/>
+        <field name="ai_tool_thinking_text">در حال محاسبه و تجمیع داده‌های فروش بازه شمسی...</field>
+        <field name="code">
+ai['result'] = record._ai_tool_get_sales_analytics(
+    jalali_month=jalali_month,
+    jalali_year=jalali_year,
+    start_date=start_date,
+    end_date=end_date,
+    group_by_product=group_by_product,
+    limit_products=limit_products
+)
+        </field>
+        <field name="ai_tool_description">
+دریافت گزارش دقیق، قطعی و محاسباتی فروش در بازه‌های زمانی شمسی (مانند فروردین، مهر، سال گذشته و ...) به همراه تفکیک محصولات پرفروش، تعداد فاکتورها، مبالغ کل، بدون مالیات، مالیات و مرجوعی‌ها بدون خطای محاسباتی.
+        </field>
+        <field name="ai_tool_schema">
+{
+    "type": "object",
+    "properties": {
+        "jalali_month": {
+            "type": "string",
+            "description": "نام ماه شمسی (فروردین، اردیبهشت، خرداد، تیر، مرداد، شهریور، مهر، آبان، آذر، دی، بهمن، اسفند) یا عدد ۱ تا ۱۲"
+        },
+        "jalali_year": {
+            "type": "integer",
+            "description": "سال شمسی (مثلاً 1404 یا 1405). در صورت ذکر نشدن، سال جاری فرض می‌شود."
+        },
+        "start_date": {
+            "type": "string",
+            "description": "تاریخ شروع بازه به شمسی (مثلاً 1405/07/01) یا میلادی (YYYY-MM-DD)"
+        },
+        "end_date": {
+            "type": "string",
+            "description": "تاریخ پایان بازه به شمسی (مثلاً 1405/07/30) یا میلادی (YYYY-MM-DD)"
+        },
+        "group_by_product": {
+            "type": "boolean",
+            "description": "آیا تفکیک محصولات فروخته شده به همراه مبالغ و تعداد در گزارش آورده شود (پیش‌فرض True)"
+        },
+        "limit_products": {
+            "type": "integer",
+            "description": "حداکثر تعداد محصولات پرفروش در گزارش (پیش‌فرض 25)"
+        }
+    },
+    "required": []
+}
+        </field>
+    </record>
+
+    <!-- Attach tool to standard AI Skills in Odoo 20 -->
+    <record id="ai.ai_skill_information_retrieval_query" model="ai.skill">
+        <field name="tool_ids" eval="[(4, ref('odoolearn_ai_integration.ir_actions_server_get_sales_analytics'))]"/>
+    </record>
+
+    <!-- Dedicated OdooLearn Jalali Analytics Skill -->
+    <record id="ai_skill_jalali_sales_analytics" model="ai.skill">
+        <field name="name">Jalali Sales Analytics (تحلیل فروش شمسی)</field>
+        <field name="description">ابزار و راهنمای تخصصی دریافت و تحلیل دقیق آمار فروش، فاکتورها، مرجوعی‌ها و کالاهای پرفروش در تقویم شمسی</field>
+        <field name="instructions">## Jalali Sales Analytics Protocol
+When the user asks for sales reports, best-selling products, or financial totals for any Persian month or period (e.g. فروردین, مهر, بهار, امسال, etc.):
+1. Always call `ai_tool_get_sales_analytics` with the appropriate jalali_month or dates.
+2. Formulate your final response with well-structured Persian tables, showing total untaxed amount, taxes, gross sales, returns, net sales, and the table of top products.
+        </field>
+        <field name="tool_ids" eval="[(4, ref('odoolearn_ai_integration.ir_actions_server_get_sales_analytics'))]"/>
+    </record>
+</odoo>

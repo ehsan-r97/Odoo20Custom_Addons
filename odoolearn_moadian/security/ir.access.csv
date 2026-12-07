@@ -1,0 +1,6 @@
+id,name,model_id,group_id/id,operation,domain
+access_moadian_log_account_user,moadian.log.user,moadian.log,account.group_account_invoice,cru,
+access_moadian_log_account_manager,moadian.log.manager,moadian.log,account.group_account_manager,crud,
+access_moadian_log_company_rule,moadian.log.multi_company,moadian.log,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_moadian_batch_wizard,moadian.batch.wizard.user,moadian.batch.wizard,account.group_account_invoice,crud,
+access_moadian_json_preview_wizard,moadian.json.preview.wizard.user,moadian.json.preview.wizard,account.group_account_invoice,crud,

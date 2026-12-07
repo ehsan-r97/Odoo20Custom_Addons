@@ -1,0 +1,313 @@
+/* ==========================================================================
+   Modern Luxury Enterprise Date & Datetime Picker - Dark Mode Overrides
+   Loaded automatically via web.assets_web_dark bundle
+   ========================================================================== */
+
+.o_datetime_picker {
+    background-color: #1e242d !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+    box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.08) !important;
+
+    .o_datetime_picker_header {
+        border-bottom-color: #334155 !important;
+
+        .o_jalali_header_pill,
+        .o_previous,
+        .o_next {
+            background: #0f172a !important;
+            border-color: #334155 !important;
+            color: #f8fafc !important;
+
+            .o_pill_caret {
+                color: #94a3b8 !important;
+            }
+
+            svg {
+                stroke: #f8fafc !important;
+            }
+
+            &:hover {
+                background-color: #1e293b !important;
+                color: #60a5fa !important;
+                border-color: #3b82f6 !important;
+
+                svg {
+                    stroke: #60a5fa !important;
+                }
+            }
+        }
+
+        .o_jalali_segmented_control {
+            background-color: #0f172a !important;
+            border-color: #334155 !important;
+
+            .o_segment_btn {
+                color: #94a3b8 !important;
+
+                &:hover:not(.active) {
+                    color: #f8fafc !important;
+                }
+
+                &.active {
+                    background-color: #334155 !important;
+                    color: #ffffff !important;
+                    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3) !important;
+                }
+            }
+        }
+    }
+
+    .o_jalali_fast_jump_panel {
+        background: rgba(15, 23, 42, 0.98) !important;
+        border-color: #334155 !important;
+
+        .o_jalali_tab_btn {
+            &.btn-primary,
+            &.active {
+                background-color: #2563eb !important;
+                border-color: #2563eb !important;
+                color: #ffffff !important;
+            }
+            &.btn-light,
+            &:not(.btn-primary):not(.active) {
+                background-color: #1e293b !important;
+                border-color: #334155 !important;
+                color: #94a3b8 !important;
+
+                &:hover {
+                    background-color: rgba(37, 99, 235, 0.2) !important;
+                    color: #60a5fa !important;
+                }
+            }
+        }
+
+        .o_jalali_decade_badge {
+            background-color: rgba(37, 99, 235, 0.2) !important;
+            color: #93c5fd !important;
+            border-color: rgba(59, 130, 246, 0.4) !important;
+        }
+
+        .o_jalali_decade_prev_btn,
+        .o_jalali_decade_next_btn {
+            background-color: #0f172a !important;
+            border-color: #334155 !important;
+            color: #60a5fa !important;
+
+            &:hover {
+                background-color: rgba(37, 99, 235, 0.25) !important;
+                border-color: #60a5fa !important;
+            }
+        }
+
+        .o_jalali_matrix_cell {
+            background: #1e293b !important;
+            border-color: #334155 !important;
+            color: #f8fafc !important;
+
+            &:hover {
+                background-color: #334155 !important;
+                color: #ffffff !important;
+            }
+
+            &.active-cell {
+                background: #2563eb !important;
+                border-color: #2563eb !important;
+                color: #ffffff !important;
+                box-shadow: 0 2px 8px rgba(37, 99, 235, 0.4) !important;
+            }
+        }
+    }
+
+    .o_date_picker,
+    .o_date_item_picker {
+        background-color: transparent !important;
+
+        .o_day_of_week_cell {
+            color: #94a3b8 !important;
+
+            &:last-child {
+                color: #fb7185 !important;
+            }
+        }
+
+        .o_date_item_cell {
+            color: #f8fafc !important;
+            background-color: transparent;
+
+            .o_date_num {
+                color: inherit !important;
+            }
+
+            &:hover:not(.o_selected):not([disabled]) {
+                background-color: #334155 !important;
+                color: #ffffff !important;
+            }
+
+            &.o_out_of_range {
+                color: #64748b !important;
+
+                &:hover {
+                    color: #94a3b8 !important;
+                }
+            }
+
+            &.o_jalali_friday,
+            &.o_gregorian_sunday {
+                &:not(.o_selected):not(.o_out_of_range) {
+                    color: #fb7185 !important;
+                }
+            }
+
+            &.o_today:not(.o_selected) {
+                background-color: rgba(99, 102, 241, 0.2) !important;
+                border: 1.5px dashed #818cf8 !important;
+                color: #a5b4fc !important;
+
+                .o_today_dot {
+                    background-color: #818cf8 !important;
+                }
+            }
+
+            &.o_selected,
+            &.o_select_start,
+            &.o_select_end {
+                background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%) !important;
+                color: #ffffff !important;
+                box-shadow: 0 4px 14px rgba(79, 70, 229, 0.5) !important;
+
+                .o_date_num {
+                    color: #ffffff !important;
+                }
+
+                .o_today_dot {
+                    background-color: #ffffff !important;
+                }
+            }
+
+            &.o_highlighted {
+                background-color: rgba(79, 70, 229, 0.25) !important;
+                color: #c7d2fe !important;
+
+                .o_date_num {
+                    color: #c7d2fe !important;
+                }
+            }
+        }
+    }
+
+    .o_datetime_time_row {
+        border-top-color: #334155 !important;
+        color: #f8fafc !important;
+
+        span, label {
+            color: #f8fafc !important;
+        }
+
+        svg {
+            stroke: #94a3b8 !important;
+        }
+
+        input, .o_time_picker_input {
+            background-color: #0f172a !important;
+            border-color: #334155 !important;
+            color: #f8fafc !important;
+
+            &:focus {
+                border-color: #3b82f6 !important;
+                box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25) !important;
+            }
+        }
+
+        .o_datetime_buttons {
+            .o_datetime_reset_btn,
+            .btn-secondary {
+                background-color: #334155 !important;
+                border-color: #475569 !important;
+                color: #cbd5e1 !important;
+
+                &:hover {
+                    background-color: rgba(239, 68, 68, 0.25) !important;
+                    border-color: #ef4444 !important;
+                    color: #fca5a5 !important;
+                }
+            }
+
+            .o_datetime_apply_btn,
+            .btn-primary {
+                background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+                border-color: #1d4ed8 !important;
+                color: #ffffff !important;
+
+                &:hover {
+                    background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%) !important;
+                    box-shadow: 0 3px 8px rgba(37, 99, 235, 0.4) !important;
+                }
+            }
+        }
+    }
+
+    .o_jalali_picker_footer {
+        border-top-color: #334155 !important;
+
+        .o_footer_date_card {
+            background-color: #0f172a !important;
+            border-color: #334155 !important;
+
+            .o_footer_primary_date {
+                color: #f8fafc !important;
+            }
+
+            .o_footer_secondary_date {
+                color: #94a3b8 !important;
+            }
+        }
+
+        .o_footer_actions_row {
+            .o_jalali_clear_btn {
+                background-color: #0f172a !important;
+                border-color: #334155 !important;
+                color: #94a3b8 !important;
+
+                &:hover {
+                    background-color: rgba(244, 63, 94, 0.2) !important;
+                    border-color: #fb7185 !important;
+                    color: #fb7185 !important;
+                }
+            }
+
+            .o_jalali_today_btn {
+                background-color: #0f172a !important;
+                border-color: #4338ca !important;
+                color: #a5b4fc !important;
+
+                &:hover {
+                    background-color: #1e293b !important;
+                    border-color: #6366f1 !important;
+                    color: #c7d2fe !important;
+                }
+            }
+
+            .o_jalali_apply_btn {
+                background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%) !important;
+                border-color: #4338ca !important;
+                color: #ffffff !important;
+
+                &:hover {
+                    background: linear-gradient(135deg, #4338ca 0%, #3730a3 100%) !important;
+                    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.4) !important;
+                }
+            }
+        }
+    }
+}
+
+.o_range_duration_badge {
+    background: rgba(37, 99, 235, 0.22) !important;
+    color: #93c5fd !important;
+    border-color: rgba(59, 130, 246, 0.45) !important;
+
+    svg {
+        stroke: #60a5fa !important;
+    }
+}

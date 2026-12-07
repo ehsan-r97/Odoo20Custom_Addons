@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- منوی اصلی مستقل در صفحه برنامه‌ها (Home Dashboard) -->
+    <menuitem id="menu_cheque_root" 
+              name="مدیریت چک" 
+              web_icon="gt_cheque_management_odoo20,static/description/icon.png" 
+              sequence="45"/>
+              
+    <menuitem id="menu_incoming_cheque_root" 
+              name="چک‌های دریافتی" 
+              parent="menu_cheque_root" 
+              action="action_cheque_manage" 
+              sequence="10"/>
+              
+    <menuitem id="menu_outgoing_cheque_root" 
+              name="چک‌های پرداختی" 
+              parent="menu_cheque_root" 
+              action="action_cheque_manage_outgoing" 
+              sequence="20"/>
+
+    <menuitem id="menu_cheque_report_root" 
+              name="گزارشات چک" 
+              parent="menu_cheque_root" 
+              action="action_cheque_report_wizard" 
+              sequence="30"/>
+
+    <menuitem id="menu_cheque_guide_root" 
+              name="راهنمای جامع و سوالات متداول" 
+              parent="menu_cheque_root" 
+              action="action_cheque_guide" 
+              sequence="40"/>
+
+    <!-- یکپارچه‌سازی با ماژول حسابداری (Accounting App Menus) -->
+    <menuitem id="main_menu_incoming_cheque_management" 
+              name="مدیریت چک" 
+              parent="account.menu_finance" 
+              sequence="4"/>
+              
+    <menuitem id="menu_incoming_cheque_management" 
+              name="چک‌های دریافتی" 
+              parent="main_menu_incoming_cheque_management" 
+              action="action_cheque_manage" 
+              sequence="10"/>
+              
+    <menuitem id="menu_outgoing_cheque_management" 
+              name="چک‌های پرداختی" 
+              parent="main_menu_incoming_cheque_management" 
+              action="action_cheque_manage_outgoing" 
+              sequence="20"/>
+
+    <menuitem id="cheque_report_id" 
+              name="گزارش چک‌ها" 
+              parent="main_menu_incoming_cheque_management" 
+              action="action_cheque_report_wizard" 
+              sequence="30"/>
+
+    <menuitem id="cheque_guide_account_id" 
+              name="راهنما و سوالات متداول چک" 
+              parent="main_menu_incoming_cheque_management" 
+              action="action_cheque_guide" 
+              sequence="40"/>
+
+    <!-- دسترسی به گزارش چک‌ها در منوی گزارشات حسابداری -->
+    <menuitem id="cheque_report_account_id" 
+              name="گزارش چک‌های دریافتی و پرداختی" 
+              parent="account.menu_finance_reports" 
+              action="action_cheque_report_wizard" 
+              groups="gt_cheque_management_odoo20.group_cheque_user" 
+              sequence="35"/>
+</odoo>

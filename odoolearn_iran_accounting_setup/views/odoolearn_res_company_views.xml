@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View Inheritance: res.company -->
+    <record id="view_company_form_odoolearn_iran_accounting" model="ir.ui.view">
+        <field name="name">res.company.form.odoolearn.iran.accounting</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="🇮🇷 حسابداری ایران (Iran Accounting)" name="iran_accounting">
+                    <div class="alert alert-warning d-flex align-items-center justify-content-between p-3 mb-3"
+                         role="status"
+                         invisible="country_id and country_id.code == 'IR'">
+                        <div>
+                            <strong class="d-block mb-1">⚠️ هشدار: کشور شرکت بر روی ایران تنظیم نشده است!</strong>
+                            <span class="small text-muted">جهت استقرار صحیح حسابداری ایران، کشور شرکت، کشور مالیاتی و ارز پایه باید روی ایران تنظیم شوند.</span>
+                        </div>
+                        <button name="action_quick_set_iran_country_and_currency"
+                                string="⚡ تنظیم فوری کشور و ارز روی ایران (IR)"
+                                type="object"
+                                class="btn btn-warning fw-bold shadow-sm"/>
+                    </div>
+                    <group>
+                        <group string="🌍 کشور، سال مالی و ارز پایه">
+                            <field name="country_id" string="کشور اصلی شرکت" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="account_fiscal_country_id" string="کشور داخلی مالیاتی" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="currency_id" string="ارز پایه شرکت" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="fiscalyear_last_month" string="ماه پایان سال مالی"/>
+                            <field name="fiscalyear_last_day" string="روز پایان سال مالی"/>
+                        </group>
+                        <group string="📊 وضعیت کلی پیکربندی">
+                            <field name="iran_accounting_status" widget="badge"
+                                   decoration-success="iran_accounting_status == 'fully_configured'"
+                                   decoration-warning="iran_accounting_status == 'partially_configured'"
+                                   decoration-danger="iran_accounting_status == 'not_configured'"/>
+                            <field name="iran_coa_installed"/>
+                            <field name="iran_last_setup_date"/>
+                            <field name="iran_last_setup_user_id"/>
+                        </group>
+                    </group>
+                    <group string="📖 ژورنال‌های تخصصی حسابداری ایران">
+                        <group>
+                            <field name="iran_notes_receivable_journal_id" options="{'no_create': True}"/>
+                            <field name="iran_notes_payable_journal_id" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="iran_vat_adjustment_journal_id" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

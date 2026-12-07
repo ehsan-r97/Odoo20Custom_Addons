@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="report_invoice" name="Report Invoice">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-set="lang" t-value="o.partner_id.lang"/>
+                    <t t-set="d" t-value="o.with_context(lang=lang)._prepare_persian_report_data(print_with_payments=False)"/>
+                    <t t-call="Persian_Invoice.report_persian_document" t-lang="lang"/>
+                </t>
+            </t>
+        </template>
+
+        <template id="report_invoice_with_payments" name="Report Invoice with Payments">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="o">
+                    <t t-set="lang" t-value="o.partner_id.lang"/>
+                    <t t-set="d" t-value="o.with_context(lang=lang)._prepare_persian_report_data(print_with_payments=True)"/>
+                    <t t-call="Persian_Invoice.report_persian_document" t-lang="lang"/>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

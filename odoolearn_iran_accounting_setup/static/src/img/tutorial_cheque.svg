@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" width="100%" height="100%">
+  <defs>
+    <filter id="shadow4" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="900" height="380" rx="12" fill="#F8FAFC"/>
+  <rect width="900" height="45" rx="12" fill="#714B67"/>
+  <rect y="30" width="900" height="15" fill="#714B67"/>
+  <text x="450" y="28" fill="#FFFFFF" font-family="Tahoma" font-size="15" font-weight="bold" text-anchor="middle">گردش عملیات اسناد تجاری و چک‌های بانکی در حسابداری ایران</text>
+
+  <!-- Step 1 -->
+  <g transform="translate(650, 90)" filter="url(#shadow4)">
+    <rect width="210" height="230" rx="10" fill="#FFFFFF" stroke="#3B82F6" stroke-width="2"/>
+    <circle cx="105" cy="45" r="24" fill="#DBEAFE"/>
+    <text x="105" y="52" fill="#1D4ED8" font-family="Tahoma" font-size="16" font-weight="bold" text-anchor="middle">۱</text>
+    <text x="105" y="95" fill="#1E293B" font-family="Tahoma" font-size="14" font-weight="bold" text-anchor="middle">دریافت چک از مشتری</text>
+    <text x="195" y="130" fill="#64748B" font-family="Tahoma" font-size="12" text-anchor="end">• ثبت در ژورنال CHQR</text>
+    <text x="195" y="155" fill="#64748B" font-family="Tahoma" font-size="12" text-anchor="end">• بدهکار: اسناد دریافتنی</text>
+    <text x="195" y="180" fill="#64748B" font-family="Tahoma" font-size="12" text-anchor="end">• بستانکار: حساب مشتری</text>
+    <text x="195" y="205" fill="#3B82F6" font-family="Tahoma" font-size="11" font-weight="bold" text-anchor="end">وضعیت: نزد صندوق شرکت</text>
+  </g>
+
+  <!-- Arrow 1 -->
+  <path d="M 640 205 L 590 205" stroke="#94A3B8" stroke-width="3" marker-end="url(#arrow)"/>
+  <polygon points="585,205 595,200 595,210" fill="#94A3B8"/>
+
+  <!-- Step 2 -->
+  <g transform="translate(350, 90)" filter="url(#shadow4)">
+    <rect width="220" height="230" rx="10" fill="#FFFFFF" stroke="#F59E0B" stroke-width="2"/>
+    <circle cx="110" cy="45" r="24" fill="#FEF3C7"/>
+    <text x="110" y="52" fill="#B45309" font-family="Tahoma" font-size="16" font-weight="bold" text-anchor="middle">۲</text>
+    <text x="110" y="95" fill="#1E293B" font-family="Tahoma" font-size="14" font-weight="bold" text-anchor="middle">واگذاری چک به بانک</text>
+    <text x="205" y="130" fill="#64748B" font-family="Tahoma" font-size="12" text-anchor="end">• تحویل به شعبه جهت وصول</text>
+    <text x="205" y="155" fill="#64748B" font-family="Tahoma" font-size="12" text-anchor="end">• بدهکار: اسناد در جریان وصول</text>
+    <text x="205" y="180" fill="#64748B" font-family="Tahoma" font-size="12" text-anchor="end">• بستانکار: اسناد دریافتنی</text>
+    <text x="205" y="205" fill="#F59E0B" font-family="Tahoma" font-size="11" font-weight="bold" text-anchor="end">وضعیت: در جریان وصول</text>
+  </g>
+
+  <!-- Arrow 2 -->
+  <path d="M 340 205 L 290 205" stroke="#94A3B8" stroke-width="3"/>
+  <polygon points="285,205 295,200 295,210" fill="#94A3B8"/>
+
+  <!-- Step 3 -->
+  <g transform="translate(50, 90)" filter="url(#shadow4)">
+    <rect width="220" height="230" rx="10" fill="#FFFFFF" stroke="#10B981" stroke-width="2"/>
+    <circle cx="110" cy="45" r="24" fill="#DCFCE7"/>
+    <text x="110" y="52" fill="#15803D" font-family="Tahoma" font-size="16" font-weight="bold" text-anchor="middle">۳</text>
+    <text x="110" y="95" fill="#1E293B" font-family="Tahoma" font-size="14" font-weight="bold" text-anchor="middle">وصول قطعی و واریز</text>
+    <text x="205" y="130" fill="#64748B" font-family="Tahoma" font-size="12" text-anchor="end">• دریافت پیامک تایید واریز</text>
+    <text x="205" y="155" fill="#64748B" font-family="Tahoma" font-size="12" text-anchor="end">• بدهکار: حساب جاری بانک</text>
+    <text x="205" y="180" fill="#64748B" font-family="Tahoma" font-size="12" text-anchor="end">• بستانکار: در جریان وصول</text>
+    <text x="205" y="205" fill="#10B981" font-family="Tahoma" font-size="11" font-weight="bold" text-anchor="end">وضعیت: وصول شده (نهایی)</text>
+  </g>
+</svg>

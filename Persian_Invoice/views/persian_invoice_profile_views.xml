@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Profile List View -->
+    <record id="view_persian_invoice_profile_list" model="ir.ui.view">
+        <field name="name">persian.invoice.profile.list</field>
+        <field name="model">persian.invoice.profile</field>
+        <field name="arch" type="xml">
+            <list string="پروفایل‌های فاکتور و پیش‌فاکتور فارسی">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="profile_type"/>
+                <field name="invoice_template"/>
+                <field name="quotation_template"/>
+                <field name="font_family"/>
+                <field name="is_default" widget="boolean_toggle"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Profile Form View -->
+    <record id="view_persian_invoice_profile_form" model="ir.ui.view">
+        <field name="name">persian.invoice.profile.form</field>
+        <field name="model">persian.invoice.profile</field>
+        <field name="arch" type="xml">
+            <form string="پروفایل فاکتور و پیش‌فاکتور فارسی">
+                <header>
+                    <button name="action_set_as_company_default" type="object" string="انتخاب به عنوان پیش‌فرض شرکت" class="btn-primary" invisible="is_default"/>
+                    <button name="action_copy_profile" type="object" string="کپی پروفایل" class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="مثال: شخص حقوقی و شرکتی"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="profile_type"/>
+                            <field name="is_default"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="sequence"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="۱. قالب‌ها و عمومی" name="general_templates">
+                            <group>
+                                <group string="انتخاب قالب">
+                                    <field name="invoice_template"/>
+                                    <field name="quotation_template"/>
+                                    <field name="is_informal"/>
+                                </group>
+                                <group string="تنظیمات عمومی">
+                                    <field name="paper_orientation"/>
+                                    <field name="use_jalali_date"/>
+                                    <field name="bilingual_mode"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="۲. شخصی‌سازی ظاهر" name="appearance">
+                            <group>
+                                <group string="رنگ و تایپوگرافی">
+                                    <field name="primary_color" widget="color"/>
+                                    <field name="secondary_color" widget="color"/>
+                                    <field name="font_family"/>
+                                    <field name="font_size"/>
+                                </group>
+                                <group string="نمایش بخش‌ها">
+                                    <field name="show_logo"/>
+                                    <field name="show_header"/>
+                                    <field name="show_footer"/>
+                                    <field name="show_signature"/>
+                                    <field name="show_page_number"/>
+                                </group>
+                            </group>
+                            <group string="نمایش اطلاعات طرفین و اسناد">
+                                <group>
+                                    <field name="show_seller_info"/>
+                                    <field name="show_seller_tax_info"/>
+                                    <field name="show_buyer_info"/>
+                                    <field name="show_buyer_tax_info"/>
+                                </group>
+                                <group>
+                                    <field name="show_notes"/>
+                                    <field name="show_payments"/>
+                                    <field name="show_bank_info"/>
+                                    <field name="show_qr_code"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="۳. مدیریت عناوین" name="labels">
+                            <group>
+                                <group string="عناوین اسناد">
+                                    <field name="label_document_quotation"/>
+                                    <field name="label_document_order"/>
+                                    <field name="label_document_invoice"/>
+                                    <field name="label_document_refund"/>
+                                </group>
+                                <group string="عناوین بخش‌ها و ستون‌ها">
+                                    <field name="label_seller"/>
+                                    <field name="label_buyer"/>
+                                    <field name="label_doc_number"/>
+                                    <field name="label_doc_date"/>
+                                    <field name="label_item_desc"/>
+                                    <field name="label_payable"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="۴. ستون‌های جدول" name="columns">
+                            <group>
+                                <group>
+                                    <field name="col_code"/>
+                                    <field name="col_unit"/>
+                                    <field name="col_qty"/>
+                                    <field name="col_price_unit"/>
+                                    <field name="col_gross"/>
+                                </group>
+                                <group>
+                                    <field name="col_discount"/>
+                                    <field name="col_after_discount"/>
+                                    <field name="col_tax"/>
+                                    <field name="col_total"/>
+                                    <field name="col_description"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="۵. اطلاعات بانکی و فوتر" name="bank_footer">
+                            <group>
+                                <group string="اطلاعات بانکی اختصاصی پروفایل">
+                                    <field name="bank_name"/>
+                                    <field name="bank_account"/>
+                                    <field name="bank_card"/>
+                                    <field name="bank_iban"/>
+                                </group>
+                                <group string="فوتر">
+                                    <field name="footer_text"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Central Settings Form View on persian.invoice.settings (no res.company print clutter) -->
+    <record id="view_persian_invoice_central_settings" model="ir.ui.view">
+        <field name="name">persian.invoice.settings.form</field>
+        <field name="model">persian.invoice.settings</field>
+        <field name="arch" type="xml">
+            <form string="تنظیمات فاکتور و پیش‌فاکتور فارسی">
+                <header>
+                    <button name="action_open_persian_setup_wizard" type="object" string="اجرای ویزارد راه‌اندازی اولیه" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-info py-2 mb-3" role="alert">
+                        <strong>اولویت اعمال تنظیمات چاپ:</strong>
+                        ۱) تنظیمات اختصاصی سند ← ۲) پروفایل اختصاصی مشتری ← ۳) پروفایل پیش‌فرض شرکت ← ۴) پیش‌فرض کلاسیک ماژول.
+                    </div>
+                    <group string="پروفایل پیش‌فرض و اطلاعات هویتی شرکت">
+                        <group>
+                            <field name="company_id" options="{'no_create': True, 'no_open': True}"/>
+                            <field name="persian_default_profile_id" domain="[('company_id', 'in', (False, company_id))]"/>
+                            <field name="sale_discount_product_id" domain="['|', ('company_id', '=', False), ('company_id', '=', company_id)]"/>
+                        </group>
+                        <group>
+                            <field name="national_code"/>
+                            <field name="economic_code"/>
+                            <field name="registration_no"/>
+                            <field name="signature" widget="image" class="oe_avatar"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="اطلاعات بانکی و فوتر پیش‌فرض" name="bank_info">
+                            <group>
+                                <group>
+                                    <field name="persian_bank_name"/>
+                                    <field name="persian_bank_account"/>
+                                </group>
+                                <group>
+                                    <field name="persian_bank_card"/>
+                                    <field name="persian_bank_iban"/>
+                                </group>
+                            </group>
+                            <group>
+                                <field name="persian_footer_text"/>
+                            </group>
+                        </page>
+                        <page string="متن پیش‌فرض پیش‌فاکتور" name="quotation_note">
+                            <field name="quotation_default_note" nolabel="1"/>
+                        </page>
+                        <page string="متن پیش‌فرض فاکتور" name="invoice_note">
+                            <field name="invoice_default_note" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Actions -->
+    <record id="action_persian_invoice_profiles" model="ir.actions.act_window">
+        <field name="name">پروفایل‌های فاکتور فارسی</field>
+        <field name="res_model">persian.invoice.profile</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_persian_central_settings_server" model="ir.actions.server">
+        <field name="name">تنظیمات جامع شرکت</field>
+        <field name="model_id" ref="base.model_res_company"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_persian_settings()</field>
+    </record>
+
+    <record id="action_persian_setup_wizard_server" model="ir.actions.server">
+        <field name="name">ویزارد راه‌اندازی اولیه</field>
+        <field name="model_id" ref="base.model_res_company"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_persian_setup_wizard()</field>
+    </record>
+
+    <!-- Central Menu under Accounting > Configuration -->
+    <menuitem id="menu_persian_invoice_root_account"
+              name="تنظیمات فاکتور و پیش‌فاکتور فارسی"
+              parent="account.menu_finance_configuration"
+              sequence="80"/>
+    <menuitem id="menu_persian_central_settings_account"
+              name="تنظیمات جامع و پیش‌فرض شرکت"
+              parent="menu_persian_invoice_root_account"
+              action="action_persian_central_settings_server"
+              sequence="10"/>
+    <menuitem id="menu_persian_profiles_account"
+              name="مدیریت پروفایل‌ها و قالب‌ها"
+              parent="menu_persian_invoice_root_account"
+              action="action_persian_invoice_profiles"
+              sequence="20"/>
+    <menuitem id="menu_persian_wizard_account"
+              name="ویزارد راه‌اندازی اولیه"
+              parent="menu_persian_invoice_root_account"
+              action="action_persian_setup_wizard_server"
+              sequence="30"/>
+
+    <!-- Central Menu under Sales > Configuration -->
+    <menuitem id="menu_persian_invoice_root_sale"
+              name="تنظیمات فاکتور و پیش‌فاکتور فارسی"
+              parent="sale.menu_sale_config"
+              sequence="80"/>
+    <menuitem id="menu_persian_central_settings_sale"
+              name="تنظیمات جامع و پیش‌فرض شرکت"
+              parent="menu_persian_invoice_root_sale"
+              action="action_persian_central_settings_server"
+              sequence="10"/>
+    <menuitem id="menu_persian_profiles_sale"
+              name="مدیریت پروفایل‌ها و قالب‌ها"
+              parent="menu_persian_invoice_root_sale"
+              action="action_persian_invoice_profiles"
+              sequence="20"/>
+    <menuitem id="menu_persian_wizard_sale"
+              name="ویزارد راه‌اندازی اولیه"
+              parent="menu_persian_invoice_root_sale"
+              action="action_persian_setup_wizard_server"
+              sequence="30"/>
+</odoo>

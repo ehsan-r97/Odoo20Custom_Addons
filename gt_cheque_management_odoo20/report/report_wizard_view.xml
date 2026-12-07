@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cheque_report_wizard_form_view" model="ir.ui.view">
+        <field name="name">cheque.report.wizard.form</field>
+        <field name="model">cheque.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="گزارش جامع چک‌ها">
+                <sheet>
+                    <div class="alert alert-info p-2 mb-3 rounded" role="alert">
+                        فیلترهای مورد نظر خود را جهت استخراج و چاپ گزارش جامع چک‌ها انتخاب فرمایید.
+                    </div>
+                    <group>
+                        <group string="فیلترهای اصلی">
+                            <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"/>
+                            <field name="cheq_type" widget="radio"/>
+                            <field name="state"/>
+                            <field name="payer" options="{'no_create': True}"/>
+                        </group>
+                        <group string="بازه زمانی سررسید">
+                            <field name="date_from"/>
+                            <field name="date_to" required="1"/>
+                            <field name="bank_name" placeholder="مثلاً: ملت، صادرات، ملی..."/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="print_report" type="object" string="چاپ گزارش (PDF)" class="btn-primary"/>
+                    <button string="انصراف" class="btn-secondary" special="cancel"/>
+                </footer> 
+            </form>
+        </field>
+    </record>
+
+    <record id="action_cheque_report_wizard" model="ir.actions.act_window">
+        <field name="name">گزارش جامع چک‌ها</field>
+        <field name="res_model">cheque.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="cheque_report_wizard_form_view"/>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View: OdooLearn Iran Accounting Setup Wizard (10 Distinct Steps) -->
+    <record id="view_odoolearn_iran_accounting_setup_wizard_form" model="ir.ui.view">
+        <field name="name">odoolearn.iran.accounting.setup.wizard.form</field>
+        <field name="model">odoolearn.iran.accounting.setup.wizard</field>
+        <field name="arch" type="xml">
+            <form string="ویزارد پیکربندی حسابداری ایران" class="o_iran_accounting_wizard">
+                <header>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="step_diagnosis,step_base_settings,step_chart_of_accounts,step_taxes,step_journals,step_partner_defaults,step_inventory_valuation,step_fiscal_positions,step_preview,step_finished"/>
+                </header>
+
+                <sheet>
+                    <!-- STEP 1: Diagnosis & Overview -->
+                    <div invisible="state != 'step_diagnosis'">
+                        <div class="alert alert-primary d-flex align-items-center mb-3" role="status">
+                            <div>
+                                <h5 class="fw-bold mb-1 fs-5">گام اول: بررسی اولیه و ارزیابی تشخیصی وضعیت سیستم (OdooLearn.ir)</h5>
+                                <p class="mb-0 small">سیستم وضعیت حسابداری فعلی شرکت را بررسی نموده است. برای شروع مراحل پیکربندی، شرکت هدف را انتخاب و وضعیت کشور و ارز را بررسی فرمایید.</p>
+                            </div>
+                        </div>
+
+                        <!-- Company & Country Quick Configuration Card -->
+                        <div class="card shadow-sm p-3 mb-3 bg-light border-0">
+                            <div class="row align-items-center mb-2 pb-2 border-bottom">
+                                <div class="col-md-6">
+                                    <group class="m-0 p-0">
+                                        <field name="company_id" options="{'no_create': True, 'no_open': True}"/>
+                                    </group>
+                                </div>
+                                <div class="col-md-6 text-end">
+                                    <button name="action_quick_set_iran_country"
+                                            string="⚡ تنظیم فوری کشور و ارز شرکت بر روی «ایران (IR)»"
+                                            type="object"
+                                            class="btn btn-warning fw-bold shadow-sm"
+                                            invisible="is_iran_country"
+                                            help="با کلیک روی این دکمه، کشور شرکت، کشور مالیاتی، سال مالی شمسی و ارز ریال بدون اعشار فوراً تنظیم می‌شوند."/>
+                                    <span class="badge bg-success text-white px-3 py-2 fs-6" invisible="not is_iran_country">
+                                        🇮🇷 کشور شرکت بر روی ایران منطبق است
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label for="company_country_id" class="form-label fw-bold small mb-1">کشور اصلی شرکت (Company Country):</label>
+                                    <field name="company_country_id" options="{'no_create': True, 'no_open': True}"/>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="company_fiscal_country_id" class="form-label fw-bold small mb-1">کشور داخلی مالیاتی (Fiscal Country):</label>
+                                    <field name="company_fiscal_country_id" options="{'no_create': True, 'no_open': True}"/>
+                                </div>
+                                <div class="col-md-4">
+                                    <label for="currency_id" class="form-label fw-bold small mb-1">ارز پایه شرکت (Company Currency):</label>
+                                    <field name="currency_id" options="{'no_create': True, 'no_open': True}"/>
+                                </div>
+                            </div>
+                        </div>
+
+                        <field name="is_iran_country" invisible="1"/>
+                        <field name="diagnosis_summary_html" widget="html" nolabel="1" readonly="1"/>
+                    </div>
+
+                    <!-- STEP 2: Base Settings, Domestic Country & Zero-Decimal Currency & Fiscal Year -->
+                    <div invisible="state != 'step_base_settings'">
+                        <div class="alert alert-primary d-flex align-items-center mb-3" role="status">
+                            <div>
+                                <h5 class="fw-bold mb-1 fs-5">گام دوم: تنظیمات پایه، کشور مالیاتی، سال مالی و ارز ریال</h5>
+                                <p class="mb-0 small">تنظیم کشور شرکت، کشور داخلی حسابداری، بسته محلی‌سازی، دوره سال مالی شمسی و ارز ریال بدون اعشار در این مرحله انجام می‌شود.</p>
+                            </div>
+                        </div>
+                        <div class="card shadow-sm p-4 bg-light border-0">
+                            <group>
+                                <field name="apply_base_settings"/>
+                            </group>
+                            <group invisible="not apply_base_settings">
+                                <group string="🌍 کشور و سال مالیاتی">
+                                    <field name="company_country_id" string="کشور اصلی شرکت" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="company_fiscal_country_id" string="کشور مالیاتی داخلی" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="set_iran_country"/>
+                                    <field name="set_iran_fiscal_country"/>
+                                    <field name="set_shamsi_fiscalyear"/>
+                                    <div class="text-muted small">
+                                        • تنظیم پایان سال مالی شرکت بر روی <strong>۲۹ اسفند (۲۰ مارس - پایان سال شمسی)</strong>
+                                    </div>
+                                </group>
+                                <group string="💰 ارز پایه و قالب‌بندی اعداد">
+                                    <field name="currency_id" string="ارز پایه شرکت" options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="set_irr_currency"/>
+                                    <div class="text-muted small">
+                                        • تنظیم ارز پایه شرکت روی <strong>ریال ایران (IRR)</strong><br/>
+                                        • <strong>حذف کامل اعشار و ممیزهای صفر</strong> در نمایش مبالغ ریالی<br/>
+                                        • روش گردکردن مالیات: <strong>Round per Line</strong>
+                                    </div>
+                                </group>
+                            </group>
+                        </div>
+                    </div>
+
+                    <!-- STEP 3: Chart of Accounts & Groups -->
+                    <div invisible="state != 'step_chart_of_accounts'">
+                        <div class="alert alert-primary d-flex align-items-center mb-3" role="status">
+                            <div>
+                                <h5 class="fw-bold mb-1 fs-5">گام سوم: ساختار درخت حساب‌ها و گروه‌های حساب پیشنهادی ایران</h5>
+                                <p class="mb-0 small">تعریف ۳۰+ حساب کلیدی و ۸ گروه حساب استاندارد در قالب دارایی‌ها، بدهی‌ها، سرمایه، درآمدها، بهای تمام‌شده و هزینه‌ها.</p>
+                            </div>
+                        </div>
+                        <div class="card shadow-sm p-4 bg-light border-0">
+                            <group>
+                                <field name="apply_coa"/>
+                                <field name="code_digits" invisible="not apply_coa"/>
+                            </group>
+                            <div class="row g-2 mt-2" invisible="not apply_coa">
+                                <div class="col-md-6">
+                                    <div class="p-2 border rounded bg-white small">
+                                        <strong>📂 گروه ۱۱:</strong> دارایی‌های جاری (صندوق، بانک، چک‌ها، اسناد و انبار)
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-2 border rounded bg-white small">
+                                        <strong>📂 گروه ۱۲:</strong> دارایی‌های غیرجاری و ثابت (زمین، ابنیه، تجهیزات، استهلاک)
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-2 border rounded bg-white small">
+                                        <strong>📂 گروه ۲۱:</strong> بدهی‌های جاری (فروشندگان، اسناد پرداختی، مالیات، بیمه)
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-2 border rounded bg-white small">
+                                        <strong>📂 گروه ۲۲:</strong> بدهی‌های بلندمدت (تسهیلات بانکی، ذخیره سنوات)
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-2 border rounded bg-white small">
+                                        <strong>📂 گروه ۳۱:</strong> حقوق صاحبان سهام و سرمایه (سرمایه، اندوخته‌ها، سود انباشته)
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-2 border rounded bg-white small">
+                                        <strong>📂 گروه ۴۱:</strong> درآمدها و فروش کالا و خدمات
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-2 border rounded bg-white small">
+                                        <strong>📂 گروه ۵۱:</strong> بهای تمام‌شده کالای فروش‌رفته و خدمات
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-2 border rounded bg-white small">
+                                        <strong>📂 گروه ۶۱:</strong> هزینه‌های اداری، عمومی، فروش، پرسنلی و استهلاک
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="alert alert-secondary mt-3 small" role="status">
+                                <strong>نکته مهم:</strong> حساب‌های موجود قبلی در سیستم به هیچ وجه حذف یا تغییر نخواهند کرد و با حفظ ایمنی کامل، حساب‌های منطبق استفاده مجدد خواهند شد.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STEP 4: Taxes & VAT -->
+                    <div invisible="state != 'step_taxes'">
+                        <div class="alert alert-primary d-flex align-items-center mb-3" role="status">
+                            <div>
+                                <h5 class="fw-bold mb-1 fs-5">گام چهارم: مالیات‌ها و عوارض ارزش افزوده و معافیت‌ها</h5>
+                                <p class="mb-0 small">پیکربندی گروه‌های مالیاتی، مالیات بر ارزش افزوده فروش و خرید (با اتصال حساب‌های بدهی و اعتبار مالیاتی)، معافیت ماده ۹ و صادرات نرخ صفر.</p>
+                            </div>
+                        </div>
+                        <div class="card shadow-sm p-4 bg-light border-0">
+                            <group>
+                                <field name="apply_taxes"/>
+                            </group>
+                            <group invisible="not apply_taxes">
+                                <group string="نرخ‌های مالیاتی جاری">
+                                    <field name="vat_sales_rate"/>
+                                    <field name="vat_purchase_rate"/>
+                                </group>
+                                <group string="عناوین مالیاتی پیش‌فرض">
+                                    <div class="text-muted small">
+                                        • مالیات و عوارض ارزش افزوده فروش (۱۰٪) [حساب بدهی مالیاتی ۲۱۱۱۰۱]<br/>
+                                        • مالیات و عوارض ارزش افزوده خرید (۱۰٪) [حساب اعتبار مالیاتی ۱۱۱۴۱۷]<br/>
+                                        • فروش و خرید معاف از ارزش افزوده (۰٪)<br/>
+                                        • صادرات کالا و خدمات با نرخ صفر (۰٪)
+                                    </div>
+                                </group>
+                            </group>
+                        </div>
+                    </div>
+
+                    <!-- STEP 5: Specialized Journals -->
+                    <div invisible="state != 'step_journals'">
+                        <div class="alert alert-primary d-flex align-items-center mb-3" role="status">
+                            <div>
+                                <h5 class="fw-bold mb-1 fs-5">گام پنجم: دفاتر روزنامه تخصصی بازار ایران</h5>
+                                <p class="mb-0 small">فعال‌سازی ژورنال‌های کاربردی و تخصصی بازار ایران به همراه اتصال خودکار حساب‌های پیش‌فرض مرتبط به هر دفتر روزنامه.</p>
+                            </div>
+                        </div>
+                        <div class="card shadow-sm p-4 bg-light border-0">
+                            <group>
+                                <field name="apply_journals"/>
+                            </group>
+                            <div class="row g-2 mt-2" invisible="not apply_journals">
+                                <div class="col-md-6">
+                                    <div class="p-2 border rounded bg-white small">
+                                        <strong>📥 اسناد دریافتنی / چک‌های دریافتی (CHQR):</strong> چک‌های دریافتی مشتریان [حساب ۱۱۱۲۰۳]
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-2 border rounded bg-white small">
+                                        <strong>📤 اسناد پرداختنی / چک‌های پرداختی (CHQP):</strong> چک‌های پرداختی به فروشندگان [حساب ۲۱۱۰۰۳]
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-2 border rounded bg-white small">
+                                        <strong>⚖️ تعدیلات و تهاتر ارزش افزوده (VATAD):</strong> تهاتر فصلی مالیات [حساب ۲۱۱۱۰۱]
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-2 border rounded bg-white small">
+                                        <strong>💱 تفاوت تسعیر نرخ ارز (EXCH):</strong> سود و زیان تسعیر ارزی [حساب ۶۱۱۵۰۱]
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-2 border rounded bg-white small">
+                                        <strong>🔒 عملیات بستن حساب‌ها (CLOSE):</strong> اختتامیه و افتتاحیه پایان دوره [حساب ۳۱۳۰۰۱]
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-2 border rounded bg-white small">
+                                        <strong>📦 اسناد انبار (STKIR):</strong> اسناد ورود، خروج و ارزش‌گذاری موجودی انبار [حساب ۱۱۱۶۰۵]
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STEP 6: Partner Accounts & Payment Terms -->
+                    <div invisible="state != 'step_partner_defaults'">
+                        <div class="alert alert-primary d-flex align-items-center mb-3" role="status">
+                            <div>
+                                <h5 class="fw-bold mb-1 fs-5">گام ششم: پیش‌فرض‌های طرف‌حساب‌ها، بانک و شروط پرداخت ایران</h5>
+                                <p class="mb-0 small">تنظیم حساب‌های پیش‌فرض دریافتنی/پرداختنی، حساب معلق بانک، انتقال بین‌بانکی و شروط پرداخت رایج بازرگانی ایران.</p>
+                            </div>
+                        </div>
+                        <div class="card shadow-sm p-4 bg-light border-0">
+                            <group>
+                                <field name="apply_partner_defaults"/>
+                                <field name="apply_payment_terms"/>
+                            </group>
+                            <div class="row g-2 mt-2" invisible="not apply_partner_defaults">
+                                <div class="col-md-6">
+                                    <div class="p-2 border rounded bg-white small">
+                                        <strong>👥 دریافتنی مشتریان:</strong> ۱۱۱۳۰۱ (حساب‌های دریافتنی تجاری)
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-2 border rounded bg-white small">
+                                        <strong>👥 پرداختنی فروشندگان:</strong> ۲۱۱۰۰۱ (حساب‌های پرداختنی تجاری)
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-2 border rounded bg-white small">
+                                        <strong>🏦 حساب معلق بانکی:</strong> ۱۱۱۰۰۷ (وجوه در راه / تعلیق بانکی)
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-2 border rounded bg-white small">
+                                        <strong>🔁 انتقال بین‌بانکی:</strong> ۱۱۱۰۰۸ (حساب واسط انتقال نقدینگی)
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="text-muted small mt-2" invisible="not apply_payment_terms">
+                                <strong>شروط پرداخت آماده فعال‌سازی:</strong> نقدی، ۱۵ روزه، ۳۰ روزه، ۴۵ روزه، ۶۰ روزه، ۹۰ روزه، پرداخت دو مرحله‌ای (۵۰٪ نقد - ۵۰٪ ۳۰ روزه).
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STEP 7: Inventory Valuation & Product Accounts -->
+                    <div invisible="state != 'step_inventory_valuation'">
+                        <div class="alert alert-primary d-flex align-items-center mb-3" role="status">
+                            <div>
+                                <h5 class="fw-bold mb-1 fs-5">گام هفتم: ارزش‌گذاری موجودی انبار، کالاها، تسعیر ارز و تخفیفات</h5>
+                                <p class="mb-0 small">پیکربندی حساب‌های درآمد و هزینه کالا، ارزش‌گذاری انبار، سود و زیان تسعیر ارز و تخفیفات نقدی زودهنگام.</p>
+                            </div>
+                        </div>
+                        <div class="card shadow-sm p-4 bg-light border-0">
+                            <group>
+                                <field name="apply_product_defaults"/>
+                                <field name="apply_inventory_defaults"/>
+                                <field name="inventory_valuation_mode" invisible="not apply_inventory_defaults"/>
+                            </group>
+                            <div class="row g-2 mt-2">
+                                <div class="col-md-6">
+                                    <div class="p-2 border rounded bg-white small">
+                                        <strong>📦 درآمد فروش کالا:</strong> ۴۱۱۰۰۱ | <strong>بهای تمام‌شده:</strong> ۵۱۱۰۰۱
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-2 border rounded bg-white small">
+                                        <strong>📦 موجودی انبار:</strong> ۱۱۱۶۰۵ | <strong>واسط ورود/خروج:</strong> ۱۱۱۶۰۶ و ۱۱۱۶۰۷
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-2 border rounded bg-white small">
+                                        <strong>💱 سود تسعیر ارز:</strong> ۴۱۲۰۰۲ | <strong>زیان تسعیر ارز:</strong> ۶۱۱۵۰۱
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-2 border rounded bg-white small">
+                                        <strong>🏷️ تخفیف نقدی خرید:</strong> ۵۱۱۰۰۴ | <strong>تخفیف نقدی فروش:</strong> ۴۱۱۱۰۲
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STEP 8: Fiscal Positions -->
+                    <div invisible="state != 'step_fiscal_positions'">
+                        <div class="alert alert-primary d-flex align-items-center mb-3" role="status">
+                            <div>
+                                <h5 class="fw-bold mb-1 fs-5">گام هشتم: موقعیت‌های مالیاتی (Fiscal Positions) با نگاشت خودکار</h5>
+                                <p class="mb-0 small">نگاشت خودکار و واقعی مالیات‌ها برای انواع مشتریان و فروشندگان (داخلی مشمول، معاف ماده ۹، صادرات و واردات).</p>
+                            </div>
+                        </div>
+                        <div class="card shadow-sm p-4 bg-light border-0">
+                            <group>
+                                <field name="apply_fiscal_positions"/>
+                            </group>
+                            <div class="text-muted small mt-2" invisible="not apply_fiscal_positions">
+                                • <strong>مشتریان داخلی مشمول ارزش افزوده:</strong> اعمال خودکار نرخ استاندارد ۱۰٪<br/>
+                                • <strong>مشتریان داخلی معاف از مالیات:</strong> نگاشت ۱۰٪ ➔ ۰٪ معاف موضوع ماده ۹ قانون مالیات ارزش افزوده<br/>
+                                • <strong>مشتریان خارجی / صادرات:</strong> نگاشت ۱۰٪ ➔ ۰٪ صادرات ماده ۱۰ قانون مالیات بر ارزش افزوده<br/>
+                                • <strong>واردات کالا و خدمات:</strong> نگاشت خرید مشمول ۱۰٪ ➔ بدون مالیات در فاکتور (پرداخت در گمرک)
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- STEP 9: Preview & Confirmation -->
+                    <div invisible="state != 'step_preview'">
+                        <field name="preview_summary_html" widget="html" nolabel="1" readonly="1"/>
+                    </div>
+
+                    <!-- STEP 10: Execution Result -->
+                    <div invisible="state != 'step_finished'">
+                        <field name="execution_result_html" widget="html" nolabel="1" readonly="1"/>
+                    </div>
+                </sheet>
+
+                <footer class="d-flex justify-content-between align-items-center w-100">
+                    <div>
+                        <button string="انصراف" class="btn btn-outline-secondary" special="cancel"
+                                invisible="state == 'step_finished'"/>
+
+                        <button string="بستن پنجره" class="btn btn-secondary" special="cancel"
+                                invisible="state != 'step_finished'"/>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button name="action_prev_step" string="مرحله قبلی ➡️" type="object" class="btn btn-secondary"
+                                invisible="state in ('step_diagnosis', 'step_finished')"/>
+
+                        <button name="action_next_step" string="⬅️ مرحله بعدی" type="object" class="btn btn-primary"
+                                invisible="state in ('step_preview', 'step_finished')"/>
+
+                        <button name="action_apply_setup" string="✅ تایید و اعمال نهایی پیکربندی" type="object" class="btn btn-success fw-bold"
+                                invisible="state != 'step_preview'"/>
+
+                        <button name="action_view_dashboard" string="📊 مشاهده داشبورد سلامت" type="object" class="btn btn-primary"
+                                invisible="state != 'step_finished'"/>
+
+                        <button name="action_view_logs" string="📜 مشاهده گزارش لاگ" type="object" class="btn btn-outline-secondary"
+                                invisible="state != 'step_finished'"/>
+                    </div>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

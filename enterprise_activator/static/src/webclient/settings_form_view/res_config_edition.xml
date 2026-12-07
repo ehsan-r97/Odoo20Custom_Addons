@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- 
+Copyright (C) 2024-Today: Sina Mohammadi - OdooLearn (https://odoolearn.ir/)
+Author: Sina Mohammadi (سینا محمدی)
+License: LGPL-3 (http://www.gnu.org/licenses/lgpl-3.0.html)
+-->
+<templates xml:space="preserve">
+
+    <t t-inherit="res_config_edition" t-inherit-mode="extension">
+        <xpath expr="//h5" position="replace">
+            <h5 class="text-success fw-bold d-flex align-items-center gap-1">
+                <i class="fa fa-check-circle"/>
+                <span>Database expiration: Forever (OdooLearn.ir)</span>
+            </h5>
+        </xpath>
+    </t>
+
+</templates>

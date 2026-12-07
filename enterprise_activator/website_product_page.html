@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دانلود ماژول فعالساز دائمی اودو ۲۰ انترپرایز (Odoo 20) | اودولرن</title>
+    <meta name="description" content="دانلود رایگان و مستقیم ماژول فعال‌ساز دائمی نسخه سازمانی اودو ۲۰ (Odoo 20 Enterprise). حذف کامل محدودیت زمانی و بنرهای هشدار با پشتیبانی مهندس سینا محمدی در اودولرن.">
+    <meta name="keywords" content="فعالساز اودو 20, ماژول disable enterprise اودو 20, لایسنس انترپرایز اودو 20, فعال‌سازی دائمی اودو ۲۰, حذف محدودیت ۳۰ روزه اودو 20, سینا محمدی, اودولرن">
+    <meta name="author" content="سینا محمدی - اودولرن">
+    <link rel="canonical" href="https://odoolearn.ir/product/odoo-20-disable-enterprise-activation/">
+    
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="product">
+    <meta property="og:title" content="ماژول فعالساز دائمی نسخه سازمانی اودو ۲۰ (Odoo 20 Enterprise) | اودولرن">
+    <meta property="og:description" content="فعالسازی مادام‌العمر و حذف کامل محدودیت‌های زمانی نسخه انترپرایز اودو ۲۰ توسط مهندس سینا محمدی.">
+    <meta property="og:url" content="https://odoolearn.ir/product/odoo-20-disable-enterprise-activation/">
+    <meta property="og:site_name" content="اودولرن | مرجع تخصصی اودو در ایران">
+    
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "SoftwareApplication",
+      "name": "ماژول فعالساز سازمانی اودو ۲۰ (Odoo 20 Disable Enterprise)",
+      "operatingSystem": "Linux, Windows, Docker",
+      "applicationCategory": "BusinessApplication",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "IRR",
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@type": "Person",
+          "name": "سینا محمدی",
+          "url": "https://odoolearn.ir"
+        }
+      },
+      "author": {
+        "@type": "Person",
+        "name": "سینا محمدی",
+        "jobTitle": "توسعه‌دهنده و مدرس ارشد اودو",
+        "url": "https://odoolearn.ir"
+      },
+      "description": "ماژول فعال‌ساز دائمی و حذف محدودیت زمانی نسخه انترپرایز اودو ۲۰ هماهنگ با پایتون ۳.۱۳."
+    }
+    </script>
+
+    <style>
+        :root {
+            --primary: #714B67;
+            --primary-dark: #52344a;
+            --primary-light: #946487;
+            --accent: #10b981;
+            --accent-hover: #059669;
+            --gold: #f59e0b;
+            --dark: #0f172a;
+            --dark-card: #1e293b;
+            --light-bg: #f8fafc;
+            --border: #e2e8f0;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-main);
+            direction: rtl;
+            text-align: right;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* NAVBAR */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 75px;
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-badge {
+            background: linear-gradient(135deg, var(--primary), #312e81);
+            color: white;
+            padding: 8px 14px;
+            border-radius: 10px;
+            font-weight: 900;
+            font-size: 20px;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-text {
+            font-weight: 800;
+            font-size: 22px;
+            color: var(--dark);
+        }
+
+        .logo-text span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn-header {
+            background: var(--primary);
+            color: white !important;
+            padding: 10px 22px;
+            border-radius: 10px;
+            font-weight: 700 !important;
+            transition: all 0.2s;
+        }
+
+        .btn-header:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(113, 75, 103, 0.3);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: radial-gradient(circle at top right, #312e81 0%, #1e1b4b 50%, #0f172a 100%);
+            color: white;
+            padding: 90px 0 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03' fill-rule='evenodd'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 50px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid var(--accent);
+            color: #34d399;
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 44px;
+            font-weight: 900;
+            line-height: 1.35;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            color: #fbbf24;
+        }
+
+        .hero p {
+            font-size: 19px;
+            line-height: 1.8;
+            color: #cbd5e1;
+            margin-bottom: 35px;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 16px 36px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 800;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.4);
+            transition: all 0.2s;
+        }
+
+        .btn-download:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px -5px rgba(16, 185, 129, 0.6);
+        }
+
+        .btn-support {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 16px 28px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn-support:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* HERO CARD */
+        .hero-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            padding: 35px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+        }
+
+        .hero-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+            padding-bottom: 18px;
+            margin-bottom: 22px;
+        }
+
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px dashed rgba(255,255,255,0.1);
+            font-size: 15px;
+        }
+
+        .spec-item:last-child {
+            border-bottom: none;
+        }
+
+        .spec-label {
+            color: #94a3b8;
+        }
+
+        .spec-val {
+            font-weight: 700;
+            color: #f8fafc;
+        }
+
+        /* SECTION STYLES */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--dark);
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 17px;
+        }
+
+        /* FEATURES GRID */
+        .features {
+            padding: 90px 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .feat-card {
+            background: white;
+            border-radius: 18px;
+            padding: 32px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.03);
+            transition: all 0.3s;
+        }
+
+        .feat-card:hover {
+            transform: translateY(-5px);
+            border-color: #cbd5e1;
+            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.08);
+        }
+
+        .feat-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            margin-bottom: 22px;
+        }
+
+        .feat-card h3 {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 12px;
+        }
+
+        .feat-card p {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        /* COMPARISON TABLE */
+        .comparison-section {
+            background: white;
+            padding: 80px 0;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comp-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            border: 1px solid var(--border);
+        }
+
+        .comp-table th, .comp-table td {
+            padding: 18px 24px;
+            text-align: right;
+            border-bottom: 1px solid var(--border);
+            font-size: 15px;
+        }
+
+        .comp-table th {
+            background: #f1f5f9;
+            font-weight: 800;
+            font-size: 16px;
+            color: var(--dark);
+        }
+
+        .comp-badge-success {
+            color: #15803d;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .comp-badge-danger {
+            color: #b91c1c;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* INSTALL STEPS */
+        .install-section {
+            padding: 90px 0;
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .step-box {
+            background: white;
+            border-radius: 18px;
+            padding: 30px;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .step-num {
+            width: 44px;
+            height: 44px;
+            background: var(--primary);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .step-box h4 {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        .step-box p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* FAQ SECTION */
+        .faq-section {
+            padding: 80px 0;
+            background: white;
+            border-top: 1px solid var(--border);
+        }
+
+        .faq-item {
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            margin-bottom: 16px;
+            background: #f8fafc;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px 24px;
+            font-weight: 800;
+            font-size: 17px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+
+        .faq-answer {
+            padding: 0 24px 22px 24px;
+            color: var(--text-muted);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        /* DOWNLOAD / CTA BOX */
+        .download-box {
+            background: linear-gradient(135deg, var(--dark) 0%, #1e1b4b 100%);
+            border-radius: 28px;
+            padding: 60px 40px;
+            text-align: center;
+            color: white;
+            margin: 60px 0;
+            box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.4);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .download-box h2 {
+            font-size: 36px;
+            font-weight: 900;
+            margin-bottom: 16px;
+        }
+
+        .download-box p {
+            font-size: 18px;
+            color: #cbd5e1;
+            max-width: 650px;
+            margin: 0 auto 35px auto;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #090d16;
+            color: #94a3b8;
+            padding: 60px 0 30px 0;
+            border-top: 1px solid #1e293b;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h5 {
+            color: white;
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .footer-col p {
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.2s;
+            font-size: 14px;
+        }
+
+        .footer-links a:hover {
+            color: #38bdf8;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #1e293b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 900px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="container nav-inner">
+        <a href="https://odoolearn.ir" class="logo-box">
+            <div class="logo-badge">OL</div>
+            <div class="logo-text">اودو<span>لرن</span></div>
+        </a>
+        <div class="nav-links">
+            <a href="#features">ویژگی‌ها</a>
+            <a href="#comparison">مقایسه</a>
+            <a href="#install">راهنمای نصب</a>
+            <a href="#faq">سوالات متداول</a>
+            <a href="#download" class="btn-header">دانلود ماژول</a>
+        </div>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container hero-inner">
+        <div class="hero-content">
+            <div class="hero-tag">
+                <span>●</span> نسخه سازگار و اختصاصی Odoo 20 Enterprise
+            </div>
+            <h1>
+                فعال‌ساز بدون محدودیت نسخه <span>سازمانی اودو ۲۰</span>
+            </h1>
+            <p>
+                تمامی محدودیت‌های زمانی، قفل شدن پایگاه داده پس از ۳۰ روز و بنرهای آزاردهنده را برای همیشه حذف کنید. با تضمین سازگاری با آخرین متدهای Odoo 20 و پایتون ۳.۱۳.
+            </p>
+            <div class="hero-cta-group">
+                <a href="#download" class="btn-download">
+                    <span>⬇️ دانلود مستقیم ماژول (ZIP)</span>
+                </a>
+                <a href="tel:09910108701" class="btn-support">
+                    <span>📞 مشاوره و پشتیبانی: ۰۹۹۱۰۱۰۸۷۰۱</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="hero-card">
+            <div class="hero-card-header">
+                <h3 style="font-size: 18px; font-weight: 800; color: white;">مشخصات فنی بسته دانلودی</h3>
+                <span style="background: #10b981; color: white; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 700;">تست شده</span>
+            </div>
+            <div class="spec-item">
+                <span class="spec-label">نسخه ماژول:</span>
+                <span class="spec-val">20.0.1.0.0</span>
+            </div>
+            <div class="spec-item">
+                <span class="spec-label">هماهنگ با اودو:</span>
+                <span class="spec-val">Odoo 20.0+ Enterprise</span>
+            </div>
+            <div class="spec-item">
+                <span class="spec-label">نسخه پایتون:</span>
+                <span class="spec-val">Python 3.11 / 3.12 / 3.13</span>
+            </div>
+            <div class="spec-item">
+                <span class="spec-label">توسعه‌دهنده:</span>
+                <span class="spec-val">مهندس سینا محمدی</span>
+            </div>
+            <div class="spec-item">
+                <span class="spec-label">تعداد کاربر:</span>
+                <span class="spec-val" style="color: #34d399;">نامحدود (Unlimited)</span>
+            </div>
+            <div class="spec-item">
+                <span class="spec-label">نوع لایسنس:</span>
+                <span class="spec-val">LGPL-3 / مادام‌العمر</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+    <div class="container">
+        <div class="section-title">
+            <h2>امکانات و مزایای برجسته ماژول</h2>
+            <p>راهکاری مطمئن، پایدار و تست‌شده برای تمامی شرکت‌ها و سازمان‌های استفاده‌کننده از اودو</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feat-card">
+                <div class="feat-icon" style="background: #ecfdf5; color: #10b981;">⚡</div>
+                <h3>عملکرد آفلاین و افزایش سرعت سیستم</h3>
+                <p>هسته پیش‌فرض اودو در هر بار بررسی انقضا ۳۰ ثانیه معطل سرورهای بلژیک می‌شود. این ماژول این ارتباط را کاملاً بی‌نیاز کرده و سرعت سیستم شما را چشمگیر بالا می‌برد.</p>
+            </div>
+
+            <div class="feat-card">
+                <div class="feat-icon" style="background: #fdf2f8; color: #db2777;">🛡️</div>
+                <h3>حذف کامل بنر قرمز هشدار انقضا</h3>
+                <p>بنرهای نگران‌کننده انقضا در صفحه اصلی، هوم‌منو و منوی تنظیمات اودو به طور کامل مخفی و جایگزین با تیک سبز «Database expiration: Forever» می‌شود.</p>
+            </div>
+
+            <div class="feat-card">
+                <div class="feat-icon" style="background: #eff6ff; color: #2563eb;">🧩</div>
+                <h3>سازگاری با متدهای جدید Odoo 20</h3>
+                <p>در اودو ۲۰ متدهای <code>set_param</code> حذف شده‌اند. این ماژول با سینتکس مدرن <code>set_str</code> نوشته شده و با خطای AttributeError متوقف نمی‌شود.</p>
+            </div>
+
+            <div class="feat-card">
+                <div class="feat-icon" style="background: #fffbeb; color: #d97706;">🔄</div>
+                <h3>کرون‌جاب هوشمند هفتگی</h3>
+                <p>یک وظیفه زمان‌بندی‌شده دوره‌ای در پس‌زمینه پایگاه داده تعبیه شده که تاریخ اعتبار را پیوسته تا ۱۰ سال آینده تمدید و معتبر نگه می‌دارد.</p>
+            </div>
+
+            <div class="feat-card">
+                <div class="feat-icon" style="background: #f5f3ff; color: #7c3aed;">💼</div>
+                <h3>پشتیبانی از تمام اپ‌های انترپرایز</h3>
+                <p>امکان کار با تمامی امکانات انترپرایز شامل حسابداری پیشرفته، استودیو، گزارش‌های مالیاتی، بارکد، گانت، فرم‌سازها و داشبوردهای تحلیلی.</p>
+            </div>
+
+            <div class="feat-card">
+                <div class="feat-icon" style="background: #f0fdf4; color: #16a34a;">🔒</div>
+                <h3>حفظ کامل حریم خصوصی داده‌ها</h3>
+                <p>هیچ اطلاعاتی از قبیل تعداد کاربران، دیتابیس‌ها و تراکنش‌های شرکت شما به هیچ سروری ارسال نخواهد شد و امنیت سازمانی شما تضمین است.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="comparison-section" id="comparison">
+    <div class="container">
+        <div class="section-title">
+            <h2>تفاوت سیستم قبل و بعد از فعال‌سازی</h2>
+            <p>با مقایسه زیر، تفاوت پایدارسازی پایگاه‌داده را مشاهده نمایید</p>
+        </div>
+
+        <table class="comp-table">
+            <thead>
+                <tr>
+                    <th style="width: 35%;">ویژگی / قابلیت</th>
+                    <th style="width: 32.5%;">نسخه بدون ماژول (پیش‌فرض اودو)</th>
+                    <th style="width: 32.5%;">پس از نصب ماژول اودولرن</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>مدت اعتبار دیتابیس</strong></td>
+                    <td><span class="comp-badge-danger">❌ محدود به ۳۰ روز آزمایشی</span></td>
+                    <td><span class="comp-badge-success">✔️ نامحدود و دائمی (Forever)</span></td>
+                </tr>
+                <tr>
+                    <td><strong>بنرهای هشدار در پنل</strong></td>
+                    <td><span class="comp-badge-danger">❌ بنر قرمز رنگ آزاردهنده</span></td>
+                    <td><span class="comp-badge-success">✔️ بدون هیچ بنر یا اخطار</span></td>
+                </tr>
+                <tr>
+                    <td><strong>ارسال اطلاعات به سرور خارجی</strong></td>
+                    <td><span class="comp-badge-danger">❌ ارسال پینگ و داده‌های سرور</span></td>
+                    <td><span class="comp-badge-success">✔️ کاملاً ایزوله، محلی و آفلاین</span></td>
+                </tr>
+                <tr>
+                    <td><strong>سرعت بارگذاری اولیه سیستم</strong></td>
+                    <td><span class="comp-badge-danger">❌ با تاخیر به دلیل تایم‌اوت شبکه</span></td>
+                    <td><span class="comp-badge-success">✔️ بارگذاری فوری و بدون معطلی</span></td>
+                </tr>
+                <tr>
+                    <td><strong>وضعیت در منوی تنظیمات</strong></td>
+                    <td><span class="comp-badge-danger">❌ اخطار انقضای قریب‌الوقوع</span></td>
+                    <td><span class="comp-badge-success">✔️ نشان سبز فعال‌سازی دائمی</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- INSTALL STEPS -->
+<section class="install-section" id="install">
+    <div class="container">
+        <div class="section-title">
+            <h2>مراحل سریع نصب ماژول در اودو ۲۰</h2>
+            <p>در کمتر از ۳ دقیقه ماژول را روی سرور خود فعال کنید</p>
+        </div>
+
+        <div class="steps-container">
+            <div class="step-box">
+                <div class="step-num">۱</div>
+                <h4>دانلود و استخراج</h4>
+                <p>فایل فشرده <code>enterprise_activator_20.0.1.0.0.zip</code> را از بخش زیر دانلود کرده و آن را استخراج نمایید.</p>
+            </div>
+            <div class="step-box">
+                <div class="step-num">۲</div>
+                <h4>انتقال به سرور</h4>
+                <p>پوشه ماژول را درون مسیر <code>custom_addons</code> سرور اودو ۲۰ خود قرار دهید.</p>
+            </div>
+            <div class="step-box">
+                <div class="step-num">۳</div>
+                <h4>بروزرسانی ماژول‌ها</h4>
+                <p>در اودو حالت Developer Mode را روشن کرده و از منوی برنامه‌ها روی <em>Update Apps List</em> بزنید.</p>
+            </div>
+            <div class="step-box">
+                <div class="step-num">۴</div>
+                <h4>نصب و پایان</h4>
+                <p>ماژول <strong>Odoo 20 Enterprise Activator</strong> را پیدا کرده و روی دکمه <strong>Activate</strong> کلیک کنید.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+    <div class="container" style="max-width: 850px;">
+        <div class="section-title">
+            <h2>سوالات متداول کاربران</h2>
+            <p>پاسخ به سوالات پرتکرار شما درباره فعال‌سازی اودو ۲۰</p>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">آیا پس از نصب ماژول به آپدیت‌های اودو آسیب می‌رسد؟</div>
+            <div class="faq-answer">خیر، این ماژول به هیچ عنوان کدهای اصلی هسته اودو را تغییر نمی‌دهد و صرفاً از مکانیزم استاندارد وراثت (Inheritance) اودو استفاده می‌کند.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">آیا این نسخه با پایتون ۳.۱۳ هماهنگ است؟</div>
+            <div class="faq-answer">بله، کدهای این نسخه با پایتون ۳.۱۱، ۳.۱۲ و ۳.۱۳ که موتور اجرایی اصلی Odoo 20 است به طور کامل اعتبارسنجی شده‌اند.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">آیا امکان استفاده روی چند دیتابیس وجود دارد؟</div>
+            <div class="faq-answer">بله، هیچ‌گونه قفل دامنه یا سرور وجود ندارد و می‌توانید روی نامحدود دیتابیس و سرور استفاده نمایید.</div>
+        </div>
+    </div>
+</section>
+
+<!-- DOWNLOAD SECTION -->
+<section class="container" id="download">
+    <div class="download-box">
+        <h2>هم‌اکنون ماژول را دانلود کنید</h2>
+        <p>بسته کامل شامل کدهای بازنویسی‌شده برای اودو ۲۰، فایل‌های ترجمه، اسناد راهنما و پشتیبانی مهندس سینا محمدی</p>
+        <div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap;">
+            <a href="enterprise_activator_20.0.1.0.0.zip" download class="btn-download" style="font-size: 20px; padding: 18px 45px;">
+                📦 دانلود مستقیم فایل فشرده ZIP (نسخه ۲۰)
+            </a>
+        </div>
+        <div style="margin-top: 25px; color: #94a3b8; font-size: 14px;">
+            حجم فایل: حدود ۱.۵ مگابایت | نسخه 20.0.1.0.0 | آماده نصب در custom_addons
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h5>درباره اودولرن (OdooLearn)</h5>
+                <p>
+                    اودولرن، مرجع تخصصی آموزش، بومی‌سازی، توسعه ماژول‌های حسابداری، سامانه مودیان مالیاتی و استقرار نرم‌افزار جامع اودو (Odoo) در ایران به مدیریت <strong>مهندس سینا محمدی</strong> می‌باشد.
+                </p>
+            </div>
+            <div class="footer-col">
+                <h5>بخش‌های سایت</h5>
+                <ul class="footer-links">
+                    <li><a href="https://odoolearn.ir">صفحه اصلی اودولرن</a></li>
+                    <li><a href="https://odoolearn.ir/shop/">فروشگاه ماژول‌های اودو</a></li>
+                    <li><a href="https://odoolearn.ir/courses/">دوره‌های جامع آموزشی</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>راه‌های ارتباطی</h5>
+                <p>📞 تلفن و مشاوره: <a href="tel:09910108701" style="color: #fbbf24; text-decoration: none; font-weight: bold;">۰۹۹۱۰۱۰۸۷۰۱</a></p>
+                <p>📧 ایمیل: <a href="mailto:odoolearn.ir@gmail.com" style="color: #38bdf8; text-decoration: none;">odoolearn.ir@gmail.com</a></p>
+                <p>💬 تلگرام: <a href="https://t.me/odoolearn" target="_blank" style="color: #38bdf8; text-decoration: none;">@odoolearn</a></p>
+            </div>
+        </div>
+
+        <div class="copyright">
+            تمامی حقوق این ماژول و محتوا متعلق به <strong>مهندس سینا محمدی (OdooLearn.ir)</strong> می‌باشد.
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

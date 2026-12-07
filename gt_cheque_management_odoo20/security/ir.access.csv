@@ -1,0 +1,11 @@
+id,name,model_id,group_id/id,operation,domain
+access_cheque_manage_user,cheque.manage.user,cheque.manage,gt_cheque_management_odoo20.group_cheque_user,cru,
+access_cheque_manage_manager,cheque.manage.manager,cheque.manage,gt_cheque_management_odoo20.group_cheque_manager,crud,
+ir_rule_cheque_manage_multi_company,Cheque: Multi Company,cheque.manage,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+access_cheque_cash_wizard,cheque.cash.wizard,cheque.cash.wizard,gt_cheque_management_odoo20.group_cheque_user,crud,
+access_cheque_transfer_wizard,cheque.transfer.wizard,cheque.transfer.wizard,gt_cheque_management_odoo20.group_cheque_user,crud,
+access_cheque_outgoing_wizard,cheque.outgoing.wizard,cheque.outgoing.wizard,gt_cheque_management_odoo20.group_cheque_user,crud,
+access_cheque_deposit_wizard,cheque.deposit.wizard,cheque.deposit.wizard,gt_cheque_management_odoo20.group_cheque_user,crud,
+access_cheque_report_wizard,cheque.report.wizard,cheque.report.wizard,gt_cheque_management_odoo20.group_cheque_user,crud,
+access_cheque_guide,cheque.guide,cheque.guide,base.group_user,crud,
+access_account_journal_cheque_user,account.journal.cheque.user,account.journal,gt_cheque_management_odoo20.group_cheque_user,r,

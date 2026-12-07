@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_company_form_moadian" model="ir.ui.view">
+        <field name="name">res.company.form.moadian</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="سامانه مودیان مالیاتی" name="moadian_config">
+                    <div class="mb-3">
+                        <button name="action_moadian_generate_test_keys"
+                                type="object"
+                                string="تولید کلیدهای آزمایشی (Sandbox/Test)"
+                                class="btn btn-secondary me-2"
+                                icon="fa-key"/>
+                        <button name="action_moadian_test_connection"
+                                type="object"
+                                string="تست اتصال به سامانه مودیان"
+                                class="btn btn-primary"
+                                icon="fa-plug"/>
+                    </div>
+                    <group>
+                        <group string="مشخصات مودی و حافظه مالیاتی">
+                            <field name="moadian_enabled" widget="boolean_toggle"/>
+                            <field name="moadian_environment"/>
+                            <field name="moadian_fiscal_id" placeholder="مثال: A11B22"/>
+                            <field name="moadian_economic_code" placeholder="شماره اقتصادی ۱۴ رقمی"/>
+                            <field name="moadian_national_id" placeholder="شناسه ملی ۱۱ رقمی / کد ملی ۱۰ رقمی"/>
+                            <field name="moadian_branch_code" placeholder="0000"/>
+                            <field name="moadian_postal_code" placeholder="کد پستی ۱۰ رقمی"/>
+                        </group>
+                        <group string="تنظیمات پیش‌فرض صورتحساب">
+                            <field name="moadian_default_inty"/>
+                            <field name="moadian_default_inp"/>
+                            <field name="moadian_serial_sequence"/>
+                            <field name="moadian_auto_inquiry" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    <group string="کلیدهای رمزنگاری و امضای دیجیتال (PEM)">
+                        <field name="moadian_private_key" placeholder="-----BEGIN PRIVATE KEY-----"/>
+                        <field name="moadian_certificate" placeholder="-----BEGIN CERTIFICATE-----"/>
+                        <field name="moadian_tax_org_public_key" placeholder="-----BEGIN PUBLIC KEY-----"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

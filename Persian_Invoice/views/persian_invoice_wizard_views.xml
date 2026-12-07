@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 6-Step Setup Wizard View -->
+    <record id="view_persian_invoice_setup_wizard_form" model="ir.ui.view">
+        <field name="name">persian.invoice.setup.wizard.form</field>
+        <field name="model">persian.invoice.setup.wizard</field>
+        <field name="arch" type="xml">
+            <form string="راه‌اندازی اولیه فاکتور و پیش‌فاکتور فارسی">
+                <header>
+                    <field name="step" widget="statusbar" statusbar_visible="1,2,3,4,5,6"/>
+                </header>
+                <sheet>
+                    <div invisible="step != '1'">
+                        <h4>مرحله ۱: انتخاب نوع کسب‌وکار</h4>
+                        <p class="text-muted">نوع فعالیت شرکت خود را انتخاب کنید تا بهترین ساختار فاکتور پیشنهاد شود.</p>
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="business_type"/>
+                        </group>
+                    </div>
+
+                    <div invisible="step != '2'">
+                        <h4>مرحله ۲: انتخاب قالب چاپی و ظاهر</h4>
+                        <p class="text-muted">قالب پیش‌فرض فاکتور، پیش‌فاکتور، فونت و رنگ سازمانی را انتخاب کنید.</p>
+                        <group>
+                            <group>
+                                <field name="invoice_template"/>
+                                <field name="quotation_template"/>
+                            </group>
+                            <group>
+                                <field name="font_family"/>
+                                <field name="primary_color" widget="color"/>
+                                <field name="secondary_color" widget="color"/>
+                            </group>
+                        </group>
+                    </div>
+
+                    <div invisible="step != '3'">
+                        <h4>مرحله ۳: پروفایل پیش‌فرض مشتریان</h4>
+                        <p class="text-muted">نام پروفایل پیش‌فرض شرکت را تعیین کنید (یا یک پروفایل موجود را انتخاب نمایید).</p>
+                        <group>
+                            <field name="profile_id"/>
+                            <field name="profile_name"/>
+                        </group>
+                    </div>
+
+                    <div invisible="step != '4'">
+                        <h4>مرحله ۴: اطلاعات سربرگ، هویت و مهر/امضا</h4>
+                        <group>
+                            <group>
+                                <field name="national_code"/>
+                                <field name="economic_code"/>
+                                <field name="registration_no"/>
+                                <field name="bank_iban"/>
+                            </group>
+                            <group>
+                                <field name="show_logo"/>
+                                <field name="show_signature"/>
+                                <field name="show_bank_info"/>
+                                <field name="signature" widget="image" class="oe_avatar"/>
+                            </group>
+                        </group>
+                    </div>
+
+                    <div invisible="step != '5'">
+                        <h4>مرحله ۵: عناوین و ستون‌های جدول</h4>
+                        <group>
+                            <group string="عناوین">
+                                <field name="label_seller"/>
+                                <field name="label_buyer"/>
+                                <field name="label_item_desc"/>
+                            </group>
+                            <group string="ستون‌ها و QR">
+                                <field name="col_code"/>
+                                <field name="col_discount"/>
+                                <field name="col_tax"/>
+                                <field name="show_qr_code"/>
+                            </group>
+                        </group>
+                    </div>
+
+                    <div invisible="step != '6'">
+                        <h4>مرحله ۶: پیش‌نمایش و تأیید نهایی</h4>
+                        <div class="alert alert-success" role="alert">
+                            تنظیمات انتخابی شما آماده ذخیره به عنوان <strong>پروفایل پیش‌فرض شرکت</strong> است. پس از تأیید، تمام فاکتورها و پیش‌فاکتورهای جدید با یک کلیک با این تنظیمات چاپ خواهند شد.
+                        </div>
+                        <group>
+                            <group>
+                                <field name="profile_name" readonly="1"/>
+                                <field name="business_type" readonly="1"/>
+                                <field name="invoice_template" readonly="1"/>
+                                <field name="quotation_template" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="font_family" readonly="1"/>
+                                <field name="show_logo" readonly="1"/>
+                                <field name="show_signature" readonly="1"/>
+                                <field name="show_qr_code" readonly="1"/>
+                            </group>
+                        </group>
+                    </div>
+                </sheet>
+                <footer>
+                    <button name="action_prev" type="object" string="مرحله قبل" class="btn-secondary" invisible="step == '1'"/>
+                    <button name="action_next" type="object" string="مرحله بعد" class="btn-primary" invisible="step == '6'"/>
+                    <button name="action_apply" type="object" string="تأیید و ذخیره به عنوان پیش‌فرض" class="btn-success" invisible="step != '6'"/>
+                    <button string="انصراف" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Print with Alternative Template Wizard -->
+    <record id="view_persian_invoice_print_wizard_form" model="ir.ui.view">
+        <field name="name">persian.invoice.print.wizard.form</field>
+        <field name="model">persian.invoice.print.wizard</field>
+        <field name="arch" type="xml">
+            <form string="چاپ با قالب جایگزین">
+                <group>
+                    <field name="template"/>
+                    <field name="informal"/>
+                </group>
+                <footer>
+                    <button name="action_print" type="object" string="چاپ PDF" class="btn-primary"/>
+                    <button string="انصراف" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

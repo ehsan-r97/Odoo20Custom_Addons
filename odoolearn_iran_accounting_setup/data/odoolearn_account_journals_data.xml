@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Iranian Accounting Specialized Journals Reference (OdooLearn.ir) -->
+    <data noupdate="1">
+        <!-- Managed dynamically and safely by OdooLearn Accounting Setup Engine per active company -->
+    </data>
+</odoo>

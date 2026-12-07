@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="100%" height="100%">
+  <defs>
+    <filter id="shadow3" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#000" flood-opacity="0.15"/>
+    </filter>
+  </defs>
+  <rect width="900" height="500" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" filter="url(#shadow3)"/>
+  
+  <!-- Header -->
+  <rect width="900" height="70" rx="12" fill="#714B67"/>
+  <rect y="50" width="900" height="20" fill="#714B67"/>
+  <text x="860" y="42" fill="#FFFFFF" font-family="Tahoma" font-size="20" font-weight="bold" text-anchor="end">صورتحساب فروش کالا و خدمات رسمی</text>
+  <text x="40" y="42" fill="#FFD166" font-family="Tahoma" font-size="16" font-weight="bold">شماره فاکتور: INV/26-27/0001</text>
+
+  <!-- Parties Info -->
+  <rect x="460" y="90" width="410" height="95" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="850" y="115" fill="#0F172A" font-family="Tahoma" font-size="13" font-weight="bold" text-anchor="end">فروشنده: شرکت پیشرو فناوری نوین ارقام (سهامی خاص)</text>
+  <text x="850" y="140" fill="#475569" font-family="Tahoma" font-size="11" text-anchor="end">شناسه ملی: 10103456789 | کد اقتصادی: 411389765432</text>
+  <text x="850" y="165" fill="#475569" font-family="Tahoma" font-size="11" text-anchor="end">نشانی: تهران، ولیعصر، برج نگین، طبقه ۸ | تلفن: 021-88776655</text>
+
+  <rect x="30" y="90" width="410" height="95" rx="6" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="420" y="115" fill="#0F172A" font-family="Tahoma" font-size="13" font-weight="bold" text-anchor="end">خریدار: شرکت صنایع فولاد و لوله‌سازی اهواز (سهامی عام)</text>
+  <text x="420" y="140" fill="#475569" font-family="Tahoma" font-size="11" text-anchor="end">شناسه ملی: 10860123456 | تلفن: 061-33445566</text>
+  <text x="420" y="165" fill="#475569" font-family="Tahoma" font-size="11" text-anchor="end">نشانی: اهواز، شهرک صنعتی شماره ۲، بلوار فولاد، پلاک ۱۲</text>
+
+  <!-- Lines Table -->
+  <rect x="30" y="205" width="840" height="35" fill="#E2E8F0"/>
+  <text x="850" y="228" fill="#1E293B" font-family="Tahoma" font-size="12" font-weight="bold" text-anchor="end">شرح کالا یا خدمات</text>
+  <text x="470" y="228" fill="#1E293B" font-family="Tahoma" font-size="12" font-weight="bold" text-anchor="middle">تعداد</text>
+  <text x="350" y="228" fill="#1E293B" font-family="Tahoma" font-size="12" font-weight="bold" text-anchor="middle">مبلغ واحد (ریال)</text>
+  <text x="210" y="228" fill="#1E293B" font-family="Tahoma" font-size="12" font-weight="bold" text-anchor="middle">مالیات (۱۰٪)</text>
+  <text x="80" y="228" fill="#1E293B" font-family="Tahoma" font-size="12" font-weight="bold" text-anchor="middle">مبلغ کل (ریال)</text>
+
+  <!-- Row 1 -->
+  <line x1="30" y1="275" x2="870" y2="275" stroke="#E2E8F0"/>
+  <text x="850" y="262" fill="#334155" font-family="Tahoma" font-size="12" text-anchor="end">سرور رکمونت HPE ProLiant DL380 Gen11</text>
+  <text x="470" y="262" fill="#334155" font-family="Tahoma" font-size="12" text-anchor="middle">۲ دستگاه</text>
+  <text x="350" y="262" fill="#334155" font-family="Tahoma" font-size="12" text-anchor="middle">۶۹۰,۰۰۰,۰۰۰</text>
+  <text x="210" y="262" fill="#16A34A" font-family="Tahoma" font-size="12" text-anchor="middle">۱۳۸,۰۰۰,۰۰۰</text>
+  <text x="80" y="262" fill="#0F172A" font-family="Tahoma" font-size="12" font-weight="bold" text-anchor="middle">۱,۵۱۸,۰۰۰,۰۰۰</text>
+
+  <!-- Row 2 -->
+  <line x1="30" y1="315" x2="870" y2="315" stroke="#E2E8F0"/>
+  <text x="850" y="302" fill="#334155" font-family="Tahoma" font-size="12" text-anchor="end">سوئیچ سیسکو Cisco Catalyst WS-C9300-24T</text>
+  <text x="470" y="302" fill="#334155" font-family="Tahoma" font-size="12" text-anchor="middle">۲ عدد</text>
+  <text x="350" y="302" fill="#334155" font-family="Tahoma" font-size="12" text-anchor="middle">۲۶۵,۰۰۰,۰۰۰</text>
+  <text x="210" y="302" fill="#16A34A" font-family="Tahoma" font-size="12" text-anchor="middle">۵۳,۰۰۰,۰۰۰</text>
+  <text x="80" y="302" fill="#0F172A" font-family="Tahoma" font-size="12" font-weight="bold" text-anchor="middle">۵۸۳,۰۰۰,۰۰۰</text>
+
+  <!-- Row 3 -->
+  <line x1="30" y1="355" x2="870" y2="355" stroke="#E2E8F0"/>
+  <text x="850" y="342" fill="#334155" font-family="Tahoma" font-size="12" text-anchor="end">خدمات تخصصی استقرار و مجازی‌سازی VMware vSphere 8</text>
+  <text x="470" y="342" fill="#334155" font-family="Tahoma" font-size="12" text-anchor="middle">۱ خدمت</text>
+  <text x="350" y="342" fill="#334155" font-family="Tahoma" font-size="12" text-anchor="middle">۱۴۰,۰۰۰,۰۰۰</text>
+  <text x="210" y="342" fill="#16A34A" font-family="Tahoma" font-size="12" text-anchor="middle">۱۴,۰۰۰,۰۰۰</text>
+  <text x="80" y="342" fill="#0F172A" font-family="Tahoma" font-size="12" font-weight="bold" text-anchor="middle">۱۵۴,۰۰۰,۰۰۰</text>
+
+  <!-- Totals Box -->
+  <rect x="30" y="380" width="380" height="95" rx="8" fill="#F1F5F9" stroke="#CBD5E1"/>
+  <text x="390" y="405" fill="#475569" font-family="Tahoma" font-size="12" text-anchor="end">جمع کل پایه (بدون مالیات):</text>
+  <text x="60" y="405" fill="#1E293B" font-family="Tahoma" font-size="12" font-weight="bold">۲,۰۵۰,۰۰۰,۰۰۰ ریال</text>
+  <text x="390" y="430" fill="#475569" font-family="Tahoma" font-size="12" text-anchor="end">مالیات و عوارض ارزش افزوده (۱۰٪):</text>
+  <text x="60" y="430" fill="#16A34A" font-family="Tahoma" font-size="12" font-weight="bold">۲۰۵,۰۰۰,۰۰۰ ریال</text>
+  <text x="390" y="458" fill="#0F172A" font-family="Tahoma" font-size="14" font-weight="bold" text-anchor="end">مبلغ نهایی قابل پرداخت:</text>
+  <text x="60" y="458" fill="#714B67" font-family="Tahoma" font-size="15" font-weight="bold">۲,۲۵۵,۰۰۰,۰۰۰ ریال</text>
+
+  <!-- Paid Stamp -->
+  <g transform="translate(680, 400)">
+    <rect width="140" height="50" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+    <text x="70" y="32" fill="#166534" font-family="Tahoma" font-size="16" font-weight="bold" text-anchor="middle">تسویه کامل (PAID)</text>
+  </g>
+</svg>

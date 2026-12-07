@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E1B2E"/>
+      <stop offset="100%" stop-color="#2D1537"/>
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- Background Window -->
+  <rect width="900" height="520" rx="14" fill="#F1F5F9"/>
+  <!-- Top Bar -->
+  <rect width="900" height="50" rx="14" fill="#714B67"/>
+  <rect y="36" width="900" height="14" fill="#714B67"/>
+  <circle cx="30" cy="25" r="6" fill="#EF4444"/>
+  <circle cx="50" cy="25" r="6" fill="#F59E0B"/>
+  <circle cx="70" cy="25" r="6" fill="#10B981"/>
+  <text x="450" y="32" fill="#FFFFFF" font-family="Tahoma, Segoe UI" font-size="15" font-weight="bold" text-anchor="middle">داشبورد وضعیت و پایش سلامت حسابداری ایران (OdooLearn.ir)</text>
+
+  <!-- Header Banner -->
+  <rect x="30" y="70" width="840" height="85" rx="10" fill="url(#bgGrad)" filter="url(#shadow)"/>
+  <text x="840" y="105" fill="#FFD166" font-family="Tahoma, Segoe UI" font-size="18" font-weight="bold" text-anchor="end">شرکت پیشرو فناوری نوین ارقام (سهامی خاص)</text>
+  <text x="840" y="133" fill="#E2E8F0" font-family="Tahoma, Segoe UI" font-size="13" text-anchor="end">وضعیت تجمیعی سیستم: سیستم کاملاً پیکربندی شده است (Fully Configured) 🟢</text>
+  <rect x="50" y="92" width="130" height="40" rx="20" fill="#10B981"/>
+  <text x="115" y="117" fill="#FFFFFF" font-family="Tahoma, Segoe UI" font-size="13" font-weight="bold" text-anchor="middle">امتیاز سلامت: ۱۰۰٪</text>
+
+  <!-- Card 1: Country & Currency -->
+  <rect x="465" y="175" width="405" height="150" rx="10" fill="url(#cardGrad)" stroke="#E2E8F0" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="858" y="175" width="12" height="150" rx="4" fill="#3B82F6"/>
+  <text x="845" y="205" fill="#1E293B" font-family="Tahoma, Segoe UI" font-size="15" font-weight="bold" text-anchor="end">🌍 کشور، محلی‌سازی، سال مالی و ارز پایه</text>
+  <text x="845" y="240" fill="#475569" font-family="Tahoma" font-size="13" text-anchor="end">کشور شرکت و کشور مالیاتی:</text>
+  <rect x="490" y="224" width="90" height="24" rx="12" fill="#DCFCE7"/>
+  <text x="535" y="240" fill="#166534" font-family="Tahoma" font-size="11" font-weight="bold" text-anchor="middle">🟢 ایران (IR)</text>
+  <text x="845" y="275" fill="#475569" font-family="Tahoma" font-size="13" text-anchor="end">پایان دوره سال مالی:</text>
+  <rect x="490" y="259" width="140" height="24" rx="12" fill="#DCFCE7"/>
+  <text x="560" y="275" fill="#166534" font-family="Tahoma" font-size="11" font-weight="bold" text-anchor="middle">🟢 ۲۹ اسفند (۲۰ مارس)</text>
+  <text x="845" y="310" fill="#475569" font-family="Tahoma" font-size="13" text-anchor="end">ارز پایه رسمی سیستم:</text>
+  <rect x="490" y="294" width="130" height="24" rx="12" fill="#DCFCE7"/>
+  <text x="555" y="310" fill="#166534" font-family="Tahoma" font-size="11" font-weight="bold" text-anchor="middle">🟢 IRR (بدون اعشار)</text>
+
+  <!-- Card 2: Chart of Accounts -->
+  <rect x="30" y="175" width="415" height="150" rx="10" fill="url(#cardGrad)" stroke="#E2E8F0" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="433" y="175" width="12" height="150" rx="4" fill="#06B6D4"/>
+  <text x="420" y="205" fill="#1E293B" font-family="Tahoma, Segoe UI" font-size="15" font-weight="bold" text-anchor="end">📑 ساختار حساب‌ها و دفاتر روزنامه</text>
+  <text x="420" y="240" fill="#475569" font-family="Tahoma" font-size="13" text-anchor="end">کدینگ حساب‌ها (Chart of Accounts):</text>
+  <rect x="50" y="224" width="110" height="24" rx="12" fill="#DCFCE7"/>
+  <text x="105" y="240" fill="#166534" font-family="Tahoma" font-size="11" font-weight="bold" text-anchor="middle">🟢 ۱۰۰ حساب فعال</text>
+  <text x="420" y="275" fill="#475569" font-family="Tahoma" font-size="13" text-anchor="end">گروه‌های حساب استاندارد ایران:</text>
+  <rect x="50" y="259" width="145" height="24" rx="12" fill="#DCFCE7"/>
+  <text x="122" y="275" fill="#166534" font-family="Tahoma" font-size="11" font-weight="bold" text-anchor="middle">🟢 ۸ گروه حساب (۱۱-۶۱)</text>
+  <text x="420" y="310" fill="#475569" font-family="Tahoma" font-size="13" text-anchor="end">دفاتر روزنامه تخصصی (چک/انبار/تسعیر):</text>
+  <rect x="50" y="294" width="120" height="24" rx="12" fill="#DCFCE7"/>
+  <text x="110" y="310" fill="#166534" font-family="Tahoma" font-size="11" font-weight="bold" text-anchor="middle">🟢 ۱۳ دفتر روزنامه</text>
+
+  <!-- Card 3: Taxes -->
+  <rect x="465" y="345" width="405" height="145" rx="10" fill="url(#cardGrad)" stroke="#E2E8F0" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="858" y="345" width="12" height="145" rx="4" fill="#10B981"/>
+  <text x="845" y="375" fill="#1E293B" font-family="Tahoma, Segoe UI" font-size="15" font-weight="bold" text-anchor="end">⚖️ مالیات‌ها و موقعیت‌های مالیاتی</text>
+  <text x="845" y="410" fill="#475569" font-family="Tahoma" font-size="13" text-anchor="end">مالیات ارزش افزوده فروش و خرید:</text>
+  <rect x="490" y="394" width="145" height="24" rx="12" fill="#DCFCE7"/>
+  <text x="562" y="410" fill="#166534" font-family="Tahoma" font-size="11" font-weight="bold" text-anchor="middle">🟢 ۱۰٪ فروش و ۱۰٪ خرید</text>
+  <text x="845" y="450" fill="#475569" font-family="Tahoma" font-size="13" text-anchor="end">موقعیت‌های مالیاتی (معاف/صادرات):</text>
+  <rect x="490" y="434" width="130" height="24" rx="12" fill="#DCFCE7"/>
+  <text x="555" y="450" fill="#166534" font-family="Tahoma" font-size="11" font-weight="bold" text-anchor="middle">🟢 ۵ موقعیت فعال</text>
+
+  <!-- Card 4: Partner Accounts -->
+  <rect x="30" y="345" width="415" height="145" rx="10" fill="url(#cardGrad)" stroke="#E2E8F0" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="433" y="345" width="12" height="145" rx="4" fill="#F59E0B"/>
+  <text x="420" y="375" fill="#1E293B" font-family="Tahoma, Segoe UI" font-size="15" font-weight="bold" text-anchor="end">👥 حساب‌های پیش‌فرض و اسناد تجاری</text>
+  <text x="420" y="410" fill="#475569" font-family="Tahoma" font-size="13" text-anchor="end">حساب دریافتنی مشتریان:</text>
+  <rect x="50" y="394" width="135" height="24" rx="12" fill="#DCFCE7"/>
+  <text x="117" y="410" fill="#166534" font-family="Tahoma" font-size="11" font-weight="bold" text-anchor="middle">🟢 111301 تجاری</text>
+  <text x="420" y="450" fill="#475569" font-family="Tahoma" font-size="13" text-anchor="end">حساب پرداختنی تأمین‌کنندگان:</text>
+  <rect x="50" y="434" width="135" height="24" rx="12" fill="#DCFCE7"/>
+  <text x="117" y="450" fill="#166534" font-family="Tahoma" font-size="11" font-weight="bold" text-anchor="middle">🟢 211001 تجاری</text>
+</svg>

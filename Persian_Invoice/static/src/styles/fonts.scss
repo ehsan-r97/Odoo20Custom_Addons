@@ -1,0 +1,54 @@
+/* True-Unicode Persian & Bilingual Fonts for Odoo 20 PDF Reports */
+@font-face {
+  font-family: 'B Yekan';
+  src: url('/Persian_Invoice/static/src/fonts/BYekan.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'B Yekan';
+  src: url('/Persian_Invoice/static/src/fonts/BYekan-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'vazirmatn-fd';
+  src: url('/Persian_Invoice/static/src/fonts/Vazirmatn-FD-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'vazirmatn-fd';
+  src: url('/Persian_Invoice/static/src/fonts/Vazirmatn-FD-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'vazirmatn-fd';
+  src: url('/Persian_Invoice/static/src/fonts/Vazirmatn-FD-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+.header,
+.page,
+.footer,
+.page *,
+.header *,
+.footer * {
+  font-family: 'vazirmatn-fd', 'B Yekan', 'Tahoma', sans-serif;
+}
+
+.persian-page h2,
+.persian-page h2 * {
+  font-weight: 800;
+  font-size: 19px !important;
+}
+
+.persian-page bdi {
+  unicode-bidi: isolate;
+}

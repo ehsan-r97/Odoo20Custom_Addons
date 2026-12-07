@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Calendar View for Invoices and Bills -->
+    <record id="view_account_move_calendar" model="ir.ui.view">
+        <field name="name">account.move.calendar</field>
+        <field name="model">account.move</field>
+        <field name="arch" type="xml">
+            <calendar string="فاکتورها و صورت‌حساب‌ها"
+                      mode="month"
+                      date_start="invoice_date"
+                      color="state"
+                      event_limit="5"
+                      quick_create="0"
+                      create="0">
+                <field name="partner_id" avatar_field="avatar_128"/>
+                <field name="amount_total" widget="monetary"/>
+                <field name="state" filters="1"/>
+                <field name="payment_state" widget="badge"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- Add Calendar View to Customer Invoices -->
+    <record id="account.action_move_out_invoice_type" model="ir.actions.act_window">
+        <field name="view_mode">list,kanban,calendar,form,pivot,graph,activity</field>
+    </record>
+
+    <!-- Add Calendar View to Vendor Bills -->
+    <record id="account.action_move_in_invoice_type" model="ir.actions.act_window">
+        <field name="view_mode">list,kanban,calendar,form,pivot,graph,activity</field>
+    </record>
+</odoo>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_moadian" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.moadian</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='account']" position="inside">
+                <block title="سامانه مودیان مالیاتی ایران (OdooLearn Moadian)" name="moadian_settings_block">
+                    <setting id="moadian_enable_setting"
+                             string="فعال‌سازی سامانه مودیان"
+                             help="ارسال صورتحساب‌های الکترونیکی، تولید شماره مالیاتی ۲۲ کاراکتری و استعلام خودکار از سامانه مودیان">
+                        <field name="moadian_enabled"/>
+                        <div class="content-group mt-3" invisible="not moadian_enabled">
+                            <div class="row mb-2">
+                                <label for="moadian_environment" class="col-lg-4 o_light_label"/>
+                                <div class="col-lg-8">
+                                    <field name="moadian_environment" class="w-100"/>
+                                </div>
+                            </div>
+                            <div class="row mb-2">
+                                <label for="moadian_fiscal_id" class="col-lg-4 o_light_label"/>
+                                <div class="col-lg-8">
+                                    <field name="moadian_fiscal_id" placeholder="مثال: A11B22" class="w-100"/>
+                                </div>
+                            </div>
+                            <div class="row mb-2">
+                                <label for="moadian_economic_code" class="col-lg-4 o_light_label"/>
+                                <div class="col-lg-8">
+                                    <field name="moadian_economic_code" placeholder="شماره اقتصادی ۱۴ رقمی" class="w-100"/>
+                                </div>
+                            </div>
+                            <div class="row mb-2">
+                                <label for="moadian_national_id" class="col-lg-4 o_light_label"/>
+                                <div class="col-lg-8">
+                                    <field name="moadian_national_id" placeholder="شناسه ملی یا کد ملی" class="w-100"/>
+                                </div>
+                            </div>
+                            <div class="row mb-2">
+                                <label for="moadian_default_inty" class="col-lg-4 o_light_label"/>
+                                <div class="col-lg-8">
+                                    <field name="moadian_default_inty" class="w-100"/>
+                                </div>
+                            </div>
+                            <div class="row mb-2">
+                                <label for="moadian_default_inp" class="col-lg-4 o_light_label"/>
+                                <div class="col-lg-8">
+                                    <field name="moadian_default_inp" class="w-100"/>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <label for="moadian_auto_inquiry" class="col-lg-4 o_light_label"/>
+                                <div class="col-lg-8">
+                                    <field name="moadian_auto_inquiry"/>
+                                </div>
+                            </div>
+                            <div class="mt-2">
+                                <button name="action_moadian_generate_test_keys"
+                                        type="object"
+                                        string="تولید کلیدهای آزمایشی (Test RSA)"
+                                        class="btn btn-secondary me-2"
+                                        icon="fa-key"/>
+                                <button name="action_moadian_test_connection"
+                                        type="object"
+                                        string="تست اتصال به سامانه مودیان"
+                                        class="btn btn-primary"
+                                        icon="fa-plug"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

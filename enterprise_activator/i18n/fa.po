@@ -1,0 +1,31 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* enterprise_activator
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0+e\n"
+"Report-Msgid-Bugs-To: odoolearn.ir@gmail.com\n"
+"POT-Creation-Date: 2026-09-21 06:00+0000\n"
+"PO-Revision-Date: 2026-09-21 06:00+0000\n"
+"Last-Translator: Sina Mohammadi <odoolearn.ir@gmail.com>\n"
+"Language-Team: Persian <odoolearn.ir@gmail.com>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: enterprise_activator
+#: model:ir.module.module,shortdesc:enterprise_activator.module_enterprise_activator
+msgid "Odoo 20 Enterprise Activator | فعالساز دائمی انترپرایز اودو ۲۰"
+msgstr "فعالساز دائمی انترپرایز اودو ۲۰ (اودولرن)"
+
+#. module: enterprise_activator
+#: model:ir.model.fields,field_description:enterprise_activator.field_publisher_warranty_contract__display_name
+msgid "Display Name"
+msgstr "نام نمایشی"
+
+#. module: enterprise_activator
+#: model:ir.model.fields,field_description:enterprise_activator.field_publisher_warranty_contract__id
+msgid "ID"
+msgstr "شناسه"

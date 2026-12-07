@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <template id="report_saleorder_formal" name="Report Sale Order Formal">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-set="lang" t-value="doc.partner_id.lang"/>
+                    <t t-set="d" t-value="doc.with_context(lang=lang)._prepare_persian_report_data()"/>
+                    <t t-call="Persian_Invoice.report_persian_document" t-lang="lang"/>
+                </t>
+            </t>
+        </template>
+
+        <template id="report_saleorder_informal" name="Report Sale Order Informal">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-set="lang" t-value="doc.partner_id.lang"/>
+                    <t t-set="d" t-value="doc.with_context(lang=lang)._prepare_persian_report_data(force_informal=True)"/>
+                    <t t-call="Persian_Invoice.report_persian_document" t-lang="lang"/>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

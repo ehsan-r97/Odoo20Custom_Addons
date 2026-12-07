@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Form View: Iran Accounting Tutorial -->
+    <record id="view_odoolearn_iran_accounting_tutorial_form" model="ir.ui.view">
+        <field name="name">odoolearn.iran.accounting.tutorial.form</field>
+        <field name="model">odoolearn.iran.accounting.tutorial</field>
+        <field name="arch" type="xml">
+            <form string="آموزش تصویری و راهنمای حسابداری ایران" create="false" delete="false">
+                <header>
+                    <button name="action_open_wizard" string="🚀 اجرای ویزارد پیکربندی" type="object" class="btn-primary fw-bold"/>
+                    <button name="action_open_dashboard" string="📊 داشبورد سلامت" type="object" class="btn-secondary"/>
+                    <button name="action_open_coa" string="📑 درخت حساب‌ها" type="object" class="btn-outline-secondary"/>
+                    <button name="action_open_journals" string="📒 دفاتر روزنامه و چک‌ها" type="object" class="btn-outline-secondary"/>
+                    <button name="action_open_invoices" string="🧾 فاکتورهای فروش" type="object" class="btn-outline-secondary"/>
+                    <button name="action_open_blog" string="🌐 وبلاگ OdooLearn.ir" type="object" class="btn-outline-info"/>
+                </header>
+                <sheet>
+                    <field name="tutorial_html" widget="html" nolabel="1" readonly="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Server Action: Open Current Company's Tutorial -->
+    <record id="action_odoolearn_iran_accounting_tutorial" model="ir.actions.server">
+        <field name="name">آموزش تصویری حسابداری ایران</field>
+        <field name="model_id" ref="model_odoolearn_iran_accounting_tutorial"/>
+        <field name="state">code</field>
+        <field name="code">
+action = model.action_open_tutorial()
+        </field>
+    </record>
+</odoo>

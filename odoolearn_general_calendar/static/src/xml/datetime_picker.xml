@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Extend web.DateTimePicker main template for Odoo 20 / OWL 3 -->
+    <t t-inherit="web.DateTimePicker" t-inherit-mode="extension">
+
+        <!-- Enable Keyboard Accessibility and Strict Direction Attributes on Root Container -->
+        <xpath expr="//div[hasclass('o_datetime_picker')]" position="attributes">
+            <attribute name="tabindex">0</attribute>
+            <attribute name="t-on-keydown">this.onKeyDown</attribute>
+            <attribute name="t-att-dir">this.isPersianCalendar ? 'rtl' : 'ltr'</attribute>
+            <attribute name="t-attf-style">--DateTimePicker__Day-template-columns: 7; direction: {{ this.isPersianCalendar ? 'rtl' : 'ltr' }} !important;</attribute>
+            <attribute name="t-att-class">{'o_jalali_rtl': this.isPersianCalendar, 'o_gregorian_ltr': !this.isPersianCalendar, 'o_datetime_picker_reduced': !this.props.showWeekNumbers, 'o_dark_mode': this.isDarkMode, 'o_light_mode': !this.isDarkMode}</attribute>
+        </xpath>
+
+        <!-- Replace o_previous and o_next with bulletproof inline SVG chevrons -->
+        <xpath expr="//button[hasclass('o_previous')]" position="replace">
+            <button
+                class="o_previous btn btn-sm opacity-75 opacity-100-hover d-inline-flex align-items-center justify-content-center"
+                type="button"
+                t-on-click="this.previous"
+                tabindex="-1"
+                data-available-offline=""
+                t-att-title="this.activePrecisionLevel ? this.activePrecisionLevel.prevTitle : ''"
+            >
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6" />
+                </svg>
+            </button>
+        </xpath>
+        <xpath expr="//button[hasclass('o_next')]" position="replace">
+            <button
+                class="o_next btn btn-sm opacity-75 opacity-100-hover d-inline-flex align-items-center justify-content-center"
+                type="button"
+                t-on-click="this.next"
+                tabindex="-1"
+                data-available-offline=""
+                t-att-title="this.activePrecisionLevel ? this.activePrecisionLevel.nextTitle : ''"
+            >
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="9 18 15 12 9 6" />
+                </svg>
+            </button>
+        </xpath>
+
+        <!-- Replace static zoom_out with interactive Month & Year dropdown pills in Days view -->
+        <xpath expr="//button[hasclass('o_zoom_out')]" position="replace">
+            <t t-if="this.state.precision === 'days'">
+                <div class="o_jalali_header_titles d-flex align-items-center gap-1 ms-auto">
+                    <button
+                        class="btn btn-sm o_jalali_header_pill fw-bold d-inline-flex align-items-center gap-1"
+                        type="button"
+                        tabindex="-1"
+                        t-att-title="this.isPersianCalendar ? 'انتخاب ماه' : 'Select Month'"
+                        t-attf-style="font-family: {{ this.isPersianCalendar ? 'inherit' : '-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif' }}; font-feature-settings: 'ss01' off, 'locl' off !important;"
+                        t-on-click="this.openMonthSelector"
+                    >
+                        <span t-out="this.currentPickerMonthName" />
+                        <svg class="o_pill_caret ms-1" viewBox="0 0 24 24" width="10" height="10" fill="currentColor">
+                            <path d="M7 10l5 5 5-5z" />
+                        </svg>
+                    </button>
+                    <button
+                        class="btn btn-sm o_jalali_header_pill fw-bold d-inline-flex align-items-center gap-1"
+                        type="button"
+                        tabindex="-1"
+                        t-att-title="this.isPersianCalendar ? 'انتخاب سال' : 'Select Year'"
+                        t-attf-style="font-family: {{ this.isPersianCalendar ? 'inherit' : '-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif' }}; font-feature-settings: 'ss01' off, 'locl' off !important;"
+                        t-on-click="this.openYearSelector"
+                    >
+                        <span t-out="this.currentPickerYearFormatted" />
+                        <svg class="o_pill_caret ms-1" viewBox="0 0 24 24" width="10" height="10" fill="currentColor">
+                            <path d="M7 10l5 5 5-5z" />
+                        </svg>
+                    </button>
+                </div>
+            </t>
+            <t t-else="">
+                <button
+                    class="o_zoom_out o_datetime_button btn opacity-75 opacity-100-hover text-truncate"
+                    tabindex="-1"
+                    t-att-class="{ 'disabled': this.isLastPrecisionLevel }"
+                    t-att-title="!this.isLastPrecisionLevel and this.activePrecisionLevel.mainTitle"
+                    t-attf-style="font-family: {{ this.isPersianCalendar ? 'inherit' : '-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif' }}; font-feature-settings: 'ss01' off, 'locl' off !important;"
+                    t-on-click="this.zoomOut"
+                >
+                    <t t-foreach="this.titles" t-as="title" t-key="title">
+                        <strong class="o_header_part" t-out="title" />
+                    </t>
+                </button>
+            </t>
+        </xpath>
+
+        <!-- Set directional attributes on nav header to LTR for rock-solid stability -->
+        <xpath expr="//nav[hasclass('o_datetime_picker_header')]" position="attributes">
+            <attribute name="dir">ltr</attribute>
+            <attribute name="style">direction: ltr !important;</attribute>
+        </xpath>
+
+        <!-- Completely remove Range Toggler so the calendar popup is always a clean, normal single-date picker -->
+        <xpath expr="//div[@t-if='this.props.showRangeToggler']" position="replace" />
+
+        <!-- Replace web.DateTimePicker.Days call with clean 7-column grid and Today Dot -->
+        <xpath expr="//t[@t-call='web.DateTimePicker.Days']" position="replace">
+            <div
+                class="d-flex gap-3"
+                t-att-dir="this.isPersianCalendar ? 'rtl' : 'ltr'"
+                t-attf-style="direction: {{ this.isPersianCalendar ? 'rtl' : 'ltr' }} !important;"
+            >
+                <t t-foreach="this.items()" t-as="month" t-key="month.id">
+                    <div
+                        class="o_date_picker d-grid flex-grow-1 rounded overflow-auto"
+                        t-att-dir="this.isPersianCalendar ? 'rtl' : 'ltr'"
+                        t-attf-style="display: grid !important; grid-template-columns: repeat(7, 1fr) !important; grid-template-rows: repeat(7, auto) !important; direction: {{ this.isPersianCalendar ? 'rtl' : 'ltr' }} !important;"
+                        t-on-pointerleave="() => (this.state.hoveredDate = null)"
+                    >
+                        <t t-foreach="month.daysOfWeek" t-as="dayOfWeek" t-key="dayOfWeek[0]">
+                            <div
+                                class="o_day_of_week_cell fw-bolder d-flex align-items-center justify-content-center"
+                                t-att-title="dayOfWeek[1]"
+                                t-attf-style="font-family: {{ this.isPersianCalendar ? 'inherit' : '-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif !important' }}; font-feature-settings: 'ss01' off, 'locl' off !important;"
+                            >
+                                <div class="text-nowrap overflow-hidden" t-out="this.props.daysOfWeekFormat === 'narrow' ? dayOfWeek[2] : dayOfWeek[0]"/>
+                            </div>
+                        </t>
+                        <t t-foreach="month.weeks" t-as="week" t-key="week.number">
+                            <t t-foreach="week.days" t-as="itemInfo" t-key="itemInfo.id">
+                                <t t-set="arInfo" t-value="this.getActiveRangeInfo(itemInfo)" />
+                                <div
+                                    class="o_date_item_cell o_datetime_button cursor-pointer"
+                                    t-att-class="{
+                                        'o_out_of_range': itemInfo.isOutOfRange,
+                                        'o_selected': arInfo.isSelected,
+                                        'o_select_start': arInfo.isSelectStart,
+                                        'o_select_end': arInfo.isSelectEnd,
+                                        'o_highlighted': arInfo.isHighlighted,
+                                        'o_today': itemInfo.includesToday,
+                                        [itemInfo.extraClass]: true,
+                                    }"
+                                    t-att-disabled="!itemInfo.isValid"
+                                    t-attf-style="font-family: {{ this.isPersianCalendar ? 'inherit' : '-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif !important' }}; font-feature-settings: 'ss01' off, 'locl' off !important;"
+                                    t-on-pointerenter="() => (this.state.hoveredDate = itemInfo.range[0])"
+                                    t-on-click="() => this.zoomOrSelect(itemInfo)"
+                                >
+                                    <span class="o_date_num" t-out="itemInfo.label" />
+                                    <span t-if="itemInfo.includesToday" class="o_today_dot" />
+                                </div>
+                            </t>
+                        </t>
+                    </div>
+                </t>
+            </div>
+            <div t-if="this.props.type === 'datetime'" class="o_datetime_time_row d-flex gap-2 justify-content-between align-items-center mt-2 pt-2 border-top">
+                <div class="d-flex gap-2 align-items-center">
+                    <span class="text-secondary small fw-bold d-inline-flex align-items-center gap-1">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10" />
+                            <polyline points="12 6 12 12 16 14" />
+                        </svg>
+                        <span t-out="this.activeTimeLabel" />
+                    </span>
+                    <TimePicker
+                        t-if="this.activeTimeValue"
+                        value="this.activeTimeValue"
+                        onChange="(newTime) => this.onTimeChange(this.activeTimeIndex, newTime)"
+                        minutesRounding="this.props.rounding"
+                        showSeconds="this.props.rounding === 0"
+                    />
+                </div>
+                <t t-call-slot="buttons" />
+            </div>
+        </xpath>
+
+        <!-- Replace web.DateTimePicker.Grid call with strict 4x3 grid -->
+        <xpath expr="//t[@t-call='web.DateTimePicker.Grid']" position="replace">
+            <div
+                class="o_date_item_picker d-grid"
+                t-att-dir="this.isPersianCalendar ? 'rtl' : 'ltr'"
+                t-attf-style="display: grid !important; grid-template-columns: repeat(4, 1fr) !important; grid-template-rows: repeat(3, 1fr) !important; direction: {{ this.isPersianCalendar ? 'rtl' : 'ltr' }} !important;"
+            >
+                <t t-foreach="this.items()" t-as="itemInfo" t-key="itemInfo.id">
+                    <t t-set="arInfo" t-value="this.getActiveRangeInfo(itemInfo)" />
+                    <div
+                        class="o_date_item_cell o_datetime_button o_center cursor-pointer"
+                        t-att-class="{
+                            o_selected: arInfo.isSelected,
+                            o_select_start: arInfo.isSelectStart,
+                            o_select_end: arInfo.isSelectEnd,
+                            o_highlighted: arInfo.isHighlighted,
+                            o_today: itemInfo.includesToday,
+                        }"
+                        t-att-disabled="!itemInfo.isValid"
+                        t-attf-style="font-family: {{ this.isPersianCalendar ? 'inherit' : '-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif !important' }}; font-feature-settings: 'ss01' off, 'locl' off !important;"
+                        t-on-click="() => this.zoomOrSelect(itemInfo)"
+                    >
+                        <span class="o_date_num" t-out="itemInfo.label" />
+                    </div>
+                </t>
+            </div>
+        </xpath>
+
+        <!-- Inject Interactive Month/Year Fast Jump Matrix and Modern Smart Footer -->
+        <xpath expr="//div[hasclass('o_datetime_picker')]" position="inside">
+            <!-- Symmetrical 12-Item Matrix Panel (when user clicks Month or Year pill) -->
+            <div t-if="this.state.showFastJump" class="o_jalali_fast_jump_panel p-3 rounded shadow-lg border" t-att-dir="this.isPersianCalendar ? 'rtl' : 'ltr'">
+                <div class="d-flex align-items-center justify-content-between mb-2 pb-2 border-bottom">
+                    <div class="d-flex align-items-center gap-1">
+                        <button
+                            class="btn btn-xs o_jalali_tab_btn"
+                            type="button"
+                            t-att-class="this.state.fastJumpTab === 'months' ? 'btn-primary' : 'btn-light'"
+                            t-on-click="() => (this.state.fastJumpTab = 'months')"
+                            t-out="this.isPersianCalendar ? 'انتخاب ماه' : 'Select Month'"
+                        />
+                        <button
+                            class="btn btn-xs o_jalali_tab_btn"
+                            type="button"
+                            t-att-class="this.state.fastJumpTab === 'years' ? 'btn-primary' : 'btn-light'"
+                            t-on-click="() => (this.state.fastJumpTab = 'years')"
+                            t-out="this.isPersianCalendar ? 'انتخاب سال' : 'Select Year'"
+                        />
+                    </div>
+                    <button class="btn btn-sm btn-close" type="button" t-on-click="this.toggleFastJump" />
+                </div>
+
+                <!-- 12-Month Symmetrical Matrix -->
+                <div t-if="this.state.fastJumpTab === 'months'" class="o_jalali_matrix_container">
+                    <div class="text-center fw-bold small text-muted mb-2">
+                        <span t-out="this.isPersianCalendar ? 'سال ' : 'Year '" /><t t-out="this.currentPickerYearFormatted" />
+                    </div>
+                    <div class="o_jalali_month_matrix d-grid gap-2">
+                        <t t-foreach="this.fastMonthsList" t-as="m" t-key="m.number">
+                            <button
+                                class="btn btn-sm o_jalali_matrix_cell"
+                                type="button"
+                                t-att-class="m.number === this.currentPickerMonth ? 'active-cell' : 'inactive-cell'"
+                                t-on-click="() => this.selectFastMonth(m.number)"
+                            >
+                                <t t-out="m.name" />
+                            </button>
+                        </t>
+                    </div>
+                </div>
+
+                <!-- 12-Year Symmetrical Matrix with Stepper -->
+                <div t-if="this.state.fastJumpTab === 'years'" class="o_jalali_matrix_container">
+                    <div class="d-flex align-items-center justify-content-between mb-2 px-1" dir="ltr">
+                        <button
+                            class="btn btn-xs btn-outline-secondary px-2 o_jalali_decade_prev_btn d-inline-flex align-items-center justify-content-center"
+                            type="button"
+                            t-on-click="() => this.stepFastDecade(-12)"
+                            t-att-title="this.isPersianCalendar ? '۱۲ سال قبل' : 'Previous 12 Years'"
+                        >
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="15 18 9 12 15 6" />
+                            </svg>
+                        </button>
+                        <span class="o_jalali_decade_badge fw-bold px-3 py-1 rounded">
+                            <t t-out="this.fastYearsMatrixRangeLabel" />
+                        </span>
+                        <button
+                            class="btn btn-xs btn-outline-secondary px-2 o_jalali_decade_next_btn d-inline-flex align-items-center justify-content-center"
+                            type="button"
+                            t-on-click="() => this.stepFastDecade(12)"
+                            t-att-title="this.isPersianCalendar ? '۱۲ سال بعد' : 'Next 12 Years'"
+                        >
+                            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="o_jalali_year_matrix d-grid gap-2">
+                        <t t-foreach="this.fastYearsMatrix" t-as="y" t-key="y">
+                            <button
+                                class="btn btn-sm o_jalali_matrix_cell"
+                                type="button"
+                                t-att-class="y === this.currentPickerYear ? 'active-cell' : 'inactive-cell'"
+                                t-on-click="() => this.selectFastYear(y)"
+                            >
+                                <t t-out="this.formatDigits(y)" />
+                            </button>
+                        </t>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modern Smart Footer: Only shown in Popover pickers (forms, modals, quick-create), NEVER in inline navigation sidebars -->
+            <div
+                t-if="this.isPopoverPicker"
+                class="o_jalali_picker_footer d-flex flex-column pt-2 border-top mt-2"
+                t-att-dir="this.isPersianCalendar ? 'rtl' : 'ltr'"
+            >
+                <!-- Row 1: Full-Width Context Date Card -->
+                <div class="o_footer_date_card p-2 rounded mb-1 d-flex flex-column">
+                    <span class="o_footer_primary_date fw-bold" t-out="this.footerPrimaryDateString" />
+                    <span t-if="this.footerSecondaryDateString" class="o_footer_secondary_date text-muted" t-out="this.footerSecondaryDateString" />
+                </div>
+
+                <!-- Row 2: Fixed-Order Action Buttons Row (Clear on Left, Today and Apply on Right) -->
+                <div class="o_footer_actions_row d-flex align-items-center justify-content-between gap-1" dir="ltr">
+                    <button
+                        class="btn btn-sm btn-outline-secondary o_jalali_clear_btn d-inline-flex align-items-center gap-1"
+                        type="button"
+                        t-on-click="this.clearDate"
+                        t-att-title="this.isPersianCalendar ? 'حذف مقدار تاریخ' : 'Clear date value'"
+                    >
+                        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18" />
+                            <line x1="6" y1="6" x2="18" y2="18" />
+                        </svg>
+                        <span t-out="this.isPersianCalendar ? 'حذف تاریخ' : 'Clear'" />
+                    </button>
+                    <div class="d-flex align-items-center gap-1">
+                        <button
+                            class="btn btn-sm btn-outline-primary o_jalali_today_btn d-inline-flex align-items-center gap-1 shadow-sm"
+                            type="button"
+                            t-on-click="this.goToToday"
+                            t-att-title="this.isPersianCalendar ? 'انتقال به امروز' : 'Select today'"
+                        >
+                            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                <line x1="16" y1="2" x2="16" y2="6" />
+                                <line x1="8" y1="2" x2="8" y2="6" />
+                                <line x1="3" y1="10" x2="21" y2="10" />
+                            </svg>
+                            <span t-out="this.isPersianCalendar ? 'امروز' : 'Today'" />
+                        </button>
+                        <button
+                            class="btn btn-sm btn-primary o_jalali_apply_btn d-inline-flex align-items-center gap-1 shadow-sm fw-bold"
+                            type="button"
+                            t-on-click="this.applySelection"
+                            t-att-title="this.isPersianCalendar ? 'تایید تاریخ انتخاب‌شده' : 'Confirm and apply selected date'"
+                        >
+                            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                            <span t-out="this.isPersianCalendar ? 'تایید' : 'Apply'" />
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </t>
+
+    <!-- Pass close callback and isPopover flag from Popover to DateTimePicker, and provide clean luxury action buttons -->
+    <t t-inherit="web.DateTimePickerPopover" t-inherit-mode="extension">
+        <xpath expr="//DateTimePicker" position="attributes">
+            <attribute name="close">this.props.close</attribute>
+            <attribute name="isPopover">true</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('o_datetime_buttons')]" position="replace">
+            <div class="o_datetime_buttons d-flex align-items-center gap-1">
+                <button
+                    t-if="this.props.showResetButton"
+                    class="btn btn-sm btn-outline-secondary o_datetime_reset_btn d-inline-flex align-items-center gap-1"
+                    title="پاک کردن مقدار"
+                    tabindex="-1"
+                    t-on-click="this.props.pickerProps.onReset"
+                    data-available-offline=""
+                >
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                    <span class="small">حذف</span>
+                </button>
+                <button
+                    class="btn btn-sm btn-primary o_datetime_apply_btn d-inline-flex align-items-center gap-1 fw-bold shadow-sm"
+                    tabindex="-1"
+                    t-on-click="this.props.close"
+                    data-available-offline=""
+                    title="اعمال و بستن"
+                >
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                    <span>اعمال</span>
+                </button>
+            </div>
+        </xpath>
+    </t>
+
+</templates>

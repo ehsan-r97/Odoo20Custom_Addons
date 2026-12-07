@@ -1,0 +1,44 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* odoolearn_payroll_calendar
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-24 10:00+0000\n"
+"PO-Revision-Date: 2026-11-24 10:00+0000\n"
+"Last-Translator: OdooLearn <info@odoolearn.ir>\n"
+"Language-Team: Persian <info@odoolearn.ir>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: odoolearn_payroll_calendar
+#: model:ir.model,name:odoolearn_payroll_calendar.model_hr_payslip
+msgid "Pay Slip"
+msgstr "فیش حقوقی"
+
+#. module: odoolearn_payroll_calendar
+#: model:ir.model,name:odoolearn_payroll_calendar.model_hr_payslip_run
+msgid "Pay Run"
+msgstr "دسته حقوق و دستمزد"
+
+#. module: odoolearn_payroll_calendar
+#: model:ir.model.fields,field_description:odoolearn_payroll_calendar.field_hr_payslip__jalali_date_from
+#: model:ir.model.fields,field_description:odoolearn_payroll_calendar.field_hr_payslip_run__jalali_date_start
+msgid "تاریخ شروع (شمسی)"
+msgstr "تاریخ شروع (شمسی)"
+
+#. module: odoolearn_payroll_calendar
+#: model:ir.model.fields,field_description:odoolearn_payroll_calendar.field_hr_payslip__jalali_date_to
+#: model:ir.model.fields,field_description:odoolearn_payroll_calendar.field_hr_payslip_run__jalali_date_end
+msgid "تاریخ پایان (شمسی)"
+msgstr "تاریخ پایان (شمسی)"
+
+#. module: odoolearn_payroll_calendar
+#: model:ir.model.fields,field_description:odoolearn_payroll_calendar.field_hr_payslip__jalali_period
+#: model:ir.model.fields,field_description:odoolearn_payroll_calendar.field_hr_payslip_run__jalali_period
+msgid "دوره حقوقی (شمسی)"
+msgstr "دوره حقوقی (شمسی)"

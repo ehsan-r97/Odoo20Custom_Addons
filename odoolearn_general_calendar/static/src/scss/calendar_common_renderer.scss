@@ -1,0 +1,452 @@
+// ==========================================================================
+// Jalali FullCalendar Common Views (Month, Week, Day) - Odoo 20
+// Modern Executive Design System: Royal Blue Theme, Crisp Large Numbers,
+// Symmetrical Elevation, Luxury Friday Accents, and RTL Alignment
+// ==========================================================================
+
+$primary-royal: #2563eb;
+$primary-deep: #1e40af;
+$primary-light: rgba(37, 99, 235, 0.1);
+$weekend-rose: #e11d48;
+$weekend-rose-bg: rgba(225, 29, 72, 0.03);
+
+.o_calendar_widget {
+    .o_jalali_month_inside.o_jalali_today {
+        --o-cw-color: inherit;
+        --o-cw-bg: transparent;
+
+        .fc-daygrid-day-frame {
+            background-image: linear-gradient(135deg, $primary-deep 0%, $primary-royal 100%);
+            background-repeat: no-repeat;
+            background-position: center calc(100% - .35rem);
+            background-size: calc(100% - 1.25rem) 4px;
+            border-radius: 4px;
+        }
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Modern Enterprise Calendar Table & Grid Beautification (Odoo 20)
+   Design System: Glass & Soft Elevation, Luxury Friday and Today Markers
+   -------------------------------------------------------------------------- */
+.o_calendar_renderer,
+.o_calendar_widget {
+    direction: rtl !important;
+    text-align: right !important;
+
+    /* Calendar Grid Table */
+    .fc-scrollgrid {
+        border-color: #e2e8f0 !important;
+        border-radius: 14px !important;
+        overflow: hidden !important;
+        background-color: #ffffff;
+        box-shadow: 0 4px 16px -2px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Weekday Headers Row (Saturday to Friday) */
+    .fc-col-header-cell {
+        background: #f8fafc !important;
+        border-color: #e2e8f0 !important;
+        padding: 0.75rem 0.25rem !important;
+        vertical-align: middle !important;
+
+        .fc-col-header-cell-cushion {
+            font-size: 0.95rem !important;
+            font-weight: 800 !important;
+            color: #1e293b !important;
+            text-decoration: none !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 0.35rem !important;
+            direction: rtl !important;
+        }
+
+        .o_cw_day_name {
+            font-size: 0.92rem !important;
+            font-weight: 700 !important;
+            color: #1e293b;
+        }
+
+        .o_cw_day_number {
+            font-size: 0.95rem !important;
+            font-weight: 800 !important;
+            color: #1e293b;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            min-width: 1.85rem !important;
+            height: 1.85rem !important;
+            padding: 0 0.35rem !important;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        /* Today Highlight: Royal Blue Velvet Theme (Image 2 Fix - Replaces Red Circle) */
+        &.fc-day-today {
+            background-color: rgba(37, 99, 235, 0.05) !important;
+
+            .fc-col-header-cell-cushion,
+            .o_cw_day_name {
+                color: $primary-royal !important;
+                font-weight: 800 !important;
+            }
+
+            .o_cw_day_number {
+                background: linear-gradient(135deg, $primary-royal 0%, $primary-deep 100%) !important;
+                color: #ffffff !important;
+                border-radius: 50% !important;
+                box-shadow: 0 4px 12px rgba(37, 99, 235, 0.45) !important;
+                font-weight: 800 !important;
+            }
+        }
+
+        /* Friday / Weekend Header Accent: Rose Red */
+        &.fc-day-fri,
+        &.o_jalali_weekend_header {
+            background: rgba(225, 29, 72, 0.05) !important;
+
+            .fc-col-header-cell-cushion,
+            .o_cw_day_name {
+                color: $weekend-rose !important;
+                font-weight: 800 !important;
+            }
+
+            .o_cw_day_number {
+                color: $weekend-rose !important;
+                font-weight: 800 !important;
+                background: transparent;
+            }
+
+            &.fc-day-today .o_cw_day_number {
+                background: linear-gradient(135deg, #be123c 0%, $weekend-rose 100%) !important;
+                color: #ffffff !important;
+                border-radius: 50% !important;
+                box-shadow: 0 4px 12px rgba(225, 29, 72, 0.45) !important;
+            }
+        }
+    }
+
+    /* Friday Column in TimeGrid (Week/Day Views) */
+    .fc-timegrid-col.fc-day-fri,
+    .fc-timegrid-col.o_jalali_weekend_day {
+        background-color: rgba(225, 29, 72, 0.025) !important;
+    }
+
+    /* Time Axis & Slot Labels */
+    .fc-timegrid-axis-cushion,
+    .fc-timegrid-slot-label-cushion {
+        font-size: 0.82rem !important;
+        font-weight: 700 !important;
+        color: #64748b !important;
+        text-align: center !important;
+    }
+
+    /* Day Grid Cells */
+    .fc-daygrid-day {
+        border-color: #f1f5f9 !important;
+        transition: background-color 0.15s ease;
+
+        &:hover {
+            background-color: rgba(37, 99, 235, 0.025);
+        }
+
+        /* Day Number - SIGNIFICANTLY ENLARGED (1rem), Crisp & Clear */
+        .fc-daygrid-day-top {
+            padding: 0.4rem 0.55rem !important;
+            flex-direction: row !important;
+            justify-content: flex-start !important;
+
+            .fc-daygrid-day-number {
+                font-size: 1rem !important;
+                font-weight: 700 !important;
+                color: #1e293b;
+                padding: 0.25rem 0.5rem;
+                border-radius: 8px;
+                text-decoration: none !important;
+                transition: all 0.15s ease;
+
+                &:hover {
+                    background-color: $primary-light;
+                    color: $primary-royal;
+                }
+            }
+        }
+
+        /* First Day of Jalali Month Label */
+        .o_jalali_month_name {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: $primary-royal;
+            display: block;
+            margin-top: 1px;
+        }
+
+        /* Friday / Weekend Column Tint in Iran */
+        &.fc-day-fri,
+        &.o_jalali_weekend_day {
+            background-color: $weekend-rose-bg !important;
+
+            .fc-daygrid-day-top .fc-daygrid-day-number {
+                color: $weekend-rose !important;
+                font-weight: 700 !important;
+            }
+        }
+
+        /* Today Cell Highlight: Vibrant Royal Blue Badge */
+        &.fc-day-today {
+            background-color: rgba(37, 99, 235, 0.04) !important;
+
+            .fc-daygrid-day-top .fc-daygrid-day-number {
+                background: linear-gradient(135deg, $primary-royal 0%, $primary-deep 100%) !important;
+                color: #ffffff !important;
+                font-weight: 800 !important;
+                border-radius: 50% !important;
+                width: 32px !important;
+                height: 32px !important;
+                font-size: 0.98rem !important;
+                display: inline-flex !important;
+                align-items: center !important;
+                justify-content: center !important;
+                box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4) !important;
+            }
+        }
+    }
+
+    /* Event Badges & Cards */
+    .fc-event {
+        border-radius: 8px !important;
+        border: 1px solid rgba(0, 0, 0, 0.06) !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06) !important;
+        font-size: 0.85rem !important;
+        font-weight: 600 !important;
+        padding: 0.2rem 0.4rem !important;
+        transition: transform 0.18s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.18s ease !important;
+        cursor: pointer !important;
+
+        &:hover {
+            transform: translateY(-1.5px) !important;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12) !important;
+            filter: brightness(1.05) !important;
+            z-index: 5 !important;
+        }
+
+        .fc-event-main {
+            padding: 0.1rem 0.2rem !important;
+            direction: rtl !important;
+            text-align: right !important;
+        }
+    }
+
+    /* TimeGrid (Week & Day View slots) */
+    .fc-timegrid-slot {
+        border-color: #f8fafc !important;
+        height: 2.2rem !important;
+    }
+
+    .fc-timegrid-now-indicator-line {
+        border-color: $weekend-rose !important;
+        border-width: 2px !important;
+    }
+
+    .fc-timegrid-now-indicator-arrow {
+        border-color: $weekend-rose !important;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Calendar Sidepanel & Sidebar RTL Layout Optimization (Odoo 20)
+   Guarantees 100% visibility of the Jalali mini-calendar in sidepanel
+   Zero horizontal overflow or clipping in RTL and LTR
+   -------------------------------------------------------------------------- */
+.o_calendar_sidepanel_container,
+.o_calendar_sidebar_container {
+    width: 325px !important;
+    min-width: 325px !important;
+    max-width: 345px !important;
+    box-sizing: border-box !important;
+    background-color: #ffffff;
+    /*rtl:ignore*/ border-left: 1px solid #e2e8f0;
+
+    .o_calendar_unschedule_zone {
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .o_calendar_sidepanel,
+    .o_calendar_sidebar {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 100% !important;
+        box-sizing: border-box !important;
+        padding: 0.5rem 0.35rem !important;
+        overflow-x: hidden !important;
+
+        .o_datetime_picker {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            padding: 0.35rem 0.25rem !important;
+            box-shadow: none !important;
+            border: none !important;
+            box-sizing: border-box !important;
+
+            .o_datetime_picker_header {
+                padding-left: 0.15rem !important;
+                padding-right: 0.15rem !important;
+                gap: 0.25rem !important;
+                flex-wrap: nowrap !important;
+                justify-content: space-between !important;
+                align-items: center !important;
+
+                .o_jalali_header_titles {
+                    gap: 0.2rem !important;
+
+                    .o_jalali_header_pill {
+                        padding: 0.2rem 0.45rem !important;
+                        font-size: 0.78rem !important;
+                    }
+                }
+
+                .o_previous,
+                .o_next {
+                    width: 26px !important;
+                    height: 26px !important;
+                    min-width: 26px !important;
+                }
+
+                .o_jalali_segmented_control {
+                    padding: 2px !important;
+                    .o_segment_btn {
+                        padding: 2px 6px !important;
+                        font-size: 0.70rem !important;
+                    }
+                }
+            }
+
+            .o_date_picker {
+                width: 100% !important;
+                grid-template-columns: repeat(7, 1fr) !important;
+                gap: 2px !important;
+
+                .o_day_of_week_cell {
+                    font-size: 0.8rem !important;
+                    min-height: 1.7rem !important;
+                    height: 1.7rem !important;
+                    margin-bottom: 0.1rem !important;
+                }
+
+                .o_date_item_cell {
+                    width: 32px !important;
+                    height: 32px !important;
+                    min-width: 0 !important;
+                    max-width: 34px !important;
+                    font-size: 0.84rem !important;
+                    margin: 1px auto !important;
+                }
+            }
+
+            .o_jalali_picker_footer {
+                padding-top: 0.4rem !important;
+                margin-top: 0.4rem !important;
+                gap: 0.35rem !important;
+
+                .o_footer_date_card {
+                    padding: 0.35rem 0.5rem !important;
+                    .o_footer_primary_date {
+                        font-size: 0.78rem !important;
+                    }
+                    .o_footer_secondary_date {
+                        font-size: 0.70rem !important;
+                    }
+                }
+
+                .o_footer_actions_row {
+                    gap: 0.35rem !important;
+                    .o_jalali_clear_btn,
+                    .o_jalali_today_btn {
+                        font-size: 0.76rem !important;
+                        padding: 0.25rem 0.55rem !important;
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Dark Mode Support for Calendar Grid Table
+   -------------------------------------------------------------------------- */
+body.o_dark_mode,
+[data-bs-theme="dark"],
+[data-color-mode="dark"] {
+    .o_calendar_renderer,
+    .o_calendar_widget {
+        .fc-scrollgrid {
+            border-color: #334155 !important;
+            background-color: #1e293b !important;
+        }
+
+        .fc-col-header-cell {
+            background: #0f172a !important;
+            border-color: #334155 !important;
+
+            .fc-col-header-cell-cushion {
+                color: #cbd5e1 !important;
+            }
+
+            &.fc-day-today {
+                background-color: rgba(37, 99, 235, 0.15) !important;
+                .o_cw_day_number {
+                    background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%) !important;
+                    color: #ffffff !important;
+                    border-radius: 50% !important;
+                    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4) !important;
+                }
+                .fc-col-header-cell-cushion {
+                    color: #60a5fa !important;
+                }
+            }
+
+            &.fc-day-fri,
+            &.o_jalali_weekend_header {
+                background: rgba(225, 29, 72, 0.15) !important;
+                .fc-col-header-cell-cushion,
+                .o_cw_day_name,
+                .o_cw_day_number {
+                    color: #fb7185 !important;
+                }
+            }
+        }
+
+        .fc-daygrid-day {
+            border-color: #334155 !important;
+
+            .fc-daygrid-day-top .fc-daygrid-day-number {
+                color: #cbd5e1 !important;
+            }
+
+            &.fc-day-fri,
+            &.o_jalali_weekend_day {
+                background-color: rgba(225, 29, 72, 0.08) !important;
+                .fc-daygrid-day-top .fc-daygrid-day-number {
+                    color: #fb7185 !important;
+                }
+            }
+
+            &.fc-day-today {
+                background-color: rgba(37, 99, 235, 0.15) !important;
+            }
+        }
+
+        .fc-timegrid-slot {
+            border-color: #1e293b !important;
+        }
+    }
+
+    .o_calendar_sidepanel_container,
+    .o_calendar_sidebar_container {
+        background-color: #1e293b !important;
+        border-left-color: #334155 !important;
+    }
+}

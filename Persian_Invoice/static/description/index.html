@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>فاکتور و پیش‌فاکتور رسمی فارسی | Odoo 20 — OdooLearn</title>
+</head>
+<body>
+<div class="oe_styling_v8" dir="rtl" style="direction: rtl; text-align: right; font-family: Tahoma, 'Vazirmatn', Arial, sans-serif; line-height: 1.9; color: #1e293b;">
+    <div class="container py-4">
+
+        <!-- Hero Banner -->
+        <div class="p-4 p-md-5 mb-4 rounded-4 shadow" style="background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0284c7 100%); color: #ffffff;">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+                <div>
+                    <span class="badge mb-2 px-3 py-2" style="background-color: rgba(255,255,255,0.16); color: #bae6fd; font-size: 13px;">
+                        Odoo 20 Community &amp; Enterprise
+                    </span>
+                    <h1 class="mb-2" style="font-size: 28px; font-weight: bold; color: #ffffff;">
+                        فاکتور و پیش‌فاکتور رسمی فارسی (Persian Invoice)
+                    </h1>
+                    <p class="mb-0" style="font-size: 15px; color: #e0f2fe;">
+                        طراحی و توسعه توسط <strong>سینا محمدی</strong> —
+                        <a href="https://odoolearn.ir" target="_blank" style="color: #fde68a; text-decoration: underline;">اودولرن (OdooLearn.ir)</a>
+                    </p>
+                </div>
+                <div class="text-start">
+                    <span class="badge bg-light text-dark px-3 py-2" style="font-size: 13px;">نسخه 20.0.2.0.0 | LGPL-3</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Intro -->
+        <div class="card mb-4 border-0 shadow-sm rounded-3">
+            <div class="card-body p-4">
+                <h2 class="h4 mb-3" style="color: #1e3a8a; font-weight: bold;">📌 معرفی ماژول</h2>
+                <p class="mb-0">
+                    ماژول <strong>Persian Invoice</strong> کامل‌ترین و استانداردترین ابزار صدور و چاپ صورتحساب‌های رسمی و غیررسمی و پیش‌فاکتورهای فارسی در <strong>Odoo 20</strong> است.
+                    این ماژول مطابق با استانداردهای مالیاتی کشور، با چیدمان راست‌چین (RTL) و فونت اختصاصی <strong>وزیرمتن (Vazirmatn FD)</strong> در قطع <strong>A4 افقی (Landscape)</strong> طراحی شده تا تمامی ستون‌های قیمت، تخفیف، مالیات و جمع کل بدون شکستگی و به‌هم‌ریختگی چاپ شوند.
+                </p>
+            </div>
+        </div>
+
+        <!-- Key Features Grid -->
+        <div class="card mb-4 border-0 shadow-sm rounded-3">
+            <div class="card-body p-4">
+                <h2 class="h4 mb-4" style="color: #1e3a8a; font-weight: bold;">✨ ویژگی‌ها و امکانات کلیدی</h2>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-3 h-100" style="background-color: #f8fafc; border-right: 4px solid #0284c7;">
+                            <h3 class="h6 fw-bold mb-2" style="color: #0f172a;">۱. قالب‌های رسمی و غیررسمی</h3>
+                            <p class="mb-0 small text-muted">
+                                ارائه ۴ گزارش مجزا برای <strong>پیش‌فاکتور / سفارش فروش</strong> و <strong>فاکتور با پرداخت / بدون پرداخت</strong> در دو حالت <strong>رسمی</strong> (سربرگ کامل اطلاعات هویتی و مالیاتی خریدار و فروشنده) و <strong>غیررسمی</strong>.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-3 h-100" style="background-color: #f8fafc; border-right: 4px solid #0284c7;">
+                            <h3 class="h6 fw-bold mb-2" style="color: #0f172a;">۲. تاریخ دقیق شمسی (جلالی) و ارقام فارسی</h3>
+                            <p class="mb-0 small text-muted">
+                                تبدیل خودکار تاریخ سفارش، تاریخ فاکتور و تاریخ پرداخت‌ها به تقویم جلالی (شمسی) با بهره‌گیری از <code>jdatetime</code> و نمایش خوانا با فونت Vazirmatn FD.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-3 h-100" style="background-color: #f8fafc; border-right: 4px solid #0284c7;">
+                            <h3 class="h6 fw-bold mb-2" style="color: #0f172a;">۳. مدیریت اطلاعات ثبتی و مالیاتی شرکت</h3>
+                            <p class="mb-0 small text-muted">
+                                فیلدهای اختصاصی <strong>شناسه ملی / کد ملی</strong>، <strong>کد اقتصادی</strong>، شماره ثبت و همگام‌سازی هوشمند با فیلدهای استاندارد محلی‌سازی ایران (<code>l10n_ir_*</code>).
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-3 h-100" style="background-color: #f8fafc; border-right: 4px solid #0284c7;">
+                            <h3 class="h6 fw-bold mb-2" style="color: #0f172a;">۴. مهر و امضای الکترونیکی شرکت</h3>
+                            <p class="mb-0 small text-muted">
+                                امکان بارگذاری تصویر مهر و امضا در تنظیمات شرکت (یا طراح چیدمان سند) و درج خودکار آن در فوتر گزارش‌های رسمی.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-3 h-100" style="background-color: #f8fafc; border-right: 4px solid #0284c7;">
+                            <h3 class="h6 fw-bold mb-2" style="color: #0f172a;">۵. مدیریت هوشمند متن و شرایط پیش‌فرض</h3>
+                            <p class="mb-0 small text-muted">
+                                تعریف جداگانه متن پیش‌فرض پیش‌فاکتور و فاکتور در شرکت، به همراه دکمه‌های <strong>بارگذاری متن پیش‌فرض</strong>، <strong>پاک کردن متن</strong>، <strong>تنظیم سریع</strong> و کلید <strong>چاپ / عدم چاپ توضیحات</strong> در هر سند.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="p-3 rounded-3 h-100" style="background-color: #f8fafc; border-right: 4px solid #0284c7;">
+                            <h3 class="h6 fw-bold mb-2" style="color: #0f172a;">۶. محاسبه دقیق تخفیف ردیفی، تخفیف کلی و مالیات</h3>
+                            <p class="mb-0 small text-muted">
+                                تفکیک مبلغ ناخالص هر ردیف، تخفیف ردیفی، کالای تخفیف کلی فاکتور، مالیات بر ارزش افزوده و جمع نهایی پرداختنی به صورت دقیق.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Previews -->
+        <div class="card mb-4 border-0 shadow-sm rounded-3">
+            <div class="card-body p-4">
+                <h2 class="h4 mb-4" style="color: #1e3a8a; font-weight: bold;">🖼️ پیش‌نمایش قالب‌های چاپی</h2>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="border rounded-3 p-2 bg-light text-center">
+                            <p class="fw-bold mb-2 small">فاکتور فروش رسمی (همراه با جزئیات پرداخت)</p>
+                            <img src="invoice_with_payment.jpg" class="img-fluid rounded border" alt="فاکتور فروش با پرداخت"/>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="border rounded-3 p-2 bg-light text-center">
+                            <p class="fw-bold mb-2 small">فاکتور فروش رسمی (بدون جزئیات پرداخت)</p>
+                            <img src="invoice_without_payment.jpg" class="img-fluid rounded border" alt="فاکتور فروش بدون پرداخت"/>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="border rounded-3 p-2 bg-light text-center">
+                            <p class="fw-bold mb-2 small">سفارش فروش رسمی (A4 افقی)</p>
+                            <img src="sale_order.jpg" class="img-fluid rounded border" alt="سفارش فروش"/>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="border rounded-3 p-2 bg-light text-center">
+                            <p class="fw-bold mb-2 small">پیش‌فاکتور رسمی و غیررسمی</p>
+                            <img src="qoutation.jpg" class="img-fluid rounded border" alt="پیش‌فاکتور"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Setup & Test -->
+        <div class="card mb-4 border-0 shadow-sm rounded-3">
+            <div class="card-body p-4">
+                <h2 class="h4 mb-3" style="color: #1e3a8a; font-weight: bold;">🚀 راهنمای سریع راه‌اندازی</h2>
+                <ol class="mb-0" style="padding-right: 20px;">
+                    <li>وارد مسیر <strong>تنظیمات ← شرکت‌ها ← [انتخاب شرکت]</strong> شوید و در تب <strong>«تنظیمات پیش‌فاکتور و فاکتور چاپی»</strong> شناسه ملی، کد اقتصادی، کالای تخفیف، تصویر مهر/امضا و متن‌های پیش‌فرض را وارد کنید.</li>
+                    <li>در فرم پیش‌فاکتور/سفارش فروش (تب <strong>«توضیحات پیش‌فاکتور»</strong>) یا فاکتور فروش (بخش <strong>شرایط و ضوابط</strong>)، می‌توانید چاپ توضیحات را خاموش/روشن کرده یا متن پیش‌فرض را بارگذاری کنید.</li>
+                    <li>از دکمه <strong>چاپ (Print)</strong> گزارش‌های <em>Formal / Informal Quotation - A4 Landscape</em> یا <em>Invoice - A4 Landscape</em> را دریافت کنید.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Support -->
+        <div class="card border-0 shadow-sm rounded-3" style="background-color: #f1f5f9;">
+            <div class="card-body p-4">
+                <h2 class="h5 mb-2" style="color: #0f172a; font-weight: bold;">📞 پشتیبانی و توسعه</h2>
+                <p class="mb-0">
+                    توسعه و پشتیبانی: <strong>سینا محمدی — اودولرن (OdooLearn.ir)</strong> |
+                    وب‌سایت: <a href="https://odoolearn.ir" target="_blank">https://odoolearn.ir</a> |
+                    تماس: 09910108701
+                </p>
+            </div>
+        </div>
+
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <!-- Company Form View Inherit: Signature & Persian Terms -->
+    <record id="view_company_form" model="ir.ui.view">
+        <field name="name">res.company.view.form.inherit.persian.invoice</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="تنظیمات پیش‌فاکتور و فاکتور چاپی" name="persian_invoice_terms">
+                    <group string="اطلاعات مالیاتی و ثبتی شرکت (جهت درج در سربرگ فاکتور و پیش‌فاکتور)">
+                        <group>
+                            <field name="national_code" placeholder="شناسه ملی ۱۱ رقمی یا کد ملی ۱۰ رقمی"/>
+                            <field name="economic_code" placeholder="شماره اقتصادی ۱۲ یا ۱۴ رقمی پرونده مالیاتی"/>
+                            <field name="registration_no" placeholder="شماره ثبت شرکت"/>
+                        </group>
+                        <group>
+                            <field name="sale_discount_product_id"/>
+                            <field name="signature" widget="image" class="oe_avatar" options="{'size': [140, 70]}"/>
+                        </group>
+                    </group>
+                    <group string="متن پیش‌فرض پیش‌فاکتورها">
+                        <field name="quotation_default_note" nolabel="1" placeholder="مثال: اعتبار این پیش‌فاکتور به مدت یک ماه از تاریخ صدور می‌باشد..."/>
+                    </group>
+                    <group string="متن پیش‌فرض فاکتورهای فروش">
+                        <field name="invoice_default_note" nolabel="1" placeholder="مثال: کالاها با سلامت کامل تحویل گردید. شماره شبا جهت واریز:..."/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Modal Form View for Quick Terms Settings -->
+    <record id="view_persian_terms_company_form" model="ir.ui.view">
+        <field name="name">res.company.persian.terms.popup</field>
+        <field name="model">res.company</field>
+        <field name="arch" type="xml">
+            <form string="تنظیم متن و شرایط پیش‌فرض پیش‌فاکتور و فاکتور">
+                <div class="alert alert-info py-2 mb-3" role="alert">
+                    متن‌های ذخیره‌شده در این بخش، به‌صورت پیش‌فرض در پیش‌فاکتورها و فاکتورهای چاپی قرار می‌گیرند. در هر سفارش یا فاکتور نیز می‌توانید متن را به دلخواه ویرایش یا چاپ آن را خاموش/روشن کنید.
+                </div>
+                <group string="مشخصات مالیاتی و امضا">
+                    <group>
+                        <field name="national_code" placeholder="شناسه ملی ۱۱ رقمی یا کد ملی ۱۰ رقمی"/>
+                        <field name="economic_code" placeholder="کد اقتصادی"/>
+                        <field name="registration_no" placeholder="شماره ثبت شرکت"/>
+                    </group>
+                    <group>
+                        <field name="signature" widget="image" class="oe_avatar"/>
+                    </group>
+                </group>
+                <notebook>
+                    <page string="متن پیش‌فرض پیش‌فاکتور" name="quotation_terms">
+                        <field name="quotation_default_note" placeholder="مثال: اعتبار این پیش‌فاکتور یک ماه می‌باشد..."/>
+                    </page>
+                    <page string="متن پیش‌فرض فاکتور" name="invoice_terms_page">
+                        <field name="invoice_default_note" placeholder="مثال: شماره شبا یا شرایط گارانتی..."/>
+                    </page>
+                </notebook>
+                <footer>
+                    <button string="ذخیره و اعمال" special="save" class="btn-primary"/>
+                    <button string="انصراف" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Server Action to open Terms Settings for current company -->
+    <record id="action_open_persian_terms_server" model="ir.actions.server">
+        <field name="name">متن و شرایط پیش‌فرض پیش‌فاکتور و فاکتور</field>
+        <field name="model_id" ref="base.model_res_company"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_default_terms()</field>
+    </record>
+
+    <!-- Menuitem in Sales > Configuration -->
+    <menuitem id="menu_persian_terms_sale"
+              name="متن پیش‌فرض پیش‌فاکتور و فاکتور"
+              parent="sale.menu_sale_config"
+              action="action_open_persian_terms_server"
+              sequence="85"/>
+
+    <!-- Menuitem in Accounting > Configuration -->
+    <menuitem id="menu_persian_terms_account"
+              name="متن پیش‌فرض فاکتور و پیش‌فاکتور"
+              parent="account.menu_finance_configuration"
+              action="action_open_persian_terms_server"
+              sequence="85"/>
+</odoo>

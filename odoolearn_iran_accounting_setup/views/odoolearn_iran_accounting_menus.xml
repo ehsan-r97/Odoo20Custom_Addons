@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Server Action: Open Current Company's Health Dashboard -->
+    <record id="action_odoolearn_iran_accounting_dashboard" model="ir.actions.server">
+        <field name="name">داشبورد وضعیت حسابداری ایران</field>
+        <field name="model_id" ref="model_odoolearn_iran_accounting_dashboard"/>
+        <field name="state">code</field>
+        <field name="code">
+action = model.action_open_company_dashboard()
+        </field>
+    </record>
+
+    <!-- Action: Iran Accounting Setup Wizard -->
+    <record id="action_odoolearn_iran_accounting_wizard" model="ir.actions.act_window">
+        <field name="name">ویزارد پیکربندی حسابداری ایران</field>
+        <field name="res_model">odoolearn.iran.accounting.setup.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Action: Iran Accounting Logs -->
+    <record id="action_odoolearn_iran_accounting_logs" model="ir.actions.act_window">
+        <field name="name">تاریخچه و لاگ‌های پیکربندی ایران</field>
+        <field name="res_model">odoolearn.iran.accounting.log</field>
+        <field name="view_mode">list,form</field>
+        <field name="target">current</field>
+    </record>
+
+    <!-- Top-Level Navigation Menu Item: Direct 1-Click Access in Accounting App -->
+    <menuitem id="menu_odoolearn_iran_accounting_tutorial_top_item"
+              name="آموزش تصویری حسابداری"
+              parent="account.menu_finance"
+              action="action_odoolearn_iran_accounting_tutorial"
+              sequence="28"
+              groups="account.group_account_readonly"/>
+
+    <!-- Menu Items Structure under Accounting -> Configuration -->
+    <menuitem id="menu_odoolearn_iran_accounting_root"
+              name="حسابداری ایران (Iran Accounting)"
+              parent="account.menu_finance_configuration"
+              sequence="25"
+              groups="account.group_account_manager"/>
+
+    <menuitem id="menu_odoolearn_iran_accounting_tutorial_config_item"
+              name="آموزش تصویری و راهنما (Tutorial)"
+              parent="menu_odoolearn_iran_accounting_root"
+              action="action_odoolearn_iran_accounting_tutorial"
+              sequence="0"/>
+
+    <menuitem id="menu_odoolearn_iran_accounting_dashboard_item"
+              name="داشبورد پایش وضعیت (Dashboard)"
+              parent="menu_odoolearn_iran_accounting_root"
+              action="action_odoolearn_iran_accounting_dashboard"
+              sequence="1"/>
+
+    <menuitem id="menu_odoolearn_iran_accounting_wizard_item"
+              name="ویزارد پیکربندی (Setup Wizard)"
+              parent="menu_odoolearn_iran_accounting_root"
+              action="action_odoolearn_iran_accounting_wizard"
+              sequence="2"/>
+
+    <menuitem id="menu_odoolearn_iran_accounting_logs_item"
+              name="گزارش تاریخچه و لاگ‌ها (Logs)"
+              parent="menu_odoolearn_iran_accounting_root"
+              action="action_odoolearn_iran_accounting_logs"
+              sequence="3"/>
+</odoo>

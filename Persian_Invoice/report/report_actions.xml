@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--This XML file does not appear to have any style information associated with it. The document tree is shown below.-->
+<odoo>
+    <record id="action_report_saleorder_informal" model="ir.actions.report">
+        <field name="name">Informal Quotation / Order - A4 Landscape</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">Persian_Invoice.report_saleorder_informal</field>
+        <field name="print_report_name">(object.state in ('draft', 'sent') and 'Informal Quotation - A4 Landscape - %s'
+            % (object.name)) or 'Informal Order - A4 Landscape - %s' % (object.name)
+        </field>
+        <field name="binding_model_id" ref="model_sale_order"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="Persian_Invoice.paperformat_A4_landscape"/>
+    </record>
+    <record id="action_report_saleorder_formal" model="ir.actions.report">
+        <field name="name">Formal Quotation / Order - A4 Landscape</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">Persian_Invoice.report_saleorder_formal</field>
+        <field name="print_report_name">(object.state in ('draft', 'sent') and 'Formal Quotation - A4 Landscape - %s' %
+            (object.name)) or 'Formal Order - A4 Landscape - %s' % (object.name)
+        </field>
+        <field name="binding_model_id" ref="model_sale_order"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="Persian_Invoice.paperformat_A4_landscape"/>
+    </record>
+    <record id="action_report_account_invoices" model="ir.actions.report">
+        <field name="name">Invoice - A4 Landscape</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">Persian_Invoice.report_invoice_with_payments</field>
+        <field name="print_report_name">(object._get_report_base_filename())</field>
+        <field name="attachment"/>
+        <field name="binding_model_id" ref="model_account_move"/>
+        <field name="binding_type">report</field>
+        <!--
+                <field name="groups_id" eval="[(4, ref('account.group_account_invoice')),
+        (4, ref('account.group_account_readonly'))]"/>
+         -->
+        <field name="paperformat_id" ref="Persian_Invoice.paperformat_A4_landscape"/>
+    </record>
+    <record id="action_report_account_invoices_without_payment" model="ir.actions.report">
+        <field name="name">Invoices without Payment - A4 Landscape</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">Persian_Invoice.report_invoice</field>
+        <field name="print_report_name">(object._get_report_base_filename())</field>
+        <field name="attachment"/>
+        <field name="binding_model_id" ref="model_account_move"/>
+        <field name="binding_type">report</field>
+        <field name="paperformat_id" ref="Persian_Invoice.paperformat_A4_landscape"/>
+    </record>
+
+    <!-- Override Odoo default Print buttons for Invoice & Sale Order -->
+    <record id="account.account_invoices" model="ir.actions.report">
+        <field name="report_name">Persian_Invoice.report_invoice_with_payments</field>
+        <field name="paperformat_id" ref="Persian_Invoice.paperformat_A4_landscape"/>
+    </record>
+    <record id="account.account_invoices_without_payment" model="ir.actions.report">
+        <field name="report_name">Persian_Invoice.report_invoice</field>
+        <field name="paperformat_id" ref="Persian_Invoice.paperformat_A4_landscape"/>
+    </record>
+    <record id="sale.action_report_saleorder" model="ir.actions.report">
+        <field name="report_name">Persian_Invoice.report_saleorder_formal</field>
+        <field name="paperformat_id" ref="Persian_Invoice.paperformat_A4_landscape"/>
+    </record>
+</odoo>

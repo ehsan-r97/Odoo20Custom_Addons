@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- اکشن باز کردن پیوست‌های چک -->
+    <record id="action_attachment_view" model="ir.actions.act_window">
+        <field name="name">تصاویر و مدارک پیوست</field>
+        <field name="res_model">ir.attachment</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('cheque_id', 'in', active_ids)]</field>
+        <field name="context">{'default_cheque_id': active_id}</field>
+    </record>
+
+    <!-- نمای جستجو و فیلترهای پیشرفته -->
+    <record id="view_cheque_manage_search" model="ir.ui.view">
+        <field name="name">cheque.manage.search</field>
+        <field name="model">cheque.manage</field>
+        <field name="arch" type="xml">
+            <search string="جستجوی چک‌ها">
+                <field name="seq_no" string="شماره سیستم"/>
+                <field name="cheque_no" string="شماره سریال چک"/>
+                <field name="sayad_no" string="شناسه صیادی"/>
+                <field name="name" string="عنوان یا بابت"/>
+                <field name="payer" string="طرف حساب"/>
+                <field name="bank_name" string="نام بانک"/>
+                <field name="holding_account" string="حساب در جریان وصول"/>
+                <field name="bank_account" string="حساب جاری بانک"/>
+                <separator/>
+                <filter name="filter_incoming" string="چک‌های دریافتی" domain="[('cheq_type', '=', 'incoming')]"/>
+                <filter name="filter_outgoing" string="چک‌های پرداختی" domain="[('cheq_type', '=', 'outgoing')]"/>
+                <separator/>
+                <filter name="filter_state_draft" string="پیش‌نویس" domain="[('state', '=', 'draft')]"/>
+                <filter name="filter_state_register" string="ثبت شده (نزد شرکت)" domain="[('state', '=', 'register')]"/>
+                <filter name="filter_state_deposit" string="خوابانده به حساب (بانک)" domain="[('state', '=', 'deposit')]"/>
+                <filter name="filter_state_done" string="وصول شده (پاس شده)" domain="[('state', '=', 'done')]"/>
+                <filter name="filter_state_transfer" string="واگذار شده (خرج شده)" domain="[('state', '=', 'transfer')]"/>
+                <filter name="filter_state_bounce" string="برگشت خورده (نکول)" domain="[('state', '=', 'bounce')]"/>
+                <filter name="filter_state_return" string="مسترد شده" domain="[('state', '=', 'return')]"/>
+                <separator/>
+                <filter name="filter_overdue" string="سررسید گذشته (معوق)" domain="[('cheque_date', '&lt;', 'today'), ('state', 'in', ('register', 'deposit'))]"/>
+                <filter name="filter_today_due" string="سررسید امروز" domain="[('cheque_date', '=', 'today')]"/>
+                <group>
+                    <filter name="group_by_payer" string="طرف حساب" domain="[]" context="{'group_by': 'payer'}"/>
+                    <filter name="group_by_state" string="وضعیت" domain="[]" context="{'group_by': 'state'}"/>
+                    <filter name="group_by_cheque_date" string="تاریخ سررسید" domain="[]" context="{'group_by': 'cheque_date:month'}"/>
+                    <filter name="group_by_bank_name" string="بانک صادرکننده" domain="[]" context="{'group_by': 'bank_name'}"/>
+                    <filter name="group_by_holding_account" string="حساب در جریان وصول" domain="[]" context="{'group_by': 'holding_account'}"/>
+                    <filter name="group_by_bank_account" string="حساب جاری بانک" domain="[]" context="{'group_by': 'bank_account'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- نمای لیست چک‌های دریافتی -->
+    <record id="cheque_manage_tree_views" model="ir.ui.view">
+        <field name="name">cheque.manage.list.incoming</field>
+        <field name="model">cheque.manage</field>
+        <field name="arch" type="xml">
+            <list string="چک‌های دریافتی (مشتریان)" 
+                  decoration-muted="state in ('cancel', 'return')" 
+                  decoration-danger="state == 'bounce' or is_overdue" 
+                  decoration-info="state in ('register', 'deposit')" 
+                  decoration-success="state == 'done'" 
+                  decoration-warning="state == 'transfer'">
+                <field name="seq_no" string="سریال سیستم"/>
+                <field name="cheque_no" string="شماره سریال چک" class="fw-bold"/>
+                <field name="sayad_no" string="شناسه صیاد" optional="show"/>
+                <field name="payer" string="صاحب چک / مشتری"/>
+                <field name="bank_name" string="بانک صادرکننده" optional="show"/>
+                <field name="cheque_receive_date" string="تاریخ دریافت"/>
+                <field name="cheque_date" string="تاریخ سررسید" class="fw-bold"/>
+                <field name="amount" string="مبلغ چک" widget="monetary" options="{'currency_field': 'company_currency_id'}"/>
+                <field name="holding_account" string="اسناد در جریان وصول" optional="show"/>
+                <field name="bank_account" string="بانک اصلی" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="company_currency_id" column_invisible="1"/>
+                <field name="is_overdue" column_invisible="1"/>
+                <field name="state" string="وضعیت" widget="badge" 
+                       decoration-info="state in ('register', 'deposit')" 
+                       decoration-success="state == 'done'" 
+                       decoration-warning="state == 'transfer'"
+                       decoration-danger="state == 'bounce'" 
+                       decoration-muted="state in ('draft', 'cancel', 'return')"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- نمای لیست چک‌های پرداختی -->
+    <record id="cheque_manage_outgoing_tree_views" model="ir.ui.view">
+        <field name="name">cheque.manage.list.outgoing</field>
+        <field name="model">cheque.manage</field>
+        <field name="arch" type="xml">
+            <list string="چک‌های پرداختی (تامین‌کنندگان)" 
+                  decoration-muted="state in ('cancel', 'return')" 
+                  decoration-danger="state == 'bounce' or is_overdue" 
+                  decoration-info="state == 'register'" 
+                  decoration-success="state == 'done'">
+                <field name="seq_no" string="سریال سیستم"/>
+                <field name="cheque_no" string="شماره سریال چک" class="fw-bold"/>
+                <field name="sayad_no" string="شناسه صیاد" optional="show"/>
+                <field name="payer" string="در وجه / تامین‌کننده"/>
+                <field name="bank_name" string="بانک صادرکننده" optional="show"/>
+                <field name="cheque_receive_date" string="تاریخ صدور"/>
+                <field name="cheque_date" string="تاریخ سررسید" class="fw-bold"/>
+                <field name="amount" string="مبلغ چک" widget="monetary" options="{'currency_field': 'company_currency_id'}"/>
+                <field name="bank_account" string="حساب جاری بانک" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="company_currency_id" column_invisible="1"/>
+                <field name="is_overdue" column_invisible="1"/>
+                <field name="state" string="وضعیت" widget="badge" 
+                       decoration-info="state == 'register'" 
+                       decoration-success="state == 'done'" 
+                       decoration-danger="state == 'bounce'" 
+                       decoration-muted="state in ('draft', 'cancel', 'return')"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- نمای فرم پیشرفته مدیریت چک -->
+    <record id="cheque_manage_view_form" model="ir.ui.view">
+        <field name="name">cheque.manage.form</field>
+        <field name="model">cheque.manage</field>
+        <field name="arch" type="xml">
+            <form string="مدیریت چک">
+                <header>
+                    <!-- دکمه ثبت اولیه -->
+                    <button name="action_submit" type="object" string="ثبت و صدور سند اولیه" 
+                            invisible="state != 'draft'" class="btn-primary"/>
+                    
+                    <!-- خواباندن به حساب (مخصوص چک‌های دریافتی) -->
+                    <button name="action_deposit" type="object" string="خواباندن به حساب (بانک)" class="btn-primary"
+                            invisible="state != 'register' or cheq_type != 'incoming'"/>
+
+                    <!-- وصول و پاس شدن چک -->
+                    <button name="action_cashed" type="object" string="وصول و نقد شدن چک" class="btn-success"
+                            invisible="state not in ('register', 'deposit')"/>
+
+                    <!-- واگذاری و خرج چک (مخصوص چک‌های دریافتی) -->
+                    <button name="action_transfer" type="object" string="واگذاری / خرج چک" class="btn-secondary"
+                            invisible="state not in ('register', 'deposit') or cheq_type != 'incoming'"/>
+                    
+                    <!-- برگشت چک -->
+                    <button name="action_bounce" type="object" string="برگشت چک (نکول)" class="btn-danger"
+                            invisible="state not in ('register', 'deposit', 'transfer', 'done')"/>
+
+                    <!-- استرداد لاشه چک -->
+                    <button name="action_return" type="object" string="استرداد لاشه چک" class="btn-warning"
+                            invisible="state not in ('register', 'deposit', 'bounce')"/>
+
+                    <!-- ابطال -->
+                    <button name="action_cancel" type="object" string="ابطال چک" class="btn-secondary"
+                            invisible="state not in ('draft', 'register')"/>
+
+                    <!-- بازگشت به پیش‌نویس -->
+                    <button name="action_draft" type="object" string="بازنشانی به پیش‌نویس" class="btn-secondary"
+                            invisible="state not in ('cancel', 'return')"/>
+
+                    <!-- نوار وضعیت -->
+                    <field name="state" widget="statusbar" statusbar_visible="draft,register,deposit,done"/>
+                </header>
+                <sheet>
+                    <!-- بنر هشدار در صورت سررسید گذشته -->
+                    <div class="alert alert-danger p-2 mb-3 rounded" role="alert" invisible="not is_overdue">
+                        <strong>هشدار سررسید:</strong> موعد سررسید این چک گذشته است و هنوز وصول یا تعیین تکلیف نشده است!
+                    </div>
+
+                    <!-- دکمه‌های هوشمند بالای فرم -->
+                    <div class="oe_button_box" name="button_box">
+                        <button name="%(action_attachment_view)d"
+                                type="action"
+                                class="oe_stat_button"
+                                icon="fa-paperclip">
+                            <field name="attachment_count" widget="statinfo" string="تصاویر و پیوست‌ها"/>
+                        </button>
+                        <button class="oe_stat_button" 
+                                name="button_journal_entries"
+                                type="object" 
+                                groups="account.group_account_user" 
+                                icon="fa-book"
+                                invisible="not move_line_ids">
+                            <field name="journal_item_count" widget="statinfo" string="اسناد حسابداری"/>
+                        </button>
+                        <button class="oe_stat_button" name="open_payment_matching_screen" string="تطبیق و تسویه" type="object" groups="account.group_account_user" icon="fa-exchange"/>
+                    </div>
+
+                    <!-- عنوان و سریال اصلی -->
+                    <div class="oe_title">
+                        <label for="seq_no" string="شماره سریال سیستم"/>
+                        <h1>
+                            <field name="seq_no" readonly="1"/>
+                        </h1>
+                        <label for="name" string="عنوان / بابت چک"/>
+                        <h3>
+                            <field name="name" placeholder="مثلاً: بابت تسویه فاکتور فروش شماره ۱۰۲۴ / پیش‌پرداخت قرارداد..." readonly="state != 'draft'"/>
+                        </h3>
+                    </div>
+
+                    <!-- بخش اول: اطلاعات چک و طرف حساب -->
+                    <group>
+                        <group string="مشخصات و مبالغ">
+                            <field name="cheq_type" widget="radio" readonly="state != 'draft'"/>
+                            <field name="cheque_no" placeholder="شماره سریال مندرج روی چک" readonly="state != 'draft'"/>
+                            <field name="sayad_no" placeholder="شناسه ۱۶ رقمی صیاد" readonly="state != 'draft'"/>
+                            <field name="sayad_status" readonly="state != 'draft'"/>
+                            <field name="amount" widget="monetary" options="{'currency_field': 'company_currency_id'}" readonly="state != 'draft'"/>
+                            <field name="company_currency_id" invisible="1"/>
+                            <field name="is_overdue" invisible="1"/>
+                            <field name="bounced" invisible="1"/>
+                        </group>
+                        <group string="اطراف حساب و تاریخ‌ها">
+                            <field name="payer" readonly="state != 'draft'" options="{'no_create': True}" 
+                                   string="طرف حساب (مشتری / تامین‌کننده)"/>
+                            <field name="cheque_receive_date" readonly="state != 'draft'"/>
+                            <field name="cheque_date" readonly="state != 'draft'"/>
+                            <field name="days_to_due" readonly="1" invisible="state not in ('draft', 'register', 'deposit')"/>
+                            <field name="cashed_date" readonly="1" invisible="not cashed_date"/>
+                            <field name="return_date" readonly="1" invisible="not return_date"/>
+                        </group>
+                    </group>
+
+                    <!-- بخش دوم: اطلاعات بانک صادرکننده و سرفصل‌های حسابداری دوبل -->
+                    <group>
+                        <group string="مشخصات بانک صادرکننده چک">
+                            <field name="bank_name" placeholder="مثلاً: بانک ملت، ملی، تجارت، صادرات، پاسارگاد..." readonly="state != 'draft'"/>
+                            <field name="bank_branch" placeholder="کد یا نام شعبه بانک" readonly="state != 'draft'"/>
+                            <field name="account_number" placeholder="شماره حساب یا شبای صادرکننده" readonly="state != 'draft'"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="سرفصل‌های حسابداری">
+                            <field name="journal_id" readonly="state != 'draft'" options="{'no_create': True}" string="دفتر روزنامه عملیات چک"/>
+                            <field name="debit_account" readonly="state != 'draft'" invisible="cheq_type == 'outgoing'" required="cheq_type == 'incoming'" options="{'no_create': True}" string="حساب اسناد دریافتنی (نزد صندوق)"/>
+                            <field name="holding_account" readonly="state not in ('draft', 'register')" invisible="cheq_type == 'outgoing'" options="{'no_create': True}" string="حساب اسناد در جریان وصول (نزد بانک)"/>
+                            <field name="credit_account" readonly="state != 'draft'" invisible="cheq_type == 'incoming'" required="cheq_type == 'outgoing'" options="{'no_create': True}" string="حساب اسناد پرداختنی (چک‌های صادره)"/>
+                            <field name="bank_account"
+                                   string="حساب جاری بانک"
+                                   invisible="cheq_type == 'incoming' and state not in ('deposit', 'done')"
+                                   readonly="cheq_type == 'incoming' or state not in ('draft', 'register')"
+                                   required="cheq_type == 'outgoing'"
+                                   options="{'no_create': True}"/>
+                        </group>
+                    </group>
+
+                    <!-- اطلاعات واگذاری در صورت خرج شدن چک -->
+                    <group string="اطلاعات واگذاری / ظهرنویسی (خرج چک)" invisible="state != 'transfer'">
+                        <group>
+                            <field name="transferred_to" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="transfer_date" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <!-- تب‌های اطلاعات تکمیلی -->
+                    <notebook>
+                        <page string="یادداشت‌ها و توضیحات" name="desc">
+                            <field name="description" placeholder="یادداشت‌های مرتبط با این چک، شماره تماس صادرکننده، شروط وصول و..."/>
+                        </page>
+                        <page string="تصاویر لاشه چک و پیوست‌ها" name="attachments">
+                            <field name="cheq_attachment_ids">
+                                <list string="مدارک پیوست" editable="bottom">
+                                    <field name="name" string="نام مدرک / عنوان"/>
+                                    <field name="raw" string="فایل پیوست" filename="name"/>
+                                    <field name="mimetype" string="نوع فایل" readonly="1" optional="show"/>
+                                    <field name="create_uid" string="ثبت‌کننده" readonly="1" optional="show"/>
+                                    <field name="create_date" string="تاریخ بارگذاری" readonly="1"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="اسناد حسابداری صادر شده" name="accounting_entries" groups="account.group_account_user" invisible="not move_line_ids">
+                            <field name="move_line_ids" readonly="1">
+                                <list string="اسناد دوبل" create="0" delete="0" edit="0">
+                                    <field name="date" string="تاریخ سند"/>
+                                    <field name="move_id" string="شماره سند حسابداری"/>
+                                    <field name="account_id" string="حساب معین"/>
+                                    <field name="partner_id" string="طرف حساب"/>
+                                    <field name="name" string="شرح ردیف سند"/>
+                                    <field name="debit" string="بدهکار" sum="مجموع بدهکار"/>
+                                    <field name="credit" string="بستانکار" sum="مجموع بستانکار"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+
+                <!-- سیستم چتر و ردگیری تغییرات -->
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- اکشن نمایش چک‌های دریافتی -->
+    <record id="action_cheque_manage" model="ir.actions.act_window">
+        <field name="name">چک‌های دریافتی (اسناد دریافتنی)</field>
+        <field name="res_model">cheque.manage</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('cheq_type', '=', 'incoming')]</field>
+        <field name="context">{'default_cheq_type': 'incoming'}</field>
+        <field name="view_id" ref="cheque_manage_tree_views"/>
+        <field name="search_view_id" ref="view_cheque_manage_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                اولین چک دریافتی خود را ثبت نمایید!
+            </p>
+            <p>
+                مدیریت آسان و اصولی چک‌های دریافتی صیادی با ثبت خودکار اسناد حسابداری دوبل در مراحل دریافت، واگذاری به بانک، وصول، خرج چک و برگشت.
+            </p>
+        </field>
+    </record>
+
+    <!-- اکشن نمایش چک‌های پرداختی -->
+    <record id="action_cheque_manage_outgoing" model="ir.actions.act_window">
+        <field name="name">چک‌های پرداختی (اسناد پرداختنی)</field>
+        <field name="res_model">cheque.manage</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('cheq_type', '=', 'outgoing')]</field>
+        <field name="context">{'default_cheq_type': 'outgoing'}</field>
+        <field name="view_id" ref="cheque_manage_outgoing_tree_views"/>
+        <field name="search_view_id" ref="view_cheque_manage_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                اولین چک پرداختی خود را ثبت نمایید!
+            </p>
+            <p>
+                مدیریت دسته چک‌ها و چک‌های صادره به تامین‌کنندگان همراه با ثبت خودکار اسناد کسر بدهی و پاس شدن از بانک.
+            </p>
+        </field>
+    </record>
+
+</odoo>

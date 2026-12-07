@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_odoolearn_ai" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.odoolearn.ai</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='integration']" position="after">
+                <block title="اتصال هوش مصنوعی اودولرن (AvalAI &amp; GapGPT)" id="odoolearn_ai_settings_block" name="odoolearn_ai_block">
+
+                    <!-- Master Enable Toggle -->
+                    <setting
+                        id="odoolearn_ai_enable_setting"
+                        string="فعال‌سازی سرویس هوش مصنوعی اودولرن"
+                        help="هدایت تمام درخواست‌های هوش مصنوعی اودو ۲۰ (چت، خلاصه‌سازی و دستیار) به پراکسی‌های ایرانی بدون نیاز به فیلترشکن و مسترکارت"
+                        groups="base.group_system"
+                    >
+                        <field name="odoolearn_ai_enabled"/>
+
+                        <div invisible="not odoolearn_ai_enabled" class="content-group mt-3">
+
+                            <!-- Provider Selection -->
+                            <div class="row mt16 mb16">
+                                <label for="odoolearn_ai_provider" class="col-lg-3 o_light_label font-weight-bold" string="انتخاب ارائه‌دهنده (Provider)"/>
+                                <div class="col-lg-7">
+                                    <field name="odoolearn_ai_provider" class="w-100 font-weight-bold" required="odoolearn_ai_enabled"/>
+                                </div>
+                            </div>
+
+                            <!-- Model Selection -->
+                            <div class="row mb16">
+                                <label for="odoolearn_ai_model" class="col-lg-3 o_light_label font-weight-bold" string="مدل هوش مصنوعی"/>
+                                <div class="col-lg-7">
+                                    <field name="odoolearn_ai_model" class="w-100" required="odoolearn_ai_enabled"/>
+                                    <div class="text-muted small mt-1">
+                                        توصیه اودولرن برای زبان فارسی و حداقل هزینه: <b>DeepSeek Chat</b> یا <b>GPT-4o Mini</b>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- AvalAI Settings Section -->
+                            <div invisible="odoolearn_ai_provider != 'avalai'" class="p-3 bg-light rounded border mb16">
+                                <div class="d-flex align-items-center mb-2">
+                                    <span class="badge text-bg-primary me-2">AvalAI</span>
+                                    <h6 class="mb-0 font-weight-bold">تنظیمات اتصال به سرویس AvalAI</h6>
+                                </div>
+                                <div class="row">
+                                    <label for="odoolearn_ai_avalai_api_key" class="col-lg-3 o_light_label" string="کلید دسترسی (API Key)"/>
+                                    <div class="col-lg-9">
+                                        <field
+                                            name="odoolearn_ai_avalai_api_key"
+                                            placeholder="aa-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+                                            password="True"
+                                            class="w-100"
+                                        />
+                                        <div class="text-muted small mt-1">
+                                            کلید اختصاصی خود را از پنل کاربری در نشانی 
+                                            <a href="https://chat.avalai.ir/platform/api-keys" target="_blank" class="fw-bold">
+                                                chat.avalai.ir/platform/api-keys
+                                            </a>
+                                            دریافت و جای‌گذاری نمایید.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- GapGPT Settings Section -->
+                            <div invisible="odoolearn_ai_provider != 'gapgpt'" class="p-3 bg-light rounded border mb16">
+                                <div class="d-flex align-items-center mb-2">
+                                    <span class="badge text-bg-info me-2">GapGPT</span>
+                                    <h6 class="mb-0 font-weight-bold">تنظیمات اتصال به سرویس GapGPT</h6>
+                                </div>
+                                <div class="row">
+                                    <label for="odoolearn_ai_gapgpt_api_key" class="col-lg-3 o_light_label" string="کلید دسترسی (API Key)"/>
+                                    <div class="col-lg-9">
+                                        <field
+                                            name="odoolearn_ai_gapgpt_api_key"
+                                            placeholder="gap-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+                                            password="True"
+                                            class="w-100"
+                                        />
+                                        <div class="text-muted small mt-1">
+                                            کلید دسترسی خود را از پنل کاربری 
+                                            <a href="https://gapgpt.app" target="_blank" class="fw-bold">
+                                                gapgpt.app
+                                            </a>
+                                            دریافت و وارد نمایید.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Custom OpenAI-Compatible Section -->
+                            <div invisible="odoolearn_ai_provider != 'custom'" class="p-3 bg-light rounded border mb16">
+                                <div class="d-flex align-items-center mb-2">
+                                    <span class="badge text-bg-dark me-2">Custom</span>
+                                    <h6 class="mb-0 font-weight-bold">تنظیمات سرویس سفارشی (OpenAI Compatible)</h6>
+                                </div>
+                                <div class="row mb-2">
+                                    <label for="odoolearn_ai_custom_base_url" class="col-lg-3 o_light_label" string="نشانی Endpoint"/>
+                                    <div class="col-lg-9">
+                                        <field
+                                            name="odoolearn_ai_custom_base_url"
+                                            placeholder="https://api.openai.com/v1"
+                                            class="w-100"
+                                        />
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <label for="odoolearn_ai_custom_api_key" class="col-lg-3 o_light_label" string="کلید دسترسی"/>
+                                    <div class="col-lg-9">
+                                        <field
+                                            name="odoolearn_ai_custom_api_key"
+                                            placeholder="sk-xxxxxxxxxxxxxxxxxxxxxxxx"
+                                            password="True"
+                                            class="w-100"
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Test Connection Button -->
+                            <div class="mt-2">
+                                <button
+                                    name="action_test_odoolearn_ai_connection"
+                                    type="object"
+                                    string="تست و راستی‌آزمایی ارتباط با هوش مصنوعی"
+                                    class="btn btn-primary"
+                                    icon="fa-bolt"
+                                />
+                                <span class="ms-2 text-muted small">
+                                    (ابتدا کلید API را وارد کنید، سپس وضعیت اتصال و پاسخگویی مدل را بررسی نمایید)
+                                </span>
+                            </div>
+
+                        </div>
+                    </setting>
+
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_invoice_document_moadian" inherit_id="account.report_invoice_document">
+        <xpath expr="//div[@id='informations']" position="inside">
+            <div class="col-auto col-3 mw-100 mb-2" t-if="o.moadian_taxid" name="moadian_taxid_info">
+                <strong>شماره مالیاتی (سامانه مودیان):</strong>
+                <p class="m-0" style="font-family: monospace; direction: ltr;" t-field="o.moadian_taxid"/>
+            </div>
+            <div class="col-auto col-3 mw-100 mb-2" t-if="o.moadian_status and o.moadian_status != 'none'" name="moadian_status_info">
+                <strong>وضعیت سامانه مودیان:</strong>
+                <p class="m-0" t-field="o.moadian_status"/>
+            </div>
+        </xpath>
+    </template>
+</odoo>

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="cheque_manage_report_document">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page" style="direction: rtl; text-align: right; font-family: 'Vazirmatn', Tahoma, 'DejaVu Sans', Arial, sans-serif;">
+                        <div class="oe_structure"/>
+                        
+                        <!-- Header Section -->
+                        <div class="text-center my-3 pb-2 border-bottom">
+                            <h2 style="font-weight: bold; color: #1e3a8a;">
+                                <t t-if="doc.cheq_type == 'incoming'">گزارش چک‌های دریافتی (اسناد دریافتنی)</t>
+                                <t t-elif="doc.cheq_type == 'outgoing'">گزارش چک‌های پرداختی (اسناد پرداختنی)</t>
+                                <t t-else="">گزارش جامع چک‌های دریافتی و پرداختی</t>
+                            </h2>
+                            <div class="d-flex justify-content-center gap-4 mt-2" style="font-size: 13px; color: #475569;">
+                                <t t-if="doc.date_from">
+                                    <span><strong>از تاریخ سررسید: </strong> <span t-field="doc.date_from"/></span>
+                                </t>
+                                <span><strong>تا تاریخ سررسید: </strong> <span t-field="doc.date_to"/></span>
+                                <t t-if="doc.state and doc.state != 'all'">
+                                    <span><strong>وضعیت: </strong> <span t-field="doc.state"/></span>
+                                </t>
+                                <t t-if="doc.payer">
+                                    <span><strong>طرف حساب: </strong> <span t-field="doc.payer.name"/></span>
+                                </t>
+                                <t t-if="doc.bank_name">
+                                    <span><strong>بانک: </strong> <span t-field="doc.bank_name"/></span>
+                                </t>
+                            </div>
+                        </div>
+
+                        <!-- Data Table -->
+                        <table class="table table-bordered table-sm text-center mt-3" style="font-size: 11px; width: 100%; border-color: #cbd5e1;">
+                            <thead style="background-color: #f1f5f9; color: #0f172a;">
+                                <tr>
+                                    <th style="width: 4%; padding: 6px;">ردیف</th>
+                                    <th style="width: 12%; padding: 6px;">سریال سیستم</th>
+                                    <th style="width: 11%; padding: 6px;">شماره چک</th>
+                                    <th style="width: 14%; padding: 6px;">شناسه صیاد</th>
+                                    <th style="width: 18%; padding: 6px;">طرف حساب</th>
+                                    <th style="width: 10%; padding: 6px;">بانک</th>
+                                    <th style="width: 10%; padding: 6px;">سررسید</th>
+                                    <th style="width: 11%; padding: 6px;">مبلغ</th>
+                                    <th style="width: 10%; padding: 6px;">وضعیت</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="cheques_list" t-value="doc.print_data()"/>
+                                <t t-if="not cheques_list">
+                                    <tr>
+                                        <td colspan="9" style="text-align: center; padding: 15px; color: #64748b;">
+                                            هیچ چکی منطبق بر فیلترهای انتخابی یافت نشد.
+                                        </td>
+                                    </tr>
+                                </t>
+                                <t t-set="idx" t-value="1"/>
+                                <tr t-foreach="cheques_list" t-as="c">
+                                    <td style="padding: 5px;"><t t-out="idx"/></td>
+                                    <td style="padding: 5px;"><span t-field="c.seq_no"/></td>
+                                    <td style="padding: 5px; font-weight: bold;"><span t-field="c.cheque_no"/></td>
+                                    <td style="padding: 5px;"><span t-field="c.sayad_no"/></td>
+                                    <td style="padding: 5px; text-align: right;"><span t-out="c.payer.name or ''"/></td>
+                                    <td style="padding: 5px;"><span t-field="c.bank_name"/></td>
+                                    <td style="padding: 5px;"><span t-field="c.cheque_date"/></td>
+                                    <td style="padding: 5px; text-align: left; direction: ltr; font-weight: bold;">
+                                        <span t-field="c.amount" t-options="{'widget': 'monetary', 'display_currency': c.company_currency_id}"/>
+                                    </td>
+                                    <td style="padding: 5px;">
+                                        <t t-if="c.state == 'draft'">پیش‌نویس</t>
+                                        <t t-elif="c.state == 'register'">ثبت شده</t>
+                                        <t t-elif="c.state == 'deposit'">خوابانده به حساب</t>
+                                        <t t-elif="c.state == 'done'">وصول شده</t>
+                                        <t t-elif="c.state == 'transfer'">واگذار شده</t>
+                                        <t t-elif="c.state == 'bounce'">برگشت خورده</t>
+                                        <t t-elif="c.state == 'return'">مسترد شده</t>
+                                        <t t-elif="c.state == 'cancel'">ابطال شده</t>
+                                    </td>
+                                    <t t-set="idx" t-value="idx + 1"/>
+                                </tr>
+                                <tr t-if="cheques_list" style="background-color: #f8fafc; font-weight: bold; font-size: 12px;">
+                                    <td colspan="7" style="text-align: right; padding: 7px;">جمع کل مبالغ چک‌ها:</td>
+                                    <td style="text-align: left; direction: ltr; padding: 7px; color: #166534;">
+                                        <t t-set="curr_totals" t-value="doc.get_currency_totals(cheques_list)"/>
+                                        <t t-foreach="curr_totals" t-as="curr">
+                                            <div>
+                                                <span t-out="curr_totals[curr]" t-options="{'widget': 'monetary', 'display_currency': curr}"/>
+                                            </div>
+                                        </t>
+                                    </td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        
+                        <div class="row mt-4 pt-4 text-muted" style="font-size: 11px;">
+                            <div class="col-4 text-center">امضای مسئول دریافت و پرداخت</div>
+                            <div class="col-4 text-center">امضای رئیس حسابداری</div>
+                            <div class="col-4 text-center">امضای مدیر مالی</div>
+                        </div>
+
+                        <div class="oe_structure"/>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <record id="action_cheque_manage_report_document" model="ir.actions.report">
+        <field name="name">گزارش چاپی چک‌ها</field>
+        <field name="model">cheque.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">gt_cheque_management_odoo20.cheque_manage_report_document</field>
+        <field name="binding_model_id" ref="model_cheque_report_wizard"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

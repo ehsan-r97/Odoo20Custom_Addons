@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_moadian_log_account_user,moadian.log account user,model_moadian_log,account.group_account_invoice,1,1,1,0
+access_moadian_log_account_manager,moadian.log account manager,model_moadian_log,account.group_account_manager,1,1,1,1
+access_moadian_batch_wizard,moadian.batch.wizard,model_moadian_batch_wizard,account.group_account_invoice,1,1,1,1
+access_moadian_json_preview_wizard,moadian.json.preview.wizard,model_moadian_json_preview_wizard,account.group_account_invoice,1,1,1,1

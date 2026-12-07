@@ -1,0 +1,1234 @@
+/*rtl:begin:ignore*/
+/* ==========================================================================
+   Modern Luxury Enterprise Date & Datetime Picker for Odoo 20
+   Design System: Apple / Linear Minimalist Glass & High Precision
+   ========================================================================== */
+
+$primary-indigo: #4f46e5;
+$primary-indigo-light: #6366f1;
+$primary-indigo-subtle: rgba(79, 70, 229, 0.08);
+
+$weekend-rose: #e11d48;
+$weekend-rose-light: rgba(225, 29, 72, 0.08);
+
+$text-main: #1e293b;
+$text-secondary: #64748b;
+$text-muted: #94a3b8;
+$text-disabled: #cbd5e1;
+
+$border-subtle: #e2e8f0;
+$border-light: #f1f5f9;
+$bg-subtle: #f8fafc;
+$bg-active: #ffffff;
+
+.o_datetime_picker {
+    font-family: inherit;
+    box-sizing: border-box;
+    position: relative;
+    outline: none;
+    overflow: visible;
+    --DateTimePicker__Template-rows: 3;
+    --DateTimePicker__Template-columns: 4;
+    --DateTimePicker__Day-template-rows: 6;
+    --DateTimePicker__Day-template-columns: 7;
+
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+
+    /* Explicit FontAwesome @font-face declaration for Odoo 20 backend */
+    @font-face {
+        font-family: 'FontAwesome';
+        src: url('/web/static/src/libs/fontawesome/fonts/fontawesome-webfont.ttf') format('truetype');
+        font-weight: normal;
+        font-style: normal;
+        font-display: block;
+    }
+
+    .fa, [class*="fa-"], .fa::before, [class*="fa-"]::before {
+        font-family: 'FontAwesome' !important;
+        font-style: normal !important;
+    }
+
+    /* Jalali Persian Mode (RTL) */
+    &[dir="rtl"],
+    &.o_jalali_rtl {
+        direction: rtl !important;
+        text-align: right !important;
+
+        .o_datetime_picker_header {
+            direction: ltr !important;
+            text-align: left !important;
+        }
+
+        .o_date_picker,
+        .o_date_item_picker {
+            direction: rtl !important;
+            text-align: right !important;
+        }
+
+        .o_jalali_picker_footer {
+            direction: rtl !important;
+            text-align: right !important;
+        }
+    }
+
+    /* Gregorian Mode (LTR) */
+    &[dir="ltr"],
+    &.o_gregorian_ltr {
+        direction: ltr !important;
+        text-align: left !important;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+
+        .btn:not(.o_previous):not(.o_next):not(i):not(.fa):not(.oi),
+        button:not(.o_previous):not(.o_next):not(i):not(.fa):not(.oi),
+        span:not(.fa):not(.oi):not([class*="fa-"]):not([class*="oi-"]),
+        div:not(.fa):not(.oi),
+        strong,
+        .o_datetime_button,
+        .o_jalali_header_pill span,
+        .o_date_item_cell .o_date_num,
+        .o_day_of_week_cell,
+        .o_footer_primary_date,
+        .o_footer_secondary_date {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+            font-feature-settings: "ss01" off, "locl" off, "numr" off !important;
+            font-variant-numeric: normal !important;
+        }
+
+        .fa, [class*="fa-"], .fa::before, [class*="fa-"]::before {
+            font-family: FontAwesome !important;
+            font-style: normal !important;
+        }
+
+        .o_jalali_segmented_control {
+            font-family: 'Vazirmatn', 'Vazir', -apple-system, sans-serif !important;
+            * {
+                font-family: inherit !important;
+            }
+        }
+
+        .o_datetime_picker_header {
+            direction: ltr !important;
+            text-align: left !important;
+        }
+
+        .o_date_picker,
+        .o_date_item_picker {
+            direction: ltr !important;
+            text-align: left !important;
+        }
+
+        .o_jalali_picker_footer {
+            direction: ltr !important;
+            text-align: left !important;
+        }
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Floating / Popover Mode (Form Views, Filters, List Edits)
+   -------------------------------------------------------------------------- */
+.o_popover:has(.o_datetime_picker),
+.o_datetime_picker_popover,
+.dropdown-menu:has(.o_datetime_picker),
+.o_popover {
+    z-index: 1065 !important;
+}
+
+.o_popover .o_datetime_picker,
+.dropdown-menu .o_datetime_picker,
+.o_datetime_picker_popover .o_datetime_picker,
+.o_popover_content .o_datetime_picker,
+body > .o_datetime_picker {
+    border-radius: 18px;
+    background-color: #ffffff;
+    box-shadow: 0 20px 40px -12px rgba(15, 23, 42, 0.16), 0 8px 16px -4px rgba(15, 23, 42, 0.06);
+    border: 1px solid rgba(226, 232, 240, 0.95);
+    padding: 0.85rem 0.95rem;
+    width: 350px !important;
+    min-width: 350px !important;
+    max-width: 95vw;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    overflow: visible !important;
+}
+
+/* --------------------------------------------------------------------------
+   Header Navigation
+   -------------------------------------------------------------------------- */
+.o_datetime_picker {
+    .o_datetime_picker_header {
+        direction: ltr !important;
+        text-align: left !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 0.35rem;
+        margin-bottom: 0.65rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid $border-light;
+        overflow: visible !important;
+
+        .o_jalali_header_titles {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+
+            .o_jalali_header_pill {
+                border-radius: 9px;
+                padding: 0.22rem 0.5rem;
+                background: $bg-subtle;
+                border: 1px solid $border-subtle;
+                color: $text-main;
+                font-size: 0.82rem;
+                font-weight: 700;
+                cursor: pointer;
+                transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+                white-space: nowrap;
+
+                .o_pill_caret {
+                    font-size: 0.68rem;
+                    color: $text-secondary;
+                    transition: transform 0.18s ease;
+                }
+
+                &:hover {
+                    background-color: $primary-indigo-subtle;
+                    color: $primary-indigo;
+                    border-color: rgba(79, 70, 229, 0.35);
+                    transform: translateY(-1px);
+
+                    .o_pill_caret {
+                        color: $primary-indigo;
+                    }
+                }
+            }
+        }
+
+        .o_previous,
+        .o_next {
+            border-radius: 9px;
+            width: 28px;
+            height: 28px;
+            min-width: 28px;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            padding: 0;
+            background: $bg-subtle;
+            border: 1px solid $border-subtle;
+            color: $text-secondary;
+            transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            flex-shrink: 0;
+
+            svg {
+                display: block;
+                width: 15px;
+                height: 15px;
+                stroke: currentColor;
+                stroke-width: 2.5;
+                pointer-events: none;
+            }
+
+            &:hover {
+                background-color: #edf2f7;
+                color: $primary-indigo;
+                border-color: rgba(79, 70, 229, 0.3);
+                transform: translateY(-1px);
+            }
+        }
+
+        /* High-End Segmented Control for Dual Calendar */
+        .o_jalali_header_tools {
+            margin-left: auto !important;
+            flex-shrink: 0;
+        }
+
+        .o_jalali_segmented_control {
+            display: inline-flex;
+            align-items: center;
+            background-color: #f1f5f9;
+            border-radius: 9px;
+            padding: 2.5px;
+            border: 1px solid #e2e8f0;
+            user-select: none;
+            flex-shrink: 0;
+
+            .o_segment_btn {
+                border: none;
+                background: transparent;
+                border-radius: 7px;
+                padding: 2.5px 8px;
+                font-size: 0.72rem;
+                font-weight: 600;
+                color: $text-secondary;
+                cursor: pointer;
+                transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
+                line-height: 1.3;
+                font-family: inherit;
+
+                &:hover:not(.active) {
+                    color: $text-main;
+                }
+
+                &.active {
+                    background-color: #ffffff;
+                    color: $primary-indigo;
+                    font-weight: 800;
+                    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+                }
+            }
+        }
+    }
+
+    /* --------------------------------------------------------------------------
+       Pure 7-Column Date Grid Matrix
+       -------------------------------------------------------------------------- */
+    .o_date_picker {
+        background-color: transparent !important;
+        display: grid !important;
+        grid-template-columns: repeat(7, 1fr) !important;
+        grid-template-rows: repeat(7, auto) !important;
+        gap: 3px !important;
+        width: 100% !important;
+        align-items: center !important;
+        justify-items: center !important;
+
+        &[dir="rtl"] {
+            direction: rtl !important;
+            text-align: right !important;
+        }
+
+        &[dir="ltr"] {
+            direction: ltr !important;
+            text-align: left !important;
+        }
+
+        /* 7 Weekday Headers */
+        .o_day_of_week_cell {
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: $text-secondary;
+            background: transparent;
+            min-height: 1.95rem;
+            height: 1.95rem;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            margin-bottom: 0.2rem;
+            padding: 0;
+            text-align: center;
+            user-select: none;
+
+            &:last-child {
+                color: $weekend-rose !important;
+            }
+        }
+
+        /* Day Cells (Symmetrical 36px x 36px default, responsive in sidepanels) */
+        .o_date_item_cell {
+            position: relative !important;
+            width: 36px;
+            height: 36px;
+            max-width: 36px;
+            max-height: 36px;
+            aspect-ratio: 1 / 1 !important;
+            border-radius: 50% !important;
+            margin: 1px auto !important;
+            padding: 0 !important;
+            justify-self: center !important;
+            align-self: center !important;
+            font-size: 0.92rem;
+            font-weight: 500;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            transition: all 0.16s cubic-bezier(0.4, 0, 0.2, 1);
+            color: $text-main;
+            cursor: pointer;
+            user-select: none;
+
+            .o_date_num {
+                line-height: 1;
+                font-family: inherit;
+            }
+
+            /* Clean Dot under "Today" */
+            .o_today_dot {
+                position: absolute;
+                bottom: 3.5px;
+                width: 4px;
+                height: 4px;
+                border-radius: 50%;
+                background-color: $primary-indigo;
+                transition: background-color 0.15s ease;
+            }
+
+            &:hover:not(.o_selected):not([disabled]) {
+                background-color: #f1f5f9 !important;
+                color: $primary-indigo;
+                transform: scale(1.06);
+            }
+
+            /* 1. Selected Day: Vibrant Solid Indigo Gradient with Glow Shadow */
+            &.o_selected {
+                background: linear-gradient(135deg, $primary-indigo 0%, $primary-indigo-light 100%) !important;
+                color: #ffffff !important;
+                font-weight: 800 !important;
+                box-shadow: 0 4px 14px rgba(79, 70, 229, 0.38) !important;
+                transform: scale(1.05);
+
+                .o_date_num {
+                    color: #ffffff !important;
+                }
+
+                .o_today_dot {
+                    background-color: #ffffff !important;
+                }
+            }
+
+            /* Range Selection Styles (RTL-Aware Connected Ribbon) */
+            &.o_select_start {
+                background: linear-gradient(135deg, $primary-indigo 0%, $primary-indigo-light 100%) !important;
+                color: #ffffff !important;
+                font-weight: 800 !important;
+                border-radius: 50% !important;
+                position: relative;
+                z-index: 2;
+
+                .o_date_num { color: #ffffff !important; }
+            }
+
+            &.o_select_end {
+                background: linear-gradient(135deg, $primary-indigo 0%, $primary-indigo-light 100%) !important;
+                color: #ffffff !important;
+                font-weight: 800 !important;
+                border-radius: 50% !important;
+                position: relative;
+                z-index: 2;
+
+                .o_date_num { color: #ffffff !important; }
+            }
+
+            &.o_highlighted {
+                background-color: rgba(79, 70, 229, 0.12) !important;
+                color: #3730a3 !important;
+                font-weight: 700 !important;
+                border-radius: 0 !important;
+                position: relative;
+                z-index: 1;
+
+                .o_date_num { color: #3730a3 !important; }
+            }
+
+            /* 2. Today (when NOT selected): Soft Aura Ring + Indigo Accent + Dot */
+            &.o_today:not(.o_selected) {
+                background-color: $primary-indigo-subtle !important;
+                border: 1.5px dashed rgba(79, 70, 229, 0.45) !important;
+                color: $primary-indigo !important;
+                font-weight: 800 !important;
+
+                .o_today_dot {
+                    background-color: $primary-indigo !important;
+                }
+            }
+
+            /* 3. Out of Range (previous & next month days) */
+            &.o_out_of_range {
+                color: $text-disabled !important;
+                font-weight: 400 !important;
+
+                &:hover {
+                    color: $text-secondary !important;
+                }
+            }
+
+            /* 4. Weekend (Fridays in Jalali, Sundays in Gregorian) */
+            &.o_jalali_friday,
+            &.o_gregorian_sunday {
+                &:not(.o_selected):not(.o_out_of_range) {
+                    color: $weekend-rose !important;
+                }
+            }
+        }
+    }
+
+    /* --------------------------------------------------------------------------
+       Months and Years 12-Item Grid
+       -------------------------------------------------------------------------- */
+    .o_date_item_picker {
+        display: grid !important;
+        grid-template-columns: repeat(4, 1fr) !important;
+        grid-template-rows: repeat(3, 1fr) !important;
+        gap: 6px !important;
+        width: 100% !important;
+
+        .o_date_item_cell {
+            border-radius: 10px !important;
+            min-height: 40px !important;
+            height: 40px !important;
+            aspect-ratio: auto !important;
+            font-size: 0.86rem !important;
+            font-weight: 600 !important;
+
+            &.o_selected {
+                background: linear-gradient(135deg, $primary-indigo 0%, $primary-indigo-light 100%) !important;
+                color: #ffffff !important;
+                box-shadow: 0 3px 10px rgba(79, 70, 229, 0.35) !important;
+            }
+        }
+    }
+
+    /* --------------------------------------------------------------------------
+       Interactive 12-Item Matrix Overlay
+       -------------------------------------------------------------------------- */
+    .o_jalali_fast_jump_panel {
+        position: absolute;
+        top: 0.6rem;
+        left: 0.6rem;
+        right: 0.6rem;
+        bottom: 0.6rem;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-radius: 14px;
+        z-index: 1050;
+        display: flex;
+        flex-direction: column;
+
+        /* Fast Jump Header Tabs (انتخاب ماه / انتخاب سال) - Vibrant Royal Blue */
+        .o_jalali_tab_btn {
+            border-radius: 8px;
+            font-size: 0.74rem;
+            padding: 4px 12px;
+            font-weight: 700;
+            transition: all 0.16s ease;
+            border: 1px solid transparent;
+
+            /* When active/selected: Pure Royal Blue */
+            &.btn-primary,
+            &.active {
+                background-color: #2563eb !important;
+                border-color: #2563eb !important;
+                color: #ffffff !important;
+                box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3) !important;
+            }
+
+            /* When inactive: Subtle slate */
+            &.btn-light,
+            &:not(.btn-primary):not(.active) {
+                background-color: #f1f5f9 !important;
+                border-color: #e2e8f0 !important;
+                color: #475569 !important;
+
+                &:hover {
+                    background-color: #eff6ff !important;
+                    color: #2563eb !important;
+                    border-color: #bfdbfe !important;
+                }
+            }
+        }
+
+        /* Fast Jump Decade Range Badge (۱۴۰۴ - ۱۴۱۵) - Royal Blue Pill */
+        .o_jalali_decade_badge {
+            background-color: #eff6ff !important;
+            color: #2563eb !important;
+            border: 1px solid #bfdbfe !important;
+            font-size: 0.82rem;
+            font-weight: 800 !important;
+            letter-spacing: 0.5px;
+            padding: 3px 12px !important;
+            border-radius: 8px !important;
+            display: inline-block;
+        }
+
+        /* Decade Stepper Buttons (< and >) */
+        .o_jalali_decade_prev_btn,
+        .o_jalali_decade_next_btn {
+            border-radius: 7px;
+            width: 28px;
+            height: 28px;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            padding: 0;
+            color: #2563eb !important;
+            border: 1px solid #bfdbfe !important;
+            background-color: #ffffff !important;
+            transition: all 0.15s ease;
+
+            svg {
+                display: block;
+                width: 14px;
+                height: 14px;
+                stroke: currentColor;
+                stroke-width: 2.5;
+                pointer-events: none;
+            }
+
+            &:hover {
+                background-color: #eff6ff !important;
+                border-color: #2563eb !important;
+                color: #1d4ed8 !important;
+                transform: scale(1.05);
+            }
+        }
+
+        .o_jalali_month_matrix,
+        .o_jalali_year_matrix {
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+
+            .o_jalali_matrix_cell {
+                border-radius: 9px;
+                padding: 0.45rem 0.2rem;
+                font-size: 0.82rem;
+                font-weight: 600;
+                border: 1px solid $border-subtle;
+                background: #ffffff;
+                color: $text-main;
+                transition: all 0.16s ease;
+
+                &:hover {
+                    background-color: $primary-indigo-subtle;
+                    color: $primary-indigo;
+                    border-color: rgba(79, 70, 229, 0.35);
+                    transform: translateY(-1px);
+                }
+
+                &.active-cell {
+                    background: $primary-indigo;
+                    color: #ffffff;
+                    border-color: $primary-indigo;
+                    box-shadow: 0 3px 8px rgba(79, 70, 229, 0.3);
+                }
+            }
+        }
+    }
+
+    /* --------------------------------------------------------------------------
+       Modern Smart Footer (2 Clean Vertical Rows - Zero Truncation)
+       -------------------------------------------------------------------------- */
+    .o_jalali_picker_footer {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0.45rem;
+        padding-top: 0.55rem;
+        margin-top: 0.55rem;
+        border-top: 1px solid $border-light;
+
+        /* Row 1: Full-Width Context Date Card */
+        .o_footer_date_card {
+            background-color: $bg-subtle;
+            border: 1px solid $border-light;
+            border-radius: 9px;
+            padding: 0.45rem 0.65rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            min-width: 0;
+            width: 100%;
+
+            .o_footer_primary_date {
+                font-size: 0.82rem;
+                font-weight: 700;
+                color: $text-main;
+                line-height: 1.35;
+                word-break: break-word;
+            }
+
+            .o_footer_secondary_date {
+                font-size: 0.74rem;
+                font-weight: 500;
+                color: $text-secondary;
+                line-height: 1.35;
+                word-break: break-word;
+            }
+        }
+
+        &[dir="rtl"] .o_footer_date_card {
+            text-align: right !important;
+        }
+
+        &[dir="ltr"] .o_footer_date_card {
+            text-align: left !important;
+        }
+
+        /* Row 2: Fixed-Order Action Buttons Row (Clear Left, Today Right) */
+        .o_footer_actions_row {
+            direction: ltr !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 0.5rem;
+            width: 100%;
+
+            .o_jalali_clear_btn {
+                border-radius: 8px;
+                padding: 0.28rem 0.65rem;
+                font-size: 0.78rem;
+                font-weight: 600;
+                color: $text-secondary;
+                border: 1px solid $border-subtle;
+                background-color: transparent;
+                transition: all 0.16s ease;
+
+                i {
+                    font-size: 0.75rem;
+                }
+
+                &:hover {
+                    background-color: #fff1f2;
+                    color: $weekend-rose;
+                    border-color: #fecdd3;
+                    transform: translateY(-1px);
+                }
+            }
+
+            .o_jalali_today_btn {
+                background-color: #f8fafc !important;
+                border: 1px solid #c7d2fe !important;
+                color: #4338ca !important;
+                border-radius: 8px !important;
+                padding: 0.28rem 0.75rem !important;
+                font-size: 0.78rem !important;
+                font-weight: 600 !important;
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+                transition: all 0.16s ease !important;
+                cursor: pointer !important;
+
+                svg {
+                    vertical-align: -1px;
+                }
+
+                &:hover {
+                    background-color: #eef2ff !important;
+                    border-color: #a5b4fc !important;
+                    color: #3730a3 !important;
+                    box-shadow: 0 2px 6px rgba(79, 70, 229, 0.15) !important;
+                    transform: translateY(-1px);
+                }
+
+                &:active {
+                    transform: translateY(0);
+                }
+            }
+
+            .o_jalali_apply_btn {
+                background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%) !important;
+                border: 1px solid #4338ca !important;
+                color: #ffffff !important;
+                border-radius: 8px !important;
+                padding: 0.28rem 0.85rem !important;
+                font-size: 0.78rem !important;
+                font-weight: 700 !important;
+                box-shadow: 0 2px 6px rgba(79, 70, 229, 0.25) !important;
+                transition: all 0.16s ease !important;
+                cursor: pointer !important;
+
+                svg {
+                    vertical-align: -1px;
+                }
+
+                &:hover {
+                    background: linear-gradient(135deg, #4338ca 0%, #3730a3 100%) !important;
+                    border-color: #3730a3 !important;
+                    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.4) !important;
+                    transform: translateY(-1px);
+                }
+
+                &:active {
+                    transform: translateY(0);
+                    box-shadow: 0 1px 3px rgba(79, 70, 229, 0.3) !important;
+                }
+            }
+        }
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Comprehensive Dark Mode Support (High Contrast & Deep Elevation)
+   Applies when:
+   - Component is flagged with .o_dark_mode
+   - Container/Body/Html has dark theme attributes or classes
+   - Bundle assets_web_dark is active
+   - System prefers dark mode (unless explicitly forced light via .o_light_mode)
+   -------------------------------------------------------------------------- */
+@mixin o-datetime-picker-dark-theme {
+    background-color: #1e242d !important;
+    border-color: #334155 !important;
+    color: #f8fafc !important;
+    box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.08) !important;
+
+    .o_datetime_picker_header {
+        border-bottom-color: #334155 !important;
+
+        .o_jalali_header_pill,
+        .o_previous,
+        .o_next {
+            background: #0f172a !important;
+            border-color: #334155 !important;
+            color: #f8fafc !important;
+
+            .o_pill_caret {
+                color: #94a3b8 !important;
+            }
+
+            svg {
+                stroke: #f8fafc !important;
+            }
+
+            &:hover {
+                background-color: #1e293b !important;
+                color: #60a5fa !important;
+                border-color: #3b82f6 !important;
+
+                svg {
+                    stroke: #60a5fa !important;
+                }
+            }
+        }
+
+        .o_jalali_segmented_control {
+            background-color: #0f172a !important;
+            border-color: #334155 !important;
+
+            .o_segment_btn {
+                color: #94a3b8 !important;
+
+                &:hover:not(.active) {
+                    color: #f8fafc !important;
+                }
+
+                &.active {
+                    background-color: #334155 !important;
+                    color: #ffffff !important;
+                    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3) !important;
+                }
+            }
+        }
+    }
+
+    .o_jalali_fast_jump_panel {
+        background: rgba(15, 23, 42, 0.98) !important;
+        border-color: #334155 !important;
+
+        .o_jalali_tab_btn {
+            &.btn-primary,
+            &.active {
+                background-color: #2563eb !important;
+                border-color: #2563eb !important;
+                color: #ffffff !important;
+            }
+            &.btn-light,
+            &:not(.btn-primary):not(.active) {
+                background-color: #1e293b !important;
+                border-color: #334155 !important;
+                color: #94a3b8 !important;
+
+                &:hover {
+                    background-color: rgba(37, 99, 235, 0.2) !important;
+                    color: #60a5fa !important;
+                }
+            }
+        }
+
+        .o_jalali_decade_badge {
+            background-color: rgba(37, 99, 235, 0.2) !important;
+            color: #93c5fd !important;
+            border-color: rgba(59, 130, 246, 0.4) !important;
+        }
+
+        .o_jalali_decade_prev_btn,
+        .o_jalali_decade_next_btn {
+            background-color: #0f172a !important;
+            border-color: #334155 !important;
+            color: #60a5fa !important;
+
+            &:hover {
+                background-color: rgba(37, 99, 235, 0.25) !important;
+                border-color: #60a5fa !important;
+            }
+        }
+
+        .o_jalali_matrix_cell {
+            background: #1e293b !important;
+            border-color: #334155 !important;
+            color: #f8fafc !important;
+
+            &:hover {
+                background-color: #334155 !important;
+                color: #ffffff !important;
+            }
+
+            &.active-cell {
+                background: #2563eb !important;
+                border-color: #2563eb !important;
+                color: #ffffff !important;
+                box-shadow: 0 2px 8px rgba(37, 99, 235, 0.4) !important;
+            }
+        }
+    }
+
+    .o_date_picker,
+    .o_date_item_picker {
+        background-color: transparent !important;
+
+        .o_day_of_week_cell {
+            color: #94a3b8 !important;
+
+            &:last-child {
+                color: #fb7185 !important;
+            }
+        }
+
+        .o_date_item_cell {
+            color: #f8fafc !important;
+            background-color: transparent;
+
+            .o_date_num {
+                color: inherit !important;
+            }
+
+            &:hover:not(.o_selected):not([disabled]) {
+                background-color: #334155 !important;
+                color: #ffffff !important;
+            }
+
+            &.o_out_of_range {
+                color: #64748b !important;
+
+                &:hover {
+                    color: #94a3b8 !important;
+                }
+            }
+
+            &.o_jalali_friday,
+            &.o_gregorian_sunday {
+                &:not(.o_selected):not(.o_out_of_range) {
+                    color: #fb7185 !important;
+                }
+            }
+
+            &.o_today:not(.o_selected) {
+                background-color: rgba(99, 102, 241, 0.2) !important;
+                border: 1.5px dashed #818cf8 !important;
+                color: #a5b4fc !important;
+
+                .o_today_dot {
+                    background-color: #818cf8 !important;
+                }
+            }
+
+            &.o_selected,
+            &.o_select_start,
+            &.o_select_end {
+                background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%) !important;
+                color: #ffffff !important;
+                box-shadow: 0 4px 14px rgba(79, 70, 229, 0.5) !important;
+
+                .o_date_num {
+                    color: #ffffff !important;
+                }
+
+                .o_today_dot {
+                    background-color: #ffffff !important;
+                }
+            }
+
+            &.o_highlighted {
+                background-color: rgba(79, 70, 229, 0.25) !important;
+                color: #c7d2fe !important;
+
+                .o_date_num {
+                    color: #c7d2fe !important;
+                }
+            }
+        }
+    }
+
+    .o_datetime_time_row {
+        border-top-color: #334155 !important;
+        color: #f8fafc !important;
+
+        span, label {
+            color: #f8fafc !important;
+        }
+
+        svg {
+            stroke: #94a3b8 !important;
+        }
+
+        input, .o_time_picker_input {
+            background-color: #0f172a !important;
+            border-color: #334155 !important;
+            color: #f8fafc !important;
+
+            &:focus {
+                border-color: #3b82f6 !important;
+                box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.25) !important;
+            }
+        }
+
+        .o_datetime_buttons {
+            .o_datetime_reset_btn,
+            .btn-secondary {
+                background-color: #334155 !important;
+                border-color: #475569 !important;
+                color: #cbd5e1 !important;
+
+                &:hover {
+                    background-color: rgba(239, 68, 68, 0.25) !important;
+                    border-color: #ef4444 !important;
+                    color: #fca5a5 !important;
+                }
+            }
+
+            .o_datetime_apply_btn,
+            .btn-primary {
+                background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+                border-color: #1d4ed8 !important;
+                color: #ffffff !important;
+
+                &:hover {
+                    background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%) !important;
+                    box-shadow: 0 3px 8px rgba(37, 99, 235, 0.4) !important;
+                }
+            }
+        }
+    }
+
+    .o_jalali_picker_footer {
+        border-top-color: #334155 !important;
+
+        .o_footer_date_card {
+            background-color: #0f172a !important;
+            border-color: #334155 !important;
+
+            .o_footer_primary_date {
+                color: #f8fafc !important;
+            }
+
+            .o_footer_secondary_date {
+                color: #94a3b8 !important;
+            }
+        }
+
+        .o_footer_actions_row {
+            .o_jalali_clear_btn {
+                background-color: #0f172a !important;
+                border-color: #334155 !important;
+                color: #94a3b8 !important;
+
+                &:hover {
+                    background-color: rgba(244, 63, 94, 0.2) !important;
+                    border-color: #fb7185 !important;
+                    color: #fb7185 !important;
+                }
+            }
+
+            .o_jalali_today_btn {
+                background-color: #0f172a !important;
+                border-color: #4338ca !important;
+                color: #a5b4fc !important;
+
+                &:hover {
+                    background-color: #1e293b !important;
+                    border-color: #6366f1 !important;
+                    color: #c7d2fe !important;
+                }
+            }
+
+            .o_jalali_apply_btn {
+                background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%) !important;
+                border-color: #4338ca !important;
+                color: #ffffff !important;
+
+                &:hover {
+                    background: linear-gradient(135deg, #4338ca 0%, #3730a3 100%) !important;
+                    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.4) !important;
+                }
+            }
+        }
+    }
+}
+
+.o_datetime_picker.o_dark_mode,
+.o_dark_mode .o_datetime_picker,
+[data-color-mode="dark"] .o_datetime_picker,
+[data-bs-theme="dark"] .o_datetime_picker,
+body.dark .o_datetime_picker,
+html.dark .o_datetime_picker,
+body:has(link[href*="assets_web_dark"]) .o_datetime_picker,
+html:has(link[href*="assets_web_dark"]) .o_datetime_picker {
+    @include o-datetime-picker-dark-theme;
+}
+
+@media (prefers-color-scheme: dark) {
+    .o_datetime_picker:not(.o_light_mode) {
+        @include o-datetime-picker-dark-theme;
+    }
+}
+
+.o_dark_mode .o_range_duration_badge,
+[data-bs-theme="dark"] .o_range_duration_badge,
+[data-color-mode="dark"] .o_range_duration_badge,
+body.dark .o_range_duration_badge,
+body:has(link[href*="assets_web_dark"]) .o_range_duration_badge {
+    background: rgba(37, 99, 235, 0.22) !important;
+    color: #93c5fd !important;
+    border-color: rgba(59, 130, 246, 0.45) !important;
+
+    svg {
+        stroke: #60a5fa !important;
+    }
+}
+
+/* Global Font & Range Input Normalization to prevent font shift */
+.o_daterange_start,
+.o_daterange_end,
+button.o_daterange_start,
+button.o_daterange_end,
+.o_datetime_picker,
+.o_datetime_picker * {
+    font-family: inherit !important;
+}
+
+/* Symmetrical and high-end styling for Range inputs and buttons */
+.o_daterange_start,
+.o_daterange_end,
+button.o_daterange_start,
+button.o_daterange_end,
+input.o_daterange_start,
+input.o_daterange_end {
+    font-family: inherit !important;
+    font-size: 0.88rem !important;
+    font-weight: 600 !important;
+    min-height: 32px !important;
+    line-height: 1.4 !important;
+    padding: 0.25rem 0.6rem !important;
+    border-radius: 7px !important;
+    border: 1px solid #cbd5e1 !important;
+    background-color: #ffffff !important;
+    color: #1e293b !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03) !important;
+    transition: all 0.15s ease-in-out !important;
+
+    &:hover {
+        border-color: #818cf8 !important;
+        background-color: #f8fafc !important;
+    }
+
+    &:focus,
+    &:active,
+    &.o_input_active {
+        border-color: #6366f1 !important;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15) !important;
+        outline: none !important;
+    }
+}
+
+/* Modern Range Separator Pill */
+.o_range_separator_pill {
+    background-color: #f1f5f9 !important;
+    color: #475569 !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 9999px !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    padding: 0.15rem 0.55rem !important;
+    line-height: 1.3 !important;
+    letter-spacing: 0.3px !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03) !important;
+    vertical-align: middle !important;
+}
+
+/* Modern Live Duration Badge - Never Truncated */
+.o_range_duration_badge {
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%) !important;
+    color: #1e40af !important;
+    border: 1px solid #bfdbfe !important;
+    border-radius: 9999px !important;
+    font-size: 0.78rem !important;
+    font-weight: 700 !important;
+    padding: 0.25rem 0.75rem !important;
+    line-height: 1.35 !important;
+    box-shadow: 0 1px 3px rgba(37, 99, 235, 0.15) !important;
+    font-family: inherit !important;
+    letter-spacing: 0.2px !important;
+    vertical-align: middle !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+    min-width: max-content !important;
+    overflow: visible !important;
+
+    svg {
+        stroke: #2563eb !important;
+        flex-shrink: 0;
+    }
+}
+
+/* Time Row and Popover Buttons */
+.o_datetime_time_row {
+    font-size: 0.84rem;
+}
+
+.o_datetime_buttons {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.35rem !important;
+
+    .btn-primary,
+    .o_datetime_apply_btn {
+        background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+        border-color: #1d4ed8 !important;
+        color: #ffffff !important;
+        font-weight: 700 !important;
+        border-radius: 8px !important;
+        padding: 0.25rem 0.8rem !important;
+        font-size: 0.78rem !important;
+        box-shadow: 0 2px 5px rgba(37, 99, 235, 0.25) !important;
+        transition: all 0.16s ease !important;
+
+        &:hover {
+            background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%) !important;
+            border-color: #1e40af !important;
+            transform: translateY(-1px);
+        }
+
+        &:active {
+            transform: translateY(0);
+        }
+    }
+
+    .btn-secondary,
+    .o_datetime_reset_btn {
+        background-color: #f1f5f9 !important;
+        border: 1px solid #cbd5e1 !important;
+        color: #475569 !important;
+        border-radius: 8px !important;
+        padding: 0.25rem 0.6rem !important;
+        font-size: 0.78rem !important;
+        font-weight: 600 !important;
+        transition: all 0.16s ease !important;
+
+        &:hover {
+            background-color: #fee2e2 !important;
+            border-color: #fca5a5 !important;
+            color: #dc2626 !important;
+            transform: translateY(-1px);
+        }
+
+        &:active {
+            transform: translateY(0);
+        }
+    }
+}
+
+/*rtl:end:ignore*/

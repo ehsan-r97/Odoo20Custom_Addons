@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- 
+Copyright (C) 2024-Today: Sina Mohammadi - OdooLearn (https://odoolearn.ir/)
+Author: Sina Mohammadi (سینا محمدی)
+License: LGPL-3 (http://www.gnu.org/licenses/lgpl-3.0.html)
+-->
+<odoo>
+    <data noupdate="1">
+        <function
+            model="publisher_warranty.contract"
+            name="update_notification"
+            eval="[True]"/>
+    </data>
+</odoo>

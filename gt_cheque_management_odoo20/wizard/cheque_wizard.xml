@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ویزارد خواباندن چک به حساب بانک (در جریان وصول) -->
+    <record id="cheque_deposit_wizard_view" model="ir.ui.view">
+        <field name="name">cheque.deposit.wizard.form</field>
+        <field name="model">cheque.deposit.wizard</field>
+        <field name="arch" type="xml">
+            <form string="واگذاری چک به بانک (خواباندن به حساب)">
+                <sheet>
+                    <div class="alert alert-info p-2 mb-3 rounded" role="alert">
+                        <strong>راهنمای واگذاری به بانک:</strong> در این مرحله چک از صندوق شرکت خارج شده و نزد بانک به جریان وصول گذاشته می‌شود. لطفاً بانکی که چک را به آن تحویل داده‌اید مشخص نمایید تا در زمان وصول، وجه مستقیماً به آن واریز گردد.
+                    </div>
+                    <group>
+                        <field name="company_id" invisible="1"/>
+                        <group>
+                            <field name="deposit_date"/>
+                            <field name="bank_account" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="holding_account" options="{'no_create': True}"/>
+                            <field name="memo" placeholder="شماره فیش واگذاری، رسید تحویل به بانک..."/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="deposit_submit" type="object" string="تایید و واگذاری به بانک" class="btn-primary"/>
+                    <button string="انصراف" class="btn-secondary" special="cancel"/>
+                </footer> 
+            </form>
+        </field>
+    </record>
+
+    <record id="action_cheque_deposit_wizard" model="ir.actions.act_window">
+        <field name="name">واگذاری چک به بانک (در جریان وصول)</field>
+        <field name="res_model">cheque.deposit.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="cheque_deposit_wizard_view"/>
+        <field name="target">new</field>
+    </record>
+
+    <!-- ویزارد وصول و پاس شدن چک -->
+    <record id="cheque_cash_wizard_view" model="ir.ui.view">
+        <field name="name">cheque.cash.wizard.form</field>
+        <field name="model">cheque.cash.wizard</field>
+        <field name="arch" type="xml">
+            <form string="وصول و تسویه چک در بانک">
+                <sheet>
+                    <div class="alert alert-info p-2 mb-3 rounded" role="alert">
+                        <strong>راهنما:</strong> لطفاً تاریخ وصول و حساب جاری بانک یا صندوقی که وجه چک به آن واریز یا از آن کسر شده است را انتخاب فرمایید (دقت فرمایید حساب جاری بانک مانند بانک ملی/ملت باید انتخاب شود، نه حساب اسناد).
+                    </div>
+                    <group>
+                        <field name="company_id" invisible="1"/>
+                        <group>
+                            <field name="cheque_date"/>
+                            <field name="bank_acc" string="حساب جاری بانک / صندوق وصول" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="memo" placeholder="توضیحات و بابت وصول..."/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="cash_submit" type="object" string="تایید و صدور سند وصول" class="btn-primary"/>
+                    <button string="انصراف" class="btn-secondary" special="cancel"/>
+                </footer> 
+            </form>
+        </field>
+    </record>
+
+    <record id="action_cheque_cash_wizard" model="ir.actions.act_window">
+        <field name="name">وصول چک</field>
+        <field name="res_model">cheque.cash.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="cheque_cash_wizard_view"/>
+        <field name="target">new</field>
+    </record>
+
+    <!-- ویزارد واگذاری و خرج کردن چک به شخص ثالث -->
+    <record id="cheque_transfer_wizard_view" model="ir.ui.view">
+        <field name="name">cheque.transfer.wizard.form</field>
+        <field name="model">cheque.transfer.wizard</field>
+        <field name="arch" type="xml">
+            <form string="واگذاری / خرج چک به شخص ثالث">
+                <sheet>
+                    <div class="alert alert-warning p-2 mb-3 rounded" role="alert">
+                        <strong>توجه:</strong> با واگذاری چک دریافتی، اسناد تجاری شما بستانکار شده و حساب تامین‌کننده/شخص ثالث جدید بدهکار خواهد شد (کاهش بدهی شما به طرف حساب جدید).
+                    </div>
+                    <group>
+                        <field name="company_id" invisible="1"/>
+                        <group>
+                            <field name="contact" string="شخص ثالث / تامین‌کننده" options="{'no_create': True}"/>
+                            <field name="transfer_date"/>
+                        </group>
+                        <group>
+                            <field name="account_id" string="حساب معین بدهکار (بستانکاران شخص ثالث)" options="{'no_create': True}"/>
+                            <field name="memo" placeholder="شماره فاکتور، بابت بدهی، ظهرنویسی..."/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="transfer_submit" type="object" string="تایید و واگذاری چک" class="btn-primary"/>
+                    <button string="انصراف" class="btn-secondary" special="cancel"/>
+                </footer> 
+            </form>
+        </field>
+    </record>
+
+    <record id="action_cheque_transfer_wizard" model="ir.actions.act_window">
+        <field name="name">واگذاری / خرج چک</field>
+        <field name="res_model">cheque.transfer.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="cheque_transfer_wizard_view"/>
+        <field name="target">new</field>
+    </record>
+
+    <!-- اکشن سازگاری به عقب -->
+    <record id="cheque_outgoing_wizard_view" model="ir.ui.view">
+        <field name="name">cheque.outgoing.wizard.form</field>
+        <field name="model">cheque.outgoing.wizard</field>
+        <field name="mode">primary</field>
+        <field name="inherit_id" ref="cheque_cash_wizard_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='cash_submit']" position="attributes">
+                <attribute name="name">cash_out_submit</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

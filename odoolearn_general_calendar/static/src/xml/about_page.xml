@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="odoolearn_general_calendar.AboutPage">
+        <div class="o_odoolearn_about_container p-4 overflow-auto" dir="rtl" style="--odl-primary: #714B67; --odl-primary-dark: #593A52; --odl-primary-deep: #2D1537; --odl-primary-soft: #9B7A91; --odl-gold: #FFB300; --odl-gold-deep: #E89B00; --odl-gold-light: #FFD966; --odl-accent-soft: #FFF6D2; min-height: 100%; background: #fdfcfd;">
+            <div class="mx-auto" style="max-width: 920px;">
+                <!-- Hero Header Card with Aubergine and Gold -->
+                <div class="rounded-4 p-4 p-md-5 mb-4 shadow-sm text-white position-relative overflow-hidden" style="background: linear-gradient(135deg, var(--odl-primary-deep) 0%, var(--odl-primary) 100%); border: 2px solid var(--odl-gold);">
+                    <div class="d-flex align-items-center gap-4 flex-wrap flex-md-nowrap">
+                        <img src="/odoolearn_general_calendar/static/description/icon.png" width="96" height="96" class="rounded-4 shadow" alt="OdooLearn Calendar" style="border: 2px solid var(--odl-gold-light);" />
+                        <div class="flex-grow-1">
+                            <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-2 fw-bold small" style="background: var(--odl-accent-soft); color: var(--odl-primary-dark); border: 1px solid var(--odl-gold);">
+                                <span>نسخه جامع سازمانی</span>
+                                <span>•</span>
+                                <span>Odoo 20 &amp; 19 Enterprise / Community</span>
+                            </div>
+                            <h2 class="fw-black mb-1" style="color: #ffffff; letter-spacing: -0.5px;">تقویم و گاهشمار شمسی پیشرفته اودو (اودولرن)</h2>
+                            <p class="mb-0 text-white-50 small" style="line-height: 1.6;">
+                                بومی‌سازی شده بر پایه دقیق‌ترین الگوریتم نجومی گاهشماری جلالی با پشتیبانی سراسری از کلیه ماژول‌های حسابداری، فروش، انبار و تولید
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 Feature Highlights Grid -->
+                <div class="row g-3 mb-4">
+                    <div class="col-md-6">
+                        <div class="card h-100 rounded-3 border-0 shadow-sm p-3" style="background: #ffffff; border-right: 4px solid var(--odl-primary) !important;">
+                            <h6 class="fw-bold d-flex align-items-center gap-2" style="color: var(--odl-primary);">
+                                <i class="fa fa-calendar-check-o" style="color: var(--odl-gold-deep);"></i>
+                                <span>پشتیبانی سراسری در کلیه ماژول‌ها</span>
+                            </h6>
+                            <p class="text-muted small mb-0" style="line-height: 1.6;">
+                                نمایش تاریخ‌های شمسی در کلیه فرم‌ها، جداول، نمای تقویم، نام‌گذاری فایل‌های اکسل خروجی و ثبت اتوماتیک سندها بر اساس سال مالی شمسی.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100 rounded-3 border-0 shadow-sm p-3" style="background: #ffffff; border-right: 4px solid var(--odl-gold) !important;">
+                            <h6 class="fw-bold d-flex align-items-center gap-2" style="color: var(--odl-primary-dark);">
+                                <i class="fa fa-line-chart" style="color: var(--odl-gold);"></i>
+                                <span>گزارشات کامل مالی و مدیریتی</span>
+                            </h6>
+                            <p class="text-muted small mb-0" style="line-height: 1.6;">
+                                گزارشات سود و زیان، دفاتر طرف حساب، جدول استهلاک دارایی‌ها، نمودارهای فروش هفتگی و ماهانه منطبق بر تقویم و هفته‌های شمسی.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100 rounded-3 border-0 shadow-sm p-3" style="background: #ffffff; border-right: 4px solid var(--odl-gold) !important;">
+                            <h6 class="fw-bold d-flex align-items-center gap-2" style="color: var(--odl-primary-dark);">
+                                <i class="fa fa-filter" style="color: var(--odl-gold);"></i>
+                                <span>فیلترهای زمانی و جستجوی پیشرفته</span>
+                            </h6>
+                            <p class="text-muted small mb-0" style="line-height: 1.6;">
+                                فیلتر فصول (بهار، تابستان، پاییز، زمستان)، ماه‌ها، هفته‌ها و سال‌های شمسی با تبدیل دقیق دامنه‌ها بدون تداخل میلادی.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card h-100 rounded-3 border-0 shadow-sm p-3" style="background: #ffffff; border-right: 4px solid var(--odl-primary) !important;">
+                            <h6 class="fw-bold d-flex align-items-center gap-2" style="color: var(--odl-primary);">
+                                <i class="fa fa-shield" style="color: var(--odl-gold-deep);"></i>
+                                <span>امنیت و یکپارچگی داده‌ها</span>
+                            </h6>
+                            <p class="text-muted small mb-0" style="line-height: 1.6;">
+                                حفظ یکپارچگی استاندارد UTC در پایگاه داده بدون دستکاری مخرب دیتابیس، با قابلیت سوییچ آنی میان تقویم جلالی و میلادی.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Call to Action & Support Card -->
+                <div class="rounded-4 p-4 shadow-sm text-center" style="background: var(--odl-accent-soft); border: 1px solid var(--odl-gold-light);">
+                    <h5 class="fw-bold mb-2" style="color: var(--odl-primary-deep);">پشتیبانی، مشاوره و خدمات توسعه Odoo</h5>
+                    <p class="text-secondary small mb-4" style="max-width: 600px; margin: 0 auto; line-height: 1.6;">
+                        توسعه‌یافته توسط تیم تخصصی <strong>اودولرن (OdooLearn)</strong>. جهت سفارش ماژول‌های اختصاصی، دریافت بروزرسانی‌ها یا پشتیبانی سازمانی از طریق راه‌های زیر با ما در ارتباط باشید:
+                    </p>
+                    <div class="d-flex justify-content-center gap-3 flex-wrap">
+                        <button type="button" class="btn px-4 py-2 fw-bold rounded-3 shadow-sm d-inline-flex align-items-center gap-2"
+                                style="background: var(--odl-gold); color: var(--odl-primary-deep); border: 1px solid var(--odl-gold-deep);"
+                                t-on-click="this.openWebsite">
+                            <i class="fa fa-globe"></i>
+                            <span>ورود به وب‌سایت اودولرن (OdooLearn.ir)</span>
+                        </button>
+                        <button type="button" class="btn px-4 py-2 fw-bold rounded-3 shadow-sm d-inline-flex align-items-center gap-2"
+                                style="background: var(--odl-primary); color: #ffffff; border: 1px solid var(--odl-primary-dark);"
+                                t-on-click="this.sendEmail">
+                            <i class="fa fa-envelope-o"></i>
+                            <span>ارسال پیام به info@odoolearn.ir</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

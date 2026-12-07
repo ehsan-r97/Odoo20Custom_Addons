@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- 1. Immediate / Cash Payment Term -->
+        <record id="account_payment_term_iran_cash" model="account.payment.term">
+            <field name="name">نقدی</field>
+            <field name="note">پرداخت به صورت نقد در زمان صدور صورتحساب.</field>
+            <field name="sequence">1</field>
+            <field name="line_ids" eval="[
+                Command.create({'value': 'percent', 'value_amount': 100.0, 'delay_type': 'days_after', 'nb_days': 0})
+            ]"/>
+        </record>
+
+        <!-- 2. 15 Days Payment Term -->
+        <record id="account_payment_term_iran_15_days" model="account.payment.term">
+            <field name="name">۱۵ روزه</field>
+            <field name="note">تسویه کامل ظرف مدت ۱۵ روز پس از تاریخ صورتحساب.</field>
+            <field name="sequence">2</field>
+            <field name="line_ids" eval="[
+                Command.create({'value': 'percent', 'value_amount': 100.0, 'delay_type': 'days_after', 'nb_days': 15})
+            ]"/>
+        </record>
+
+        <!-- 3. 30 Days Payment Term -->
+        <record id="account_payment_term_iran_30_days" model="account.payment.term">
+            <field name="name">۳۰ روزه (۱ ماهه)</field>
+            <field name="note">تسویه کامل ظرف مدت ۳۰ روز پس از تاریخ صورتحساب.</field>
+            <field name="sequence">3</field>
+            <field name="line_ids" eval="[
+                Command.create({'value': 'percent', 'value_amount': 100.0, 'delay_type': 'days_after', 'nb_days': 30})
+            ]"/>
+        </record>
+
+        <!-- 4. 45 Days Payment Term -->
+        <record id="account_payment_term_iran_45_days" model="account.payment.term">
+            <field name="name">۴۵ روزه</field>
+            <field name="note">تسویه کامل ظرف مدت ۴۵ روز پس از تاریخ صورتحساب.</field>
+            <field name="sequence">4</field>
+            <field name="line_ids" eval="[
+                Command.create({'value': 'percent', 'value_amount': 100.0, 'delay_type': 'days_after', 'nb_days': 45})
+            ]"/>
+        </record>
+
+        <!-- 5. 60 Days Payment Term -->
+        <record id="account_payment_term_iran_60_days" model="account.payment.term">
+            <field name="name">۶۰ روزه (۲ ماهه)</field>
+            <field name="note">تسویه کامل ظرف مدت ۶۰ روز پس از تاریخ صورتحساب.</field>
+            <field name="sequence">5</field>
+            <field name="line_ids" eval="[
+                Command.create({'value': 'percent', 'value_amount': 100.0, 'delay_type': 'days_after', 'nb_days': 60})
+            ]"/>
+        </record>
+
+        <!-- 6. 90 Days Payment Term -->
+        <record id="account_payment_term_iran_90_days" model="account.payment.term">
+            <field name="name">۹۰ روزه (۳ ماهه)</field>
+            <field name="note">تسویه کامل ظرف مدت ۹۰ روز پس از تاریخ صورتحساب.</field>
+            <field name="sequence">6</field>
+            <field name="line_ids" eval="[
+                Command.create({'value': 'percent', 'value_amount': 100.0, 'delay_type': 'days_after', 'nb_days': 90})
+            ]"/>
+        </record>
+
+        <!-- 7. Two-Installment (50% Cash + 50% 30 Days) -->
+        <record id="account_payment_term_iran_50_50" model="account.payment.term">
+            <field name="name">دو مرحله‌ای (۵۰٪ نقد - ۵۰٪ ۳۰ روزه)</field>
+            <field name="note">۵۰ درصد نقد هنگام صدور فاکتور و ۵۰ درصد ظرف مدت ۳۰ روز.</field>
+            <field name="sequence">7</field>
+            <field name="line_ids" eval="[
+                Command.create({'value': 'percent', 'value_amount': 50.0, 'delay_type': 'days_after', 'nb_days': 0}),
+                Command.create({'value': 'percent', 'value_amount': 50.0, 'delay_type': 'days_after', 'nb_days': 30})
+            ]"/>
+        </record>
+    </data>
+</odoo>

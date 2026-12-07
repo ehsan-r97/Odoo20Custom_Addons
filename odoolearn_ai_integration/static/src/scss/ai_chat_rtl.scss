@@ -1,0 +1,120 @@
+/* ==========================================================================
+   OdooLearn AI Integration - Full Persian & RTL Chat Display Styles
+   Developed by Sina Mohammadi (odoolearn.ir)
+   Supports Odoo 20.0 Enterprise & Community AI
+   ========================================================================== */
+
+/* 1. RTL direction & right alignment for AI responses and chat bubbles */
+.o_ai_chat_rtl,
+.o-mail-ChatWindow.o-isAiComposer .o-mail-Message-body,
+.o-mail-ChatWindow.o-isAiComposer .o-mail-Message-content,
+.o-mail-Thread:has(.o-isAiComposer) .o-mail-Message-body,
+.o-mail-Message:has(.o_ai_chat_rtl) .o-mail-Message-body {
+    direction: rtl !important;
+    text-align: right !important;
+    unicode-bidi: plaintext;
+    line-height: 1.75;
+    font-family: inherit;
+}
+
+/* 2. Markdown tables inside AI responses */
+.o_ai_chat_rtl table,
+.o-mail-ChatWindow.o-isAiComposer table,
+.o-mail-Thread:has(.o-isAiComposer) table {
+    direction: rtl !important;
+    text-align: right !important;
+    width: 100% !important;
+    border-collapse: collapse !important;
+    margin: 14px 0 !important;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.o_ai_chat_rtl table th,
+.o_ai_chat_rtl table td,
+.o-mail-ChatWindow.o-isAiComposer table th,
+.o-mail-ChatWindow.o-isAiComposer table td,
+.o-mail-Thread:has(.o-isAiComposer) table th,
+.o-mail-Thread:has(.o-isAiComposer) table td {
+    border: 1px solid #dee2e6 !important;
+    padding: 9px 15px !important;
+    text-align: right !important;
+}
+
+.o_ai_chat_rtl table th,
+.o-mail-ChatWindow.o-isAiComposer table th,
+.o-mail-Thread:has(.o-isAiComposer) table th {
+    background-color: #f1f5f9 !important;
+    font-weight: 700 !important;
+    color: #1e293b !important;
+}
+
+.o_ai_chat_rtl table tr:nth-child(even),
+.o-mail-ChatWindow.o-isAiComposer table tr:nth-child(even),
+.o-mail-Thread:has(.o-isAiComposer) table tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+/* 3. Keep code blocks and English snippets readable (LTR) */
+.o_ai_chat_rtl pre,
+.o_ai_chat_rtl code,
+.o-mail-ChatWindow.o-isAiComposer pre,
+.o-mail-ChatWindow.o-isAiComposer code,
+.o-mail-Thread:has(.o-isAiComposer) pre,
+.o-mail-Thread:has(.o-isAiComposer) code {
+    direction: ltr !important;
+    text-align: left !important;
+    unicode-bidi: isolate;
+    font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
+}
+
+.o_ai_chat_rtl pre,
+.o-mail-ChatWindow.o-isAiComposer pre,
+.o-mail-Thread:has(.o-isAiComposer) pre {
+    padding: 12px 16px;
+    background-color: #1e293b;
+    color: #f8fafc;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    margin: 10px 0;
+    overflow-x: auto;
+}
+
+/* 4. Lists (unordered and ordered) in RTL */
+.o_ai_chat_rtl ul,
+.o_ai_chat_rtl ol,
+.o-mail-ChatWindow.o-isAiComposer ul,
+.o-mail-ChatWindow.o-isAiComposer ol,
+.o-mail-Thread:has(.o-isAiComposer) ul,
+.o-mail-Thread:has(.o-isAiComposer) ol {
+    padding-right: 26px !important;
+    padding-left: 0 !important;
+    margin: 8px 0;
+}
+
+/* 5. Chat composer text input direction */
+.o-mail-ChatWindow.o-isAiComposer .o-mail-Composer-input,
+.o-mail-Composer.o-isAiComposer textarea {
+    direction: rtl !important;
+    text-align: right !important;
+}
+
+/* 6. Settings Page badge and helper styling */
+.odoolearn_ai_badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    margin-right: 6px;
+}
+.odoolearn_ai_badge_avalai {
+    background-color: #e0f2fe;
+    color: #0369a1;
+}
+.odoolearn_ai_badge_gapgpt {
+    background-color: #f3e8ff;
+    color: #7e22ce;
+}

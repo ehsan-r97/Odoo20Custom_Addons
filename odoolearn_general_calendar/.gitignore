@@ -1,0 +1,64 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+
+# Test and coverage output
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Python packaging output
+build/
+dist/
+*.egg-info/
+*.egg
+*.whl
+
+# Local virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Frontend dependencies and tool caches
+node_modules/
+.eslintcache
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.local.conf
+
+# Logs, temporary files, and editor backups
+*.log
+*.tmp
+*.bak
+*.backup
+*.swp
+*.swo
+*~
+*.orig
+*.rej
+
+# Generated translation artifacts
+*.mo
+*.pot~
+*.po~
+
+# IDE and operating-system metadata
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

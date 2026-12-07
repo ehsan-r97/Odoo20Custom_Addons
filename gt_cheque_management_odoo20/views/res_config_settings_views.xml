@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherited_cheque" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.cheque</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="25"/>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='account']" position="inside">
+                <block title="مدیریت چک و اسناد تجاری (Cheque Management)" id="cheque_management_settings">
+                    <setting id="setting_debit_inc_account" string="حساب پیش‌فرض اسناد دریافتنی (نزد صندوق)" help="حساب معین اسناد دریافتنی نزد صندوق شرکت (مثلاً کد ۱۰۳۰۱۰ یا ۲۰۲۰۱۰)">
+                        <field name="debit_inc_account" options="{'no_create': True}"/>
+                    </setting>
+                    <setting id="setting_deposite_account" string="حساب پیش‌فرض اسناد در جریان وصول (نزد بانک)" help="حساب معین اسناد در جریان وصول نزد بانک (مثلاً کد ۱۰۳۰۲۰ یا ۲۰۲۰۲۰) جهت خواباندن چک به حساب">
+                        <field name="deposite_account" options="{'no_create': True}"/>
+                    </setting>
+                    <setting id="setting_bank_account_id" string="حساب جاری بانک پیش‌فرض" help="حساب جاری بانک اصلی شرکت (مثلاً ۲۰۱۰۱۰۳ بانک ملی) جهت واریز یا کسر وجه پس از پاس شدن چک">
+                        <field name="bank_account_id" options="{'no_create': True}"/>
+                    </setting>
+                    <setting id="setting_credit_out_account" string="حساب پیش‌فرض اسناد پرداختنی (چک‌های صادره)" help="حساب معین اسناد پرداختنی تجاری شرکت (مثلاً کد ۴۰۲۰۱۰)">
+                        <field name="credit_out_account" options="{'no_create': True}"/>
+                    </setting>
+                    <setting id="setting_journal_id" string="دفتر روزنامه پیش‌فرض عملیات چک" help="دفتر روزنامه عمومی یا عملیات متفرقه جهت ثبت اسناد حسابداری چک‌ها">
+                        <field name="journal_id" options="{'no_create': True}"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

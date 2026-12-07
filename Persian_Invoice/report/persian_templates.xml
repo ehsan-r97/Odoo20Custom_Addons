@@ -1,0 +1,731 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Shared Table Header (repeats on every page) -->
+        <template id="persian_table_header">
+            <tr t-attf-style="background: {{ hdr_bg }}; color: {{ hdr_fg }}; font-weight: bold;">
+                <th t-attf-style="padding: 6px 3px; border: {{ cell_border }}; text-align: center; width: 4%;">ردیف</th>
+                <th t-if="cfg.get('col_code')" t-attf-style="padding: 6px 3px; border: {{ cell_border }}; text-align: center; width: 8%;">کد کالا</th>
+                <th t-attf-style="padding: 6px 4px; border: {{ cell_border }}; text-align: center;">
+                    <t t-out="cfg.get('label_item_desc')"/>
+                </th>
+                <th t-if="cfg.get('col_unit')" t-attf-style="padding: 6px 3px; border: {{ cell_border }}; text-align: center; width: 6%;">واحد</th>
+                <th t-if="cfg.get('col_qty')" t-attf-style="padding: 6px 3px; border: {{ cell_border }}; text-align: center; width: 6%;">مقدار</th>
+                <th t-if="cfg.get('col_price_unit')" t-attf-style="padding: 6px 3px; border: {{ cell_border }}; text-align: center; width: 10%;">مبلغ واحد</th>
+                <th t-if="cfg.get('col_gross')" t-attf-style="padding: 6px 3px; border: {{ cell_border }}; text-align: center; width: 10%;">مبلغ کل</th>
+                <th t-if="cfg.get('col_discount')" t-attf-style="padding: 6px 3px; border: {{ cell_border }}; text-align: center; width: 9%;">تخفیف</th>
+                <th t-if="cfg.get('col_after_discount')" t-attf-style="padding: 6px 3px; border: {{ cell_border }}; text-align: center; width: 10%;">مبلغ با تخفیف</th>
+                <th t-if="cfg.get('col_tax')" t-attf-style="padding: 6px 3px; border: {{ cell_border }}; text-align: center; width: 8%;">مالیات</th>
+                <th t-if="cfg.get('col_total')" t-attf-style="padding: 6px 3px; border: {{ cell_border }}; text-align: center; width: 11%;">مبلغ نهایی</th>
+            </tr>
+        </template>
+
+        <!-- Shared Table Row -->
+        <template id="persian_table_row">
+            <tr t-attf-style="page-break-inside: avoid; background: {{ row_bg }};">
+                <td t-attf-style="padding: 5px 3px; border: {{ cell_border }}; text-align: center;">
+                    <t t-out="line['index']"/>
+                </td>
+                <td t-if="cfg.get('col_code')" t-attf-style="padding: 5px 3px; border: {{ cell_border }}; text-align: center; font-size: 10px;">
+                    <span dir="ltr" style="display: inline-block; unicode-bidi: embed;" t-out="line['code'] or '-'"/>
+                </td>
+                <td t-attf-style="padding: 5px 5px; border: {{ cell_border }}; text-align: right;">
+                    <div style="font-weight: bold;">
+                        <span t-att-dir="d['dir'](line['title'])" style="display: inline-block; unicode-bidi: embed;" t-out="line['title']"/>
+                    </div>
+                    <div t-if="line['desc']" style="font-size: 9.5px; color: #555; margin-top: 2px;">
+                        <span t-att-dir="d['dir'](line['desc'])" style="display: inline-block; unicode-bidi: embed;" t-out="line['desc']"/>
+                    </div>
+                </td>
+                <td t-if="cfg.get('col_unit')" t-attf-style="padding: 5px 3px; border: {{ cell_border }}; text-align: center;">
+                    <t t-out="line['unit']"/>
+                </td>
+                <td t-if="cfg.get('col_qty')" t-attf-style="padding: 5px 3px; border: {{ cell_border }}; text-align: center;">
+                    <t t-out="line['qty']"/>
+                </td>
+                <td t-if="cfg.get('col_price_unit')" t-attf-style="padding: 5px 3px; border: {{ cell_border }}; text-align: center;">
+                    <t t-out="'{:,}'.format(line['price_unit'])"/>
+                </td>
+                <td t-if="cfg.get('col_gross')" t-attf-style="padding: 5px 3px; border: {{ cell_border }}; text-align: center;">
+                    <t t-out="'{:,}'.format(line['gross'])"/>
+                </td>
+                <td t-if="cfg.get('col_discount')" t-attf-style="padding: 5px 3px; border: {{ cell_border }}; text-align: center; color: #991b1b;">
+                    <t t-out="'{:,}'.format(line['discount'])"/>
+                </td>
+                <td t-if="cfg.get('col_after_discount')" t-attf-style="padding: 5px 3px; border: {{ cell_border }}; text-align: center;">
+                    <t t-out="'{:,}'.format(line['after_discount'])"/>
+                </td>
+                <td t-if="cfg.get('col_tax')" t-attf-style="padding: 5px 3px; border: {{ cell_border }}; text-align: center;">
+                    <t t-out="'{:,}'.format(line['tax'])"/>
+                </td>
+                <td t-if="cfg.get('col_total')" t-attf-style="padding: 5px 3px; border: {{ cell_border }}; text-align: center; font-weight: bold;">
+                    <t t-out="'{:,}'.format(line['total'])"/>
+                </td>
+            </tr>
+        </template>
+
+        <!-- Shared Notes, Bank, Payments & QR Section -->
+        <template id="persian_bottom_blocks">
+            <t t-set="has_payments" t-value="bool(d['payments'])"/>
+            <t t-set="has_bank" t-value="cfg.get('show_bank_info') and (cfg.get('bank_name') or cfg.get('bank_iban') or cfg.get('bank_account') or cfg.get('bank_card'))"/>
+            <t t-set="has_left" t-value="bool(d['narration']) or has_bank"/>
+            <t t-if="has_left or has_payments or d['qr_uri']">
+                <table style="width: 100%; border: none; border-collapse: collapse; margin-top: 10px; page-break-inside: avoid;">
+                    <tr>
+                        <td t-if="has_left" style="border: none; vertical-align: top; padding: 0 0 0 8px;">
+                            <div t-if="d['narration']" t-attf-style="padding: 8px 10px; background: #f8fafc; border-right: 3px solid {{ cfg['primary_color'] }}; border-radius: 3px; margin-bottom: 6px;">
+                                <strong t-attf-style="color: {{ cfg['primary_color'] }}; display: block; margin-bottom: 3px;">توضیحات و شرایط:</strong>
+                                <t t-out="d['narration']"/>
+                            </div>
+                            <div t-if="has_bank" style="padding: 7px 10px; background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 4px; font-size: 10px;">
+                                <strong t-attf-style="color: {{ cfg['primary_color'] }};">اطلاعات حساب بانکی: </strong>
+                                <span t-if="cfg.get('bank_name')"><t t-out="cfg['bank_name'] if str(cfg['bank_name']).strip().startswith('بانک') else ('بانک ' + str(cfg['bank_name']))"/> | </span>
+                                <span t-if="cfg.get('bank_account')">حساب: <span dir="ltr" style="display: inline-block; unicode-bidi: embed;" t-out="cfg['bank_account']"/> | </span>
+                                <span t-if="cfg.get('bank_card')">کارت: <span dir="ltr" style="display: inline-block; unicode-bidi: embed;" t-out="cfg['bank_card']"/> | </span>
+                                <span t-if="cfg.get('bank_iban')">شبا: <span dir="ltr" style="display: inline-block; unicode-bidi: embed;" t-out="cfg['bank_iban']"/></span>
+                            </div>
+                        </td>
+                        <td t-if="has_payments" style="width: 38%; border: none; vertical-align: top; padding: 0 4px;">
+                            <div style="border: 1px solid #94a3b8; border-radius: 4px; padding: 8px; background: #fafafa;">
+                                <div t-attf-style="text-align: center; font-weight: bold; color: {{ cfg['primary_color'] }}; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; margin-bottom: 6px;">
+                                    جدول پرداخت‌ها
+                                </div>
+                                <table style="width: 100%; border-collapse: collapse; font-size: 10px;">
+                                    <thead>
+                                        <tr style="background: #e2e8f0; font-weight: bold;">
+                                            <th style="padding: 4px; border: 1px solid #cbd5e1; text-align: center;">ردیف</th>
+                                            <th style="padding: 4px; border: 1px solid #cbd5e1; text-align: center;">تاریخ</th>
+                                            <th style="padding: 4px; border: 1px solid #cbd5e1; text-align: center;">مبلغ (<t t-out="d['currency_label']"/>)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-foreach="d['payments']" t-as="p">
+                                            <td style="padding: 4px; border: 1px solid #e2e8f0; text-align: center;"><t t-out="p['index']"/></td>
+                                            <td style="padding: 4px; border: 1px solid #e2e8f0; text-align: center;"><t t-out="p['date']"/></td>
+                                            <td style="padding: 4px; border: 1px solid #e2e8f0; text-align: center;"><t t-out="'{:,}'.format(p['amount'])"/></td>
+                                        </tr>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr style="background: #e2e8f0; font-weight: bold;">
+                                            <td colspan="2" style="padding: 4px; border: 1px solid #cbd5e1; text-align: center;">جمع پرداخت</td>
+                                            <td style="padding: 4px; border: 1px solid #cbd5e1; text-align: center;"><t t-out="'{:,}'.format(d['payment_total'])"/></td>
+                                        </tr>
+                                        <tr t-if="d['doc_kind'] == 'invoice'">
+                                            <td colspan="2" style="padding: 4px; border: 1px solid #cbd5e1; text-align: center;">مانده قابل پرداخت</td>
+                                            <td style="padding: 4px; border: 1px solid #cbd5e1; text-align: center; color: #991b1b;"><t t-out="'{:,}'.format(d['amount_residual'])"/></td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </td>
+                        <td t-if="d['qr_uri']" style="width: 92px; border: none; vertical-align: top; text-align: center; padding: 0;">
+                            <div style="padding: 4px; border: 1px solid #cbd5e1; border-radius: 4px; background: #fff; display: inline-block;">
+                                <img t-att-src="d['qr_uri']" style="width: 78px; height: 78px;"/>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </t>
+
+            <!-- Signatures & Footer -->
+            <div t-if="cfg.get('show_footer')" style="margin-top: 10px; page-break-inside: avoid;">
+                <t t-set="seller_sig_label" t-value="(cfg.get('label_seller') or 'فروشنده').replace('مشخصات ', '')"/>
+                <t t-set="buyer_sig_label" t-value="(cfg.get('label_buyer') or 'خریدار').replace('مشخصات ', '')"/>
+                <table style="width: 100%; border: none; border-collapse: collapse;">
+                    <tr>
+                        <td style="width: 50%; border: none; text-align: center; vertical-align: bottom; padding: 4px 16px;">
+                            <div t-if="cfg.get('show_signature') and d['company'].signature" style="margin-bottom: 4px; text-align: center;">
+                                <img t-att-src="image_data_uri(d['company'].signature)" style="max-height: 48px; display: inline-block;"/>
+                            </div>
+                            <span style="border-top: 1px solid #334155; padding: 4px 30px; display: inline-block; font-size: 10.5px; font-weight: bold;">
+                                مهر و امضا <t t-out="seller_sig_label"/>
+                            </span>
+                        </td>
+                        <td style="width: 50%; border: none; text-align: center; vertical-align: bottom; padding: 4px 16px;">
+                            <span style="border-top: 1px solid #334155; padding: 4px 30px; display: inline-block; font-size: 10.5px; font-weight: bold;">
+                                مهر و امضا <t t-out="buyer_sig_label"/>
+                            </span>
+                        </td>
+                    </tr>
+                </table>
+                <div t-if="cfg.get('footer_text')" style="text-align: center; font-size: 9.5px; color: #64748b; margin-top: 4px; border-top: 1px dashed #cbd5e1; padding-top: 3px;">
+                    <t t-out="cfg['footer_text']"/>
+                </div>
+            </div>
+        </template>
+
+        <!-- ================================================================ -->
+        <!-- TEMPLATE 1: CLASSIC (رسمی و سازمانی)                             -->
+        <!-- ================================================================ -->
+        <template id="tpl_classic">
+            <div t-attf-class="page persian-page persian-tpl-classic {{ 'persian-portrait' if cfg.get('paper_orientation') == 'Portrait' else '' }}" dir="RTL"
+                 t-attf-style="font-family: {{ cfg['font_css'] }}; font-size: {{ cfg['font_size'] }}px; color: #2c2c2c;">
+
+                <!-- Header -->
+                <table t-if="cfg.get('show_header')" t-attf-style="width:100%; margin-bottom:10px; border-bottom: 2px solid {{ cfg['primary_color'] }}; border-collapse: collapse;">
+                    <tr>
+                        <td style="width:20%; text-align:center; vertical-align:middle; padding: 6px; border: none;">
+                            <img t-if="cfg.get('show_logo') and d['company'].logo" t-att-src="image_data_uri(d['company'].logo)" style="max-height:60px;"/>
+                        </td>
+                        <td style="width:58%; text-align:center; vertical-align:middle; border: none;">
+                            <h2 t-attf-style="font-weight:bold; color: {{ cfg['primary_color'] }}; margin: 0; font-size: 19px;">
+                                <t t-out="d['doc_title']"/>
+                            </h2>
+                            <p style="color: #475569; font-size: 11.5px; margin: 4px 0 0 0;">
+                                <span t-att-dir="d['dir'](d['company'].name)" style="display: inline-block; unicode-bidi: embed;" t-out="d['company'].name"/>
+                            </p>
+                        </td>
+                        <td style="width:22%; text-align:center; vertical-align:middle; padding: 6px; border: none;">
+                            <div style="background: #f5f5f5; border: 1px solid #d0d0d0; border-radius: 4px; padding: 7px 10px; font-size: 11px;">
+                                <div><strong t-attf-style="color: {{ cfg['primary_color'] }};"><t t-out="cfg['label_doc_date']"/>: </strong><t t-out="d['date_str']"/></div>
+                                <div><strong t-attf-style="color: {{ cfg['primary_color'] }};"><t t-out="cfg['label_doc_number']"/>: </strong><span t-att-dir="d['dir'](d['doc_number'])" style="display: inline-block; unicode-bidi: embed;" t-out="d['doc_number']"/></div>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- Seller & Buyer Blocks -->
+                <table t-if="cfg.get('show_seller_info') or cfg.get('show_buyer_info')" style="width: 100%; border-collapse: collapse; margin-bottom: 6px; font-size: 10.5px;">
+                    <t t-if="cfg.get('show_seller_info') and not cfg.get('is_informal')">
+                        <tr>
+                            <th colspan="3" t-attf-style="background: {{ cfg['primary_color'] }}; color: white; padding: 4px; text-align: center; border: 1px solid #999;">
+                                <t t-out="cfg['label_seller']"/>
+                            </th>
+                        </tr>
+                        <tr style="background: #f8f8f8;">
+                            <td style="width: 40%; padding: 4px 6px; border: 1px solid #ccc;">
+                                <strong t-attf-style="color: {{ cfg['primary_color'] }};">نام: </strong><span t-att-dir="d['dir'](d['seller']['name'])" style="display: inline-block; unicode-bidi: embed;" t-out="d['seller']['name']"/>
+                            </td>
+                            <td style="width: 30%; padding: 4px 6px; border: 1px solid #ccc;">
+                                <t t-if="cfg.get('show_seller_tax_info')"><strong t-attf-style="color: {{ cfg['primary_color'] }};">کد اقتصادی: </strong><t t-out="d['seller']['economic_code']"/></t>
+                            </td>
+                            <td style="width: 30%; padding: 4px 6px; border: 1px solid #ccc;">
+                                <strong t-attf-style="color: {{ cfg['primary_color'] }};">تلفن: </strong><span t-att-dir="d['dir'](d['seller']['phone'])" style="display: inline-block; unicode-bidi: embed;" t-out="d['seller']['phone']"/>
+                            </td>
+                        </tr>
+                        <tr t-if="cfg.get('show_seller_tax_info')" style="background: #f8f8f8;">
+                            <td style="padding: 4px 6px; border: 1px solid #ccc;">
+                                <strong t-attf-style="color: {{ cfg['primary_color'] }};">شناسه ملی: </strong><t t-out="d['seller']['national_code']"/>
+                            </td>
+                            <td style="padding: 4px 6px; border: 1px solid #ccc;">
+                                <strong t-attf-style="color: {{ cfg['primary_color'] }};">شماره ثبت: </strong><t t-out="d['seller']['registration_no']"/>
+                            </td>
+                            <td style="padding: 4px 6px; border: 1px solid #ccc;">
+                                <strong t-attf-style="color: {{ cfg['primary_color'] }};">کد پستی: </strong><t t-out="d['seller']['postal_code']"/>
+                            </td>
+                        </tr>
+                        <tr style="background: #f8f8f8;">
+                            <td colspan="3" style="padding: 4px 6px; border: 1px solid #ccc;">
+                                <strong t-attf-style="color: {{ cfg['primary_color'] }};">نشانی: </strong>
+                                <span t-att-dir="d['dir'](d['seller']['street'])" style="display: inline-block; unicode-bidi: embed;" t-out="d['seller']['street']"/>
+                                <span t-if="d['seller']['street2']">، <span t-att-dir="d['dir'](d['seller']['street2'])" style="display: inline-block; unicode-bidi: embed;" t-out="d['seller']['street2']"/></span>
+                                <span t-if="d['seller']['city']"> - <span t-att-dir="d['dir'](d['seller']['city'])" style="display: inline-block; unicode-bidi: embed;" t-out="d['seller']['city']"/></span>
+                            </td>
+                        </tr>
+                    </t>
+
+                    <t t-if="cfg.get('show_buyer_info')">
+                        <tr>
+                            <th colspan="3" t-attf-style="background: {{ cfg['secondary_color'] }}; color: white; padding: 4px; text-align: center; border: 1px solid #999;">
+                                <t t-out="cfg['label_buyer']"/>
+                            </th>
+                        </tr>
+                        <tr style="background: #f8f8f8;">
+                            <td style="width: 40%; padding: 4px 6px; border: 1px solid #ccc;">
+                                <strong t-attf-style="color: {{ cfg['secondary_color'] }};">نام: </strong><span t-att-dir="d['dir'](d['buyer']['name'])" style="display: inline-block; unicode-bidi: embed;" t-out="d['buyer']['name']"/>
+                            </td>
+                            <td style="width: 30%; padding: 4px 6px; border: 1px solid #ccc;">
+                                <t t-if="cfg.get('show_buyer_tax_info')"><strong t-attf-style="color: {{ cfg['secondary_color'] }};">کد اقتصادی: </strong><t t-out="d['buyer']['economic_code']"/></t>
+                            </td>
+                            <td style="width: 30%; padding: 4px 6px; border: 1px solid #ccc;">
+                                <strong t-attf-style="color: {{ cfg['secondary_color'] }};">تلفن: </strong><span t-att-dir="d['dir'](d['buyer']['phone'])" style="display: inline-block; unicode-bidi: embed;" t-out="d['buyer']['phone']"/>
+                            </td>
+                        </tr>
+                        <tr t-if="cfg.get('show_buyer_tax_info')" style="background: #f8f8f8;">
+                            <td style="padding: 4px 6px; border: 1px solid #ccc;">
+                                <strong t-attf-style="color: {{ cfg['secondary_color'] }};">شناسه ملی/کد ملی: </strong><t t-out="d['buyer']['national_code']"/>
+                            </td>
+                            <td style="padding: 4px 6px; border: 1px solid #ccc;">
+                                <strong t-attf-style="color: {{ cfg['secondary_color'] }};">شماره ثبت: </strong><t t-out="d['buyer']['registration_no']"/>
+                            </td>
+                            <td style="padding: 4px 6px; border: 1px solid #ccc;">
+                                <strong t-attf-style="color: {{ cfg['secondary_color'] }};">کد پستی: </strong><t t-out="d['buyer']['postal_code']"/>
+                            </td>
+                        </tr>
+                        <tr style="background: #f8f8f8;">
+                            <td colspan="3" style="padding: 4px 6px; border: 1px solid #ccc;">
+                                <strong t-attf-style="color: {{ cfg['secondary_color'] }};">نشانی: </strong>
+                                <span t-att-dir="d['dir'](d['buyer']['street'])" style="display: inline-block; unicode-bidi: embed;" t-out="d['buyer']['street']"/>
+                                <span t-if="d['buyer']['street2']">، <span t-att-dir="d['dir'](d['buyer']['street2'])" style="display: inline-block; unicode-bidi: embed;" t-out="d['buyer']['street2']"/></span>
+                                <span t-if="d['buyer']['city']"> - <span t-att-dir="d['dir'](d['buyer']['city'])" style="display: inline-block; unicode-bidi: embed;" t-out="d['buyer']['city']"/></span>
+                            </td>
+                        </tr>
+                    </t>
+                </table>
+
+                <!-- Items Table -->
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead style="display: table-header-group;">
+                        <tr>
+                            <th t-att-colspan="d['col_count']" style="background: #4a4a4a; color: white; padding: 4px; text-align: center; border: 1px solid #999;">
+                                مشخصات کالا یا خدمات مورد معامله
+                                <span style="font-size: 9px; font-weight: normal;">(کلیه مبالغ به <t t-out="d['currency_label']"/>)</span>
+                            </th>
+                        </tr>
+                        <t t-call="Persian_Invoice.persian_table_header">
+                            <t t-set="hdr_bg" t-value="'#e0e0e0'"/>
+                            <t t-set="hdr_fg" t-value="'#111'"/>
+                            <t t-set="cell_border" t-value="'1px solid #999'"/>
+                        </t>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="d['lines']" t-as="line">
+                            <t t-call="Persian_Invoice.persian_table_row">
+                                <t t-set="row_bg" t-value="'#fafafa' if line_index % 2 == 0 else '#ffffff'"/>
+                                <t t-set="cell_border" t-value="'1px solid #ccc'"/>
+                            </t>
+                        </t>
+                    </tbody>
+                    <tfoot style="display: table-row-group;">
+                        <tr style="background: #e8e8e8; font-weight: bold;">
+                            <td t-att-colspan="d['col_count'] - (1 if cfg.get('col_total') else 0) - (1 if cfg.get('col_tax') else 0) - (1 if cfg.get('col_after_discount') else 0) - (1 if cfg.get('col_discount') else 0) - (1 if cfg.get('col_gross') else 0)"
+                                style="padding: 6px; border: 1px solid #999; text-align: left;">
+                                جمع کل (<t t-out="d['currency_label']"/>)
+                            </td>
+                            <td t-if="cfg.get('col_gross')" style="padding: 6px; border: 1px solid #999; text-align: center;"><t t-out="'{:,}'.format(d['subtotal_gross'])"/></td>
+                            <td t-if="cfg.get('col_discount')" style="padding: 6px; border: 1px solid #999; text-align: center; color: #991b1b;"><t t-out="'{:,}'.format(d['subtotal_discount'])"/></td>
+                            <td t-if="cfg.get('col_after_discount')" style="padding: 6px; border: 1px solid #999; text-align: center;"><t t-out="'{:,}'.format(d['amount_discounted'])"/></td>
+                            <td t-if="cfg.get('col_tax')" style="padding: 6px; border: 1px solid #999; text-align: center;"><t t-out="'{:,}'.format(d['total_taxes'])"/></td>
+                            <td t-if="cfg.get('col_total')" style="padding: 6px; border: 1px solid #999; text-align: center;"><t t-out="'{:,}'.format(d['amount_total'])"/></td>
+                        </tr>
+                        <tr t-if="d['total_discount']" style="background: #f5f0e6;">
+                            <td t-att-colspan="d['col_count'] - 1" style="padding: 5px; border: 1px solid #999; text-align: left; font-weight: bold;">
+                                میزان تخفیف کلی (<t t-out="d['currency_label']"/>)
+                            </td>
+                            <td style="padding: 5px; border: 1px solid #999; text-align: center; font-weight: bold; color: #991b1b;">
+                                <t t-out="'{:,}'.format(d['total_discount'])"/>
+                            </td>
+                        </tr>
+                        <tr style="background: #d4d4d4; font-weight: bold; font-size: 12px;">
+                            <td t-att-colspan="d['col_count'] - 1" style="padding: 7px; border: 1px solid #999; text-align: left;">
+                                <t t-out="cfg['label_payable']"/> (<t t-out="d['currency_label']"/>)
+                            </td>
+                            <td t-attf-style="padding: 7px; border: 1px solid #999; text-align: center; color: {{ cfg['primary_color'] }};">
+                                <t t-out="'{:,}'.format(d['amount_total'])"/>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+
+                <t t-call="Persian_Invoice.persian_bottom_blocks"/>
+            </div>
+        </template>
+
+        <!-- ================================================================ -->
+        <!-- TEMPLATE 2: MODERN (مدرن و شرکتی)                                -->
+        <!-- ================================================================ -->
+        <template id="tpl_modern">
+            <div t-attf-class="page persian-page persian-tpl-modern {{ 'persian-portrait' if cfg.get('paper_orientation') == 'Portrait' else '' }}" dir="RTL"
+                 t-attf-style="font-family: {{ cfg['font_css'] }}; font-size: {{ cfg['font_size'] }}px; color: #1e293b;">
+
+                <!-- Top Accent Bar + Table-Based Clean Header -->
+                <div t-attf-style="height: 5px; background: {{ cfg['primary_color'] }}; border-radius: 3px; margin-bottom: 10px;"/>
+                <table t-if="cfg.get('show_header')" style="width: 100%; border: none; border-collapse: collapse; margin-bottom: 12px;">
+                    <tr>
+                        <td style="width: 16%; border: none; vertical-align: middle; text-align: center; padding: 4px;">
+                            <img t-if="cfg.get('show_logo') and d['company'].logo" t-att-src="image_data_uri(d['company'].logo)" style="max-height: 55px;"/>
+                        </td>
+                        <td style="width: 56%; border: none; vertical-align: middle; text-align: right; padding: 4px 8px;">
+                            <h2 t-attf-style="margin: 0; font-size: 19px; color: {{ cfg['primary_color'] }}; font-weight: bold;"><t t-out="d['doc_title']"/></h2>
+                            <div style="color: #64748b; font-size: 11px; margin-top: 2px;"><span t-att-dir="d['dir'](d['company'].name)" style="display: inline-block; unicode-bidi: embed;" t-out="d['company'].name"/></div>
+                        </td>
+                        <td style="width: 28%; border: none; vertical-align: middle; padding: 0;">
+                            <div t-attf-style="background: #f1f5f9; padding: 8px 12px; border-radius: 6px; border-right: 4px solid {{ cfg['primary_color'] }}; font-size: 10.5px; line-height: 1.8;">
+                                <div><strong><t t-out="cfg['label_doc_number']"/>: </strong><span t-att-dir="d['dir'](d['doc_number'])" style="display: inline-block; unicode-bidi: embed;" t-out="d['doc_number']"/></div>
+                                <div><strong><t t-out="cfg['label_doc_date']"/>: </strong><t t-out="d['date_str']"/></div>
+                                <div t-if="d['due_date_str']" style="color: #64748b;">اعتبار/سررسید: <t t-out="d['due_date_str']"/></div>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- Side-by-Side Rounded Cards (Table-Based) -->
+                <table t-if="cfg.get('show_seller_info') or cfg.get('show_buyer_info')" style="width: 100%; border: none; border-collapse: separate; border-spacing: 8px 0; margin-bottom: 12px;">
+                    <tr>
+                        <td t-if="cfg.get('show_seller_info') and not cfg.get('is_informal')"
+                            style="width: 50%; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; vertical-align: top; line-height: 1.8;">
+                            <div t-attf-style="font-weight: bold; color: {{ cfg['primary_color'] }}; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; margin-bottom: 6px;">
+                                <t t-out="cfg['label_seller']"/>
+                            </div>
+                            <div><strong>نام: </strong><span t-att-dir="d['dir'](d['seller']['name'])" style="display: inline-block; unicode-bidi: embed;" t-out="d['seller']['name']"/></div>
+                            <div t-if="cfg.get('show_seller_tax_info')">
+                                <span t-if="d['seller']['national_code']"><strong>شناسه ملی: </strong><t t-out="d['seller']['national_code']"/> | </span>
+                                <span t-if="d['seller']['economic_code']"><strong>کد اقتصادی: </strong><t t-out="d['seller']['economic_code']"/></span>
+                                <span t-if="d['seller']['registration_no']"> | <strong>ثبت: </strong><t t-out="d['seller']['registration_no']"/></span>
+                            </div>
+                            <div>
+                                <span t-if="d['seller']['phone']"><strong>تلفن: </strong><span t-att-dir="d['dir'](d['seller']['phone'])" style="display: inline-block; unicode-bidi: embed;" t-out="d['seller']['phone']"/> | </span>
+                                <span t-if="d['seller']['postal_code']"><strong>کد پستی: </strong><t t-out="d['seller']['postal_code']"/></span>
+                            </div>
+                            <div t-if="d['seller']['street'] or d['seller']['city']" style="color: #475569; font-size: 10px; margin-top: 2px;">
+                                <strong>نشانی: </strong><span t-att-dir="d['dir'](d['seller']['street'])" style="display: inline-block; unicode-bidi: embed;" t-out="d['seller']['street']"/> <t t-out="d['seller']['city']"/>
+                            </div>
+                        </td>
+                        <td t-if="cfg.get('show_buyer_info')"
+                            style="width: 50%; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; vertical-align: top; line-height: 1.8;">
+                            <div t-attf-style="font-weight: bold; color: {{ cfg['secondary_color'] }}; border-bottom: 1px solid #cbd5e1; padding-bottom: 4px; margin-bottom: 6px;">
+                                <t t-out="cfg['label_buyer']"/>
+                            </div>
+                            <div><strong>نام: </strong><span t-att-dir="d['dir'](d['buyer']['name'])" style="display: inline-block; unicode-bidi: embed;" t-out="d['buyer']['name']"/></div>
+                            <div t-if="cfg.get('show_buyer_tax_info')">
+                                <span t-if="d['buyer']['national_code']"><strong>شناسه/کد ملی: </strong><t t-out="d['buyer']['national_code']"/> | </span>
+                                <span t-if="d['buyer']['economic_code']"><strong>کد اقتصادی: </strong><t t-out="d['buyer']['economic_code']"/></span>
+                                <span t-if="d['buyer']['registration_no']"> | <strong>ثبت: </strong><t t-out="d['buyer']['registration_no']"/></span>
+                            </div>
+                            <div>
+                                <span t-if="d['buyer']['phone']"><strong>تلفن: </strong><span t-att-dir="d['dir'](d['buyer']['phone'])" style="display: inline-block; unicode-bidi: embed;" t-out="d['buyer']['phone']"/> | </span>
+                                <span t-if="d['buyer']['postal_code']"><strong>کد پستی: </strong><t t-out="d['buyer']['postal_code']"/></span>
+                            </div>
+                            <div t-if="d['buyer']['street'] or d['buyer']['city']" style="color: #475569; font-size: 10px; margin-top: 2px;">
+                                <strong>نشانی: </strong><span t-att-dir="d['dir'](d['buyer']['street'])" style="display: inline-block; unicode-bidi: embed;" t-out="d['buyer']['street']"/> <t t-out="d['buyer']['city']"/>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- Horizontal-Rule Modern Table -->
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead style="display: table-header-group;">
+                        <t t-call="Persian_Invoice.persian_table_header">
+                            <t t-set="hdr_bg" t-value="cfg['primary_color']"/>
+                            <t t-set="hdr_fg" t-value="'#ffffff'"/>
+                            <t t-set="cell_border" t-value="'none'"/>
+                        </t>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="d['lines']" t-as="line">
+                            <t t-call="Persian_Invoice.persian_table_row">
+                                <t t-set="row_bg" t-value="'#f8fafc' if line_index % 2 == 0 else '#ffffff'"/>
+                                <t t-set="cell_border" t-value="'none; border-bottom: 1px solid #e2e8f0'"/>
+                            </t>
+                        </t>
+                    </tbody>
+                </table>
+
+                <!-- Modern Summary Table -->
+                <table style="width: 100%; border: none; border-collapse: collapse; margin-top: 10px; page-break-inside: avoid;">
+                    <tr>
+                        <td style="border: none;"/>
+                        <td style="width: 310px; border: 1px solid #cbd5e1; background: #f1f5f9; border-radius: 6px; padding: 8px 12px;">
+                            <table style="width: 100%; border: none; border-collapse: collapse; font-size: 10.5px;">
+                                <tr>
+                                    <td style="border: none; padding: 2px 0; text-align: right;">جمع ناخالص:</td>
+                                    <td style="border: none; padding: 2px 0; text-align: left; font-weight: bold;"><t t-out="'{:,}'.format(d['subtotal_gross'])"/> <t t-out="d['currency_label']"/></td>
+                                </tr>
+                                <tr t-if="d['subtotal_discount'] or d['total_discount']" style="color: #991b1b;">
+                                    <td style="border: none; padding: 2px 0; text-align: right;">تخفیف کل:</td>
+                                    <td style="border: none; padding: 2px 0; text-align: left; font-weight: bold;"><t t-out="'{:,}'.format(d['subtotal_discount'] + d['total_discount'])"/> <t t-out="d['currency_label']"/></td>
+                                </tr>
+                                <tr t-if="d['total_taxes']">
+                                    <td style="border: none; padding: 2px 0; text-align: right;">مالیات و عوارض:</td>
+                                    <td style="border: none; padding: 2px 0; text-align: left; font-weight: bold;"><t t-out="'{:,}'.format(d['total_taxes'])"/> <t t-out="d['currency_label']"/></td>
+                                </tr>
+                                <tr t-attf-style="color: {{ cfg['primary_color'] }}; font-size: 12.5px; font-weight: bold;">
+                                    <td t-attf-style="border: none; border-top: 2px solid {{ cfg['primary_color'] }}; padding-top: 5px; text-align: right;"><t t-out="cfg['label_payable']"/>:</td>
+                                    <td t-attf-style="border: none; border-top: 2px solid {{ cfg['primary_color'] }}; padding-top: 5px; text-align: left;"><t t-out="'{:,}'.format(d['amount_total'])"/> <t t-out="d['currency_label']"/></td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+
+                <t t-call="Persian_Invoice.persian_bottom_blocks"/>
+            </div>
+        </template>
+
+        <!-- ================================================================ -->
+        <!-- TEMPLATE 3: MINIMAL (ساده و خلوت)                                -->
+        <!-- ================================================================ -->
+        <template id="tpl_minimal">
+            <div t-attf-class="page persian-page persian-tpl-minimal {{ 'persian-portrait' if cfg.get('paper_orientation') == 'Portrait' else '' }}" dir="RTL"
+                 t-attf-style="font-family: {{ cfg['font_css'] }}; font-size: {{ cfg['font_size'] }}px; color: #334155;">
+
+                <table t-if="cfg.get('show_header')" style="width: 100%; border: none; border-bottom: 1px solid #cbd5e1; border-collapse: collapse; margin-bottom: 12px;">
+                    <tr>
+                        <td style="border: none; padding: 0 0 8px 0; text-align: right; vertical-align: bottom;">
+                            <h2 style="margin: 0; font-size: 18px; color: #0f172a;"><t t-out="d['doc_title']"/></h2>
+                            <div style="color: #64748b; font-size: 10.5px;"><span t-att-dir="d['dir'](d['company'].name)" style="display: inline-block; unicode-bidi: embed;" t-out="d['company'].name"/></div>
+                        </td>
+                        <td style="border: none; padding: 0 0 8px 0; text-align: left; vertical-align: bottom; font-size: 10.5px; color: #475569;">
+                            <span><t t-out="cfg['label_doc_number']"/>: <strong style="color: #0f172a;"><span t-att-dir="d['dir'](d['doc_number'])" style="display: inline-block; unicode-bidi: embed;" t-out="d['doc_number']"/></strong></span>
+                            <span style="margin-right: 14px;"><t t-out="cfg['label_doc_date']"/>: <strong style="color: #0f172a;"><t t-out="d['date_str']"/></strong></span>
+                        </td>
+                    </tr>
+                </table>
+
+                <div t-if="cfg.get('show_buyer_info')" style="margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px dashed #cbd5e1;">
+                    <strong><t t-out="cfg['label_buyer']"/>: </strong><span t-att-dir="d['dir'](d['buyer']['name'])" style="display: inline-block; unicode-bidi: embed;" t-out="d['buyer']['name']"/>
+                    <span t-if="d['buyer']['phone']"> | تلفن: <span t-att-dir="d['dir'](d['buyer']['phone'])" style="display: inline-block; unicode-bidi: embed;" t-out="d['buyer']['phone']"/></span>
+                    <span t-if="cfg.get('show_buyer_tax_info') and d['buyer']['national_code']"> | شناسه/کد ملی: <t t-out="d['buyer']['national_code']"/></span>
+                    <span t-if="d['buyer']['street']"> | نشانی: <span t-att-dir="d['dir'](d['buyer']['street'])" style="display: inline-block; unicode-bidi: embed;" t-out="d['buyer']['street']"/></span>
+                </div>
+
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead style="display: table-header-group;">
+                        <t t-call="Persian_Invoice.persian_table_header">
+                            <t t-set="hdr_bg" t-value="'#ffffff'"/>
+                            <t t-set="hdr_fg" t-value="'#0f172a'"/>
+                            <t t-set="cell_border" t-value="'none; border-bottom: 2px solid #94a3b8'"/>
+                        </t>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="d['lines']" t-as="line">
+                            <t t-call="Persian_Invoice.persian_table_row">
+                                <t t-set="row_bg" t-value="'#ffffff'"/>
+                                <t t-set="cell_border" t-value="'none; border-bottom: 1px solid #e2e8f0'"/>
+                            </t>
+                        </t>
+                    </tbody>
+                    <tfoot style="display: table-row-group;">
+                        <tr>
+                            <td t-att-colspan="d['col_count'] - 1" style="padding: 8px 4px; border-top: 2px solid #0f172a; text-align: left; font-weight: bold;">
+                                <t t-out="cfg['label_payable']"/> (<t t-out="d['currency_label']"/>)
+                            </td>
+                            <td style="padding: 8px 4px; border-top: 2px solid #0f172a; text-align: center; font-weight: bold; font-size: 13px;">
+                                <t t-out="'{:,}'.format(d['amount_total'])"/>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+
+                <t t-call="Persian_Invoice.persian_bottom_blocks"/>
+            </div>
+        </template>
+
+        <!-- ================================================================ -->
+        <!-- TEMPLATE 4: RETAIL (فروشگاهی و خرده‌فروشی)                        -->
+        <!-- ================================================================ -->
+        <template id="tpl_retail">
+            <div t-attf-class="page persian-page persian-tpl-retail {{ 'persian-portrait' if cfg.get('paper_orientation') == 'Portrait' else '' }}" dir="RTL"
+                 t-attf-style="font-family: {{ cfg['font_css'] }}; font-size: {{ cfg['font_size'] }}px; color: #1e293b;">
+
+                <table t-if="cfg.get('show_header')" t-attf-style="width: 100%; border: none; border-collapse: collapse; background: {{ cfg['primary_color'] }}; color: #fff; border-radius: 6px; margin-bottom: 10px;">
+                    <tr>
+                        <td style="width: 14%; border: none; padding: 8px; text-align: center; vertical-align: middle;">
+                            <img t-if="cfg.get('show_logo') and d['company'].logo" t-att-src="image_data_uri(d['company'].logo)" style="max-height: 45px; background: #fff; padding: 2px; border-radius: 4px;"/>
+                        </td>
+                        <td style="width: 58%; border: none; padding: 8px; text-align: right; vertical-align: middle;">
+                            <h2 style="margin: 0; font-size: 17px; color: #fff;"><span t-att-dir="d['dir'](d['company'].name)" style="display: inline-block; unicode-bidi: embed;" t-out="d['company'].name"/></h2>
+                            <div style="font-size: 10.5px; opacity: 0.9;"><t t-out="d['doc_title']"/></div>
+                        </td>
+                        <td style="width: 28%; border: none; padding: 8px 12px; text-align: left; vertical-align: middle; font-size: 10.5px;">
+                            <div><strong><t t-out="cfg['label_doc_number']"/>: </strong><span t-att-dir="d['dir'](d['doc_number'])" style="display: inline-block; unicode-bidi: embed;" t-out="d['doc_number']"/></div>
+                            <div><strong><t t-out="cfg['label_doc_date']"/>: </strong><t t-out="d['date_str']"/></div>
+                        </td>
+                    </tr>
+                </table>
+
+                <table t-if="cfg.get('show_buyer_info')" style="width: 100%; border: none; border-collapse: collapse; background: #f1f5f9; border-radius: 6px; margin-bottom: 10px;">
+                    <tr>
+                        <td style="border: none; padding: 7px 12px; text-align: right;">
+                            <strong>مشتری: </strong><span t-att-dir="d['dir'](d['buyer']['name'])" style="display: inline-block; unicode-bidi: embed;" t-out="d['buyer']['name']"/>
+                        </td>
+                        <td t-if="d['buyer']['phone']" style="border: none; padding: 7px 12px; text-align: center;">
+                            <strong>تلفن: </strong><span t-att-dir="d['dir'](d['buyer']['phone'])" style="display: inline-block; unicode-bidi: embed;" t-out="d['buyer']['phone']"/>
+                        </td>
+                        <td t-if="d['buyer']['street']" style="border: none; padding: 7px 12px; text-align: left;">
+                            <strong>آدرس: </strong><span t-att-dir="d['dir'](d['buyer']['street'])" style="display: inline-block; unicode-bidi: embed;" t-out="d['buyer']['street']"/>
+                        </td>
+                    </tr>
+                </table>
+
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead style="display: table-header-group;">
+                        <t t-call="Persian_Invoice.persian_table_header">
+                            <t t-set="hdr_bg" t-value="'#e2e8f0'"/>
+                            <t t-set="hdr_fg" t-value="'#0f172a'"/>
+                            <t t-set="cell_border" t-value="'1px solid #cbd5e1'"/>
+                        </t>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="d['lines']" t-as="line">
+                            <t t-call="Persian_Invoice.persian_table_row">
+                                <t t-set="row_bg" t-value="'#f8fafc' if line_index % 2 == 0 else '#ffffff'"/>
+                                <t t-set="cell_border" t-value="'1px solid #e2e8f0'"/>
+                            </t>
+                        </t>
+                    </tbody>
+                </table>
+
+                <table t-attf-style="width: 100%; border: none; border-collapse: collapse; margin-top: 10px; background: {{ cfg['secondary_color'] }}; color: #fff; border-radius: 6px;">
+                    <tr>
+                        <td style="border: none; padding: 9px 14px; text-align: right; font-size: 13px; font-weight: bold;"><t t-out="cfg['label_payable']"/>:</td>
+                        <td style="border: none; padding: 9px 14px; text-align: left; font-size: 15px; font-weight: bold;"><t t-out="'{:,}'.format(d['amount_total'])"/> <t t-out="d['currency_label']"/></td>
+                    </tr>
+                </table>
+
+                <t t-call="Persian_Invoice.persian_bottom_blocks"/>
+            </div>
+        </template>
+
+        <!-- ================================================================ -->
+        <!-- TEMPLATE 5: SERVICE & CONTRACTING (خدماتی و پیمانکاری)           -->
+        <!-- ================================================================ -->
+        <template id="tpl_service">
+            <div t-attf-class="page persian-page persian-tpl-service {{ 'persian-portrait' if cfg.get('paper_orientation') == 'Portrait' else '' }}" dir="RTL"
+                 t-attf-style="font-family: {{ cfg['font_css'] }}; font-size: {{ cfg['font_size'] }}px; color: #1e293b;">
+
+                <!-- Clean Table-Based Header (wkhtmltopdf-safe) -->
+                <table t-if="cfg.get('show_header')" t-attf-style="width: 100%; border-collapse: collapse; margin-bottom: 12px; border: 2px solid {{ cfg['primary_color'] }};">
+                    <tr>
+                        <td style="width: 18%; text-align: center; vertical-align: middle; padding: 8px; border: none;">
+                            <img t-if="cfg.get('show_logo') and d['company'].logo" t-att-src="image_data_uri(d['company'].logo)" style="max-height: 58px;"/>
+                        </td>
+                        <td style="width: 54%; text-align: center; vertical-align: middle; padding: 8px; border: none;">
+                            <h2 t-attf-style="margin: 0; font-size: 19px; font-weight: bold; color: {{ cfg['primary_color'] }};">
+                                <t t-out="d['doc_title']"/>
+                            </h2>
+                            <div style="font-size: 11.5px; color: #475569; margin-top: 4px;">
+                                <span t-att-dir="d['dir'](d['company'].name)" style="display: inline-block; unicode-bidi: embed;" t-out="d['company'].name"/>
+                            </div>
+                        </td>
+                        <td style="width: 28%; vertical-align: middle; padding: 8px 12px; border: none; background: #f8fafc;">
+                            <div style="font-size: 11px; line-height: 1.8;">
+                                <div><strong t-attf-style="color: {{ cfg['primary_color'] }};"><t t-out="cfg['label_doc_number']"/>: </strong><span t-att-dir="d['dir'](d['doc_number'])" style="display: inline-block; unicode-bidi: embed;" t-out="d['doc_number']"/></div>
+                                <div><strong t-attf-style="color: {{ cfg['primary_color'] }};"><t t-out="cfg['label_doc_date']"/>: </strong><t t-out="d['date_str']"/></div>
+                                <div t-if="d['due_date_str']"><strong t-attf-style="color: {{ cfg['primary_color'] }};">تاریخ اعتبار/سررسید: </strong><t t-out="d['due_date_str']"/></div>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- Contractor (مجری) & Employer (کارفرما) Cards -->
+                <table t-if="cfg.get('show_seller_info') or cfg.get('show_buyer_info')" style="width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 11px;">
+                    <tr>
+                        <th t-if="cfg.get('show_seller_info') and not cfg.get('is_informal')"
+                            t-attf-style="width: 50%; background: {{ cfg['primary_color'] }}; color: #ffffff; padding: 6px 10px; border: 1px solid #94a3b8; text-align: right; font-size: 12px;">
+                            مشخصات <t t-out="cfg['label_seller']"/>
+                        </th>
+                        <th t-if="cfg.get('show_buyer_info')"
+                            t-attf-style="width: 50%; background: {{ cfg['secondary_color'] }}; color: #ffffff; padding: 6px 10px; border: 1px solid #94a3b8; text-align: right; font-size: 12px;">
+                            مشخصات <t t-out="cfg['label_buyer']"/>
+                        </th>
+                    </tr>
+                    <tr>
+                        <td t-if="cfg.get('show_seller_info') and not cfg.get('is_informal')"
+                            style="width: 50%; border: 1px solid #94a3b8; padding: 8px 10px; vertical-align: top; background: #f8fafc; line-height: 1.85;">
+                            <div><strong>نام: </strong><span t-att-dir="d['dir'](d['seller']['name'])" style="display: inline-block; unicode-bidi: embed;" t-out="d['seller']['name']"/></div>
+                            <div t-if="cfg.get('show_seller_tax_info')">
+                                <span t-if="d['seller']['national_code']"><strong>شناسه ملی: </strong><t t-out="d['seller']['national_code']"/></span>
+                                <span t-if="d['seller']['national_code'] and d['seller']['economic_code']"> | </span>
+                                <span t-if="d['seller']['economic_code']"><strong>کد اقتصادی: </strong><t t-out="d['seller']['economic_code']"/></span>
+                                <span t-if="d['seller']['registration_no']"> | <strong>شماره ثبت: </strong><t t-out="d['seller']['registration_no']"/></span>
+                            </div>
+                            <div>
+                                <span t-if="d['seller']['phone']"><strong>تلفن: </strong><span dir="ltr" style="display: inline-block; unicode-bidi: embed;" t-out="d['seller']['phone']"/></span>
+                                <span t-if="d['seller']['phone'] and d['seller']['postal_code']"> | </span>
+                                <span t-if="d['seller']['postal_code']"><strong>کد پستی: </strong><t t-out="d['seller']['postal_code']"/></span>
+                            </div>
+                            <div t-if="d['seller']['street'] or d['seller']['city']" style="color: #475569; font-size: 10.5px;">
+                                <strong>نشانی: </strong>
+                                <span t-att-dir="d['dir'](d['seller']['street'])" style="display: inline-block; unicode-bidi: embed;" t-out="d['seller']['street']"/>
+                                <span t-if="d['seller']['city']"> - <t t-out="d['seller']['city']"/></span>
+                            </div>
+                        </td>
+                        <td t-if="cfg.get('show_buyer_info')"
+                            style="width: 50%; border: 1px solid #94a3b8; padding: 8px 10px; vertical-align: top; background: #f8fafc; line-height: 1.85;">
+                            <div><strong>نام: </strong><span t-att-dir="d['dir'](d['buyer']['name'])" style="display: inline-block; unicode-bidi: embed;" t-out="d['buyer']['name']"/></div>
+                            <div t-if="cfg.get('show_buyer_tax_info')">
+                                <span t-if="d['buyer']['national_code']"><strong>شناسه/کد ملی: </strong><t t-out="d['buyer']['national_code']"/></span>
+                                <span t-if="d['buyer']['national_code'] and d['buyer']['economic_code']"> | </span>
+                                <span t-if="d['buyer']['economic_code']"><strong>کد اقتصادی: </strong><t t-out="d['buyer']['economic_code']"/></span>
+                                <span t-if="d['buyer']['registration_no']"> | <strong>شماره ثبت: </strong><t t-out="d['buyer']['registration_no']"/></span>
+                            </div>
+                            <div>
+                                <span t-if="d['buyer']['phone']"><strong>تلفن: </strong><span dir="ltr" style="display: inline-block; unicode-bidi: embed;" t-out="d['buyer']['phone']"/></span>
+                                <span t-if="d['buyer']['phone'] and d['buyer']['postal_code']"> | </span>
+                                <span t-if="d['buyer']['postal_code']"><strong>کد پستی: </strong><t t-out="d['buyer']['postal_code']"/></span>
+                            </div>
+                            <div t-if="d['buyer']['street'] or d['buyer']['city']" style="color: #475569; font-size: 10.5px;">
+                                <strong>نشانی: </strong>
+                                <span t-att-dir="d['dir'](d['buyer']['street'])" style="display: inline-block; unicode-bidi: embed;" t-out="d['buyer']['street']"/>
+                                <span t-if="d['buyer']['city']"> - <t t-out="d['buyer']['city']"/></span>
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <!-- Services Table -->
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead style="display: table-header-group;">
+                        <t t-call="Persian_Invoice.persian_table_header">
+                            <t t-set="hdr_bg" t-value="'#334155'"/>
+                            <t t-set="hdr_fg" t-value="'#ffffff'"/>
+                            <t t-set="cell_border" t-value="'1px solid #64748b'"/>
+                        </t>
+                    </thead>
+                    <tbody>
+                        <t t-foreach="d['lines']" t-as="line">
+                            <t t-call="Persian_Invoice.persian_table_row">
+                                <t t-set="row_bg" t-value="'#f8fafc' if line_index % 2 == 0 else '#ffffff'"/>
+                                <t t-set="cell_border" t-value="'1px solid #94a3b8'"/>
+                            </t>
+                        </t>
+                    </tbody>
+                    <tfoot style="display: table-row-group;">
+                        <tr t-if="d['total_taxes'] or d['subtotal_discount']" style="background: #f1f5f9;">
+                            <td t-att-colspan="d['col_count'] - 1" style="padding: 5px 8px; border: 1px solid #64748b; text-align: left;">
+                                جمع کل بدون مالیات (<t t-out="d['currency_label']"/>)
+                            </td>
+                            <td style="padding: 5px 8px; border: 1px solid #64748b; text-align: center;">
+                                <t t-out="'{:,}'.format(d['amount_discounted'])"/>
+                            </td>
+                        </tr>
+                        <tr t-if="d['total_taxes']" style="background: #f1f5f9;">
+                            <td t-att-colspan="d['col_count'] - 1" style="padding: 5px 8px; border: 1px solid #64748b; text-align: left;">
+                                جمع مالیات و عوارض (<t t-out="d['currency_label']"/>)
+                            </td>
+                            <td style="padding: 5px 8px; border: 1px solid #64748b; text-align: center;">
+                                <t t-out="'{:,}'.format(d['total_taxes'])"/>
+                            </td>
+                        </tr>
+                        <tr style="background: #e2e8f0; font-weight: bold;">
+                            <td t-att-colspan="d['col_count'] - 1" style="padding: 7px 8px; border: 1px solid #64748b; text-align: left;">
+                                <t t-out="cfg['label_payable']"/> (<t t-out="d['currency_label']"/>)
+                            </td>
+                            <td t-attf-style="padding: 7px 8px; border: 1px solid #64748b; text-align: center; font-size: 13px; color: {{ cfg['primary_color'] }};">
+                                <t t-out="'{:,}'.format(d['amount_total'])"/>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+
+                <t t-call="Persian_Invoice.persian_bottom_blocks"/>
+            </div>
+        </template>
+
+        <!-- ================================================================ -->
+        <!-- UNIFIED DISPATCHER                                               -->
+        <!-- ================================================================ -->
+        <template id="report_persian_document">
+            <t t-set="cfg" t-value="d['cfg']"/>
+            <t t-call="web.basic_layout">
+                <t t-if="cfg['template'] == 'modern'">
+                    <t t-call="Persian_Invoice.tpl_modern"/>
+                </t>
+                <t t-elif="cfg['template'] == 'minimal'">
+                    <t t-call="Persian_Invoice.tpl_minimal"/>
+                </t>
+                <t t-elif="cfg['template'] == 'retail'">
+                    <t t-call="Persian_Invoice.tpl_retail"/>
+                </t>
+                <t t-elif="cfg['template'] == 'service'">
+                    <t t-call="Persian_Invoice.tpl_service"/>
+                </t>
+                <t t-else="">
+                    <t t-call="Persian_Invoice.tpl_classic"/>
+                </t>
+            </t>
+        </template>
+    </data>
+</odoo>

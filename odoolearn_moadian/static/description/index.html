@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>ماژول جامع سامانه مودیان مالیاتی اودو ۲۰ | OdooLearn Iran Moadian</title>
+</head>
+<body style="font-family: 'Vazirmatn', Tahoma, sans-serif; direction: rtl; text-align: right; color: #2D3142; background: #f8fafc; margin: 0; padding: 20px;">
+    <div style="max-width: 960px; margin: 0 auto; background: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(113,75,103,0.12); border: 1px solid #e2e8f0;">
+        <!-- Header Banner -->
+        <div style="background: linear-gradient(135deg, #714B67 0%, #462840 65%, #2D3142 100%); padding: 36px 32px; color: #ffffff; border-bottom: 5px solid #FFB300;">
+            <span style="background: rgba(255,179,0,0.22); border: 1px solid #FFB300; color: #FFB300; padding: 4px 16px; border-radius: 20px; font-size: 13px; font-weight: bold;">
+                ⭐ نسخه تجاری و عمومی Odoo 20 (Community &amp; Enterprise)
+            </span>
+            <h1 style="margin: 16px 0 10px 0; font-size: 26px; font-weight: 900; color: #ffffff;">
+                ماژول جامع سامانه مودیان مالیاتی ایران (OdooLearn Iran Moadian)
+            </h1>
+            <p style="margin: 0; font-size: 15px; line-height: 1.9; color: #e2e8f0;">
+                اتصال مستقیم، امن و بدون واسطه Odoo 20 به سامانه مودیان سازمان امور مالیاتی کشور (API v2) با امضای دیجیتال JWS، رمزنگاری JWE، تولید شماره منحصر به فرد مالیاتی ۲۲ کاراکتری (Verhoeff) و پشتیبانی کامل از محیط‌های چندشرکتی.
+            </p>
+        </div>
+
+        <div style="padding: 28px 32px;">
+            <div style="text-align: center; margin-bottom: 28px;">
+                <img src="banner.png" alt="OdooLearn Iran Moadian Banner" style="max-width: 100%; border-radius: 12px; border: 1px solid #e2e8f0;"/>
+            </div>
+
+            <h2 style="color: #714B67; font-size: 20px; border-bottom: 2px solid #f1e5ec; padding-bottom: 8px; margin-bottom: 16px;">
+                ✨ امکانات کلیدی ماژول
+            </h2>
+            <ul style="line-height: 2.1; font-size: 14.5px; color: #334155;">
+                <li><strong>پشتیبانی کامل از API v2 سامانه مودیان:</strong> امضای دیجیتال RS256 (JWS) و رمزنگاری RSA-OAEP-256 + A256GCM (JWE).</li>
+                <li><strong>تولید و اعتبارسنجی شماره مالیاتی ۲۲ کاراکتری:</strong> محاسبه خودکار رقم کنترلی Verhoeff به همراه شمارنده سریال اتمی (`inno`).</li>
+                <li><strong>پشتیبانی از ۳ محیط ارتباطی:</strong> محیط عملیاتی (Production)، آزمایشی (Sandbox) و شبیه‌ساز تست آفلاین (Mock Mode).</li>
+                <li><strong>پشتیبانی از تمام انواع و موضوعات صورتحساب:</strong> نوع ۱ (B2B)، نوع ۲ (B2C)، نوع ۳ (کارتخوان)، اصلی، اصلاحی، ابطالی و برگشت از فروش.</li>
+                <li><strong>ارسال و استعلام تکی و گروهی + Cron Job:</strong> استعلام خودکار وضعیت فاکتورهای ارسال‌شده هر ۱۵ دقیقه.</li>
+                <li><strong>پیش‌نمایش JSON و لاگ کامل:</strong> مشاهده دقیق بسته JSON قبل از ارسال و نگهداری تاریخچه کامل درخواست‌ها و پاسخ‌ها.</li>
+                <li><strong>درج در چاپ رسمی فاکتور (PDF):</strong> نمایش خودکار شماره منحصر به فرد مالیاتی ۲۲ کاراکتری و وضعیت تایید در نسخه چاپی فاکتور.</li>
+            </ul>
+
+            <h2 style="color: #714B67; font-size: 20px; border-bottom: 2px solid #f1e5ec; padding-bottom: 8px; margin-top: 28px; margin-bottom: 16px;">
+                🛠️ راهنمای سریع راه‌اندازی و تست
+            </h2>
+            <ol style="line-height: 2.1; font-size: 14.5px; color: #334155;">
+                <li>وارد منوی <strong>سامانه مودیان &gt; پیکربندی و تنظیمات &gt; تنظیمات سامانه مودیان</strong> شوید.</li>
+                <li>گزینه <strong>فعال‌سازی سامانه مودیان</strong> را روشن کرده، محیط را روی <strong>شبیه‌ساز آفلاین</strong> یا <strong>Sandbox</strong> یا <strong>Production</strong> قرار دهید.</li>
+                <li>شناسه یکتای ۶ کاراکتری حافظه مالیاتی و کد اقتصادی/ملی شرکت را وارد کنید (در حالت تست می‌توانید با دکمه <em>تولید کلیدهای آزمایشی</em> یک جفت‌کلید RSA بسازید).</li>
+                <li>برای مشتریان در تب <strong>سامانه مودیان</strong> کد/شناسه ملی و کد اقتصادی، و برای محصولات شناسه ۱۳ رقمی کالا/خدمت (SSTID) را وارد نمایید.</li>
+                <li>در فاکتور فروش تاییدشده، از دکمه‌های <strong>پیش‌نمایش JSON</strong>، <strong>ارسال به سامانه مودیان</strong>، <strong>استعلام</strong> و <strong>ابطال</strong> استفاده کنید.</li>
+            </ol>
+
+            <div style="margin-top: 28px; background: #FAF5FF; border: 1px solid #E9D5FF; border-right: 5px solid #FFB300; border-radius: 10px; padding: 16px 20px; font-size: 14px;">
+                <strong>توسعه‌دهنده و پشتیبانی:</strong> مهندس سینا محمدی — وب‌سایت مرجع <a href="https://odoolearn.ir" style="color: #714B67; font-weight: bold;">OdooLearn.ir</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

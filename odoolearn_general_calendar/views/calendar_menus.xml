@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Client Action for About & Guide Page -->
+        <record id="action_persian_calendar_about" model="ir.actions.client">
+            <field name="name">معرفی و پشتیبانی تقویم شمسی</field>
+            <field name="tag">odoolearn_calendar_about_action</field>
+            <field name="target">current</field>
+        </record>
+
+        <!-- Settings Action specifically targeting odoolearn_general_calendar -->
+        <record id="action_persian_calendar_config" model="ir.actions.act_window">
+            <field name="name">تنظیمات تقویم شمسی</field>
+            <field name="res_model">res.config.settings</field>
+            <field name="view_mode">form</field>
+            <field name="target">current</field>
+            <field name="context">{'module': 'odoolearn_general_calendar'}</field>
+        </record>
+
+        <!-- Main Persian Calendar Root Launcher Menu -->
+        <menuitem id="menu_persian_calendar_root"
+                  name="تقویم شمسی"
+                  sequence="3"
+                  web_icon="odoolearn_general_calendar,static/description/icon.png"
+                  action="calendar.action_calendar_event"/>
+
+        <!-- Submenus -->
+        <menuitem id="menu_persian_calendar_events"
+                  name="گاهشمار رویدادها"
+                  parent="menu_persian_calendar_root"
+                  action="calendar.action_calendar_event"
+                  sequence="10"/>
+
+        <menuitem id="menu_persian_calendar_settings"
+                  name="تنظیمات تقویم"
+                  parent="menu_persian_calendar_root"
+                  action="action_persian_calendar_config"
+                  sequence="20"/>
+
+        <menuitem id="menu_persian_calendar_about"
+                  name="معرفی و پشتیبانی ماژول"
+                  parent="menu_persian_calendar_root"
+                  action="action_persian_calendar_about"
+                  sequence="30"/>
+    </data>
+</odoo>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_inherit_persian_invoice" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.persian.invoice</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='identifiers']" position="after">
+                <field name="national_code" placeholder="شناسه ملی ۱۱ رقمی یا کد ملی ۱۰ رقمی"/>
+                <field name="economic_code" placeholder="کد اقتصادی ۱۲ یا ۱۴ رقمی"/>
+                <field name="registration_no" placeholder="شماره ثبت شرکت"/>
+                <field name="persian_profile_id" placeholder="پروفایل چاپ اختصاصی مشتری (اختیاری)"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,23 @@
+id,name,model_id,group_id/id,operation,domain
+access_odoolearn_iran_accounting_log_mgr,odoolearn.iran.accounting.log.mgr,odoolearn.iran.accounting.log,account.group_account_manager,crud,
+access_odoolearn_iran_accounting_log_usr,odoolearn.iran.accounting.log.usr,odoolearn.iran.accounting.log,account.group_account_invoice,cru,
+access_odoolearn_iran_accounting_log_ro,odoolearn.iran.accounting.log.ro,odoolearn.iran.accounting.log,account.group_account_readonly,r,
+access_odoolearn_iran_accounting_wzd_mgr,odoolearn.iran.accounting.setup.wizard.mgr,odoolearn.iran.accounting.setup.wizard,account.group_account_manager,crud,
+access_odoolearn_iran_accounting_wzd_usr,odoolearn.iran.accounting.setup.wizard.usr,odoolearn.iran.accounting.setup.wizard,account.group_account_invoice,crud,
+access_odoolearn_iran_accounting_dash_mgr,odoolearn.iran.accounting.dashboard.mgr,odoolearn.iran.accounting.dashboard,account.group_account_manager,crud,
+access_odoolearn_iran_accounting_dash_usr,odoolearn.iran.accounting.dashboard.usr,odoolearn.iran.accounting.dashboard,account.group_account_invoice,r,
+access_odoolearn_iran_accounting_dash_ro,odoolearn.iran.accounting.dashboard.ro,odoolearn.iran.accounting.dashboard,account.group_account_readonly,r,
+access_odoolearn_iran_accounting_tut_mgr,odoolearn.iran.accounting.tutorial.mgr,odoolearn.iran.accounting.tutorial,account.group_account_manager,crud,
+access_odoolearn_iran_accounting_tut_usr,odoolearn.iran.accounting.tutorial.usr,odoolearn.iran.accounting.tutorial,account.group_account_invoice,r,
+access_odoolearn_iran_accounting_tut_ro,odoolearn.iran.accounting.tutorial.ro,odoolearn.iran.accounting.tutorial,account.group_account_readonly,r,
+access_legacy_iran_accounting_log_mgr,iran.accounting.log.mgr,iran.accounting.log,account.group_account_manager,crud,
+access_legacy_iran_accounting_log_usr,iran.accounting.log.usr,iran.accounting.log,account.group_account_invoice,cru,
+access_legacy_iran_accounting_log_ro,iran.accounting.log.ro,iran.accounting.log,account.group_account_readonly,r,
+access_legacy_iran_accounting_wzd_mgr,iran.accounting.setup.wizard.mgr,iran.accounting.setup.wizard,account.group_account_manager,crud,
+access_legacy_iran_accounting_wzd_usr,iran.accounting.setup.wizard.usr,iran.accounting.setup.wizard,account.group_account_invoice,crud,
+access_legacy_iran_accounting_dash_mgr,iran.accounting.dashboard.mgr,iran.accounting.dashboard,account.group_account_manager,crud,
+access_legacy_iran_accounting_dash_usr,iran.accounting.dashboard.usr,iran.accounting.dashboard,account.group_account_invoice,r,
+access_legacy_iran_accounting_dash_ro,iran.accounting.dashboard.ro,iran.accounting.dashboard,account.group_account_readonly,r,
+odoolearn_iran_accounting_log_comp_rule,OdooLearn Iran Accounting Log Multi-Company,odoolearn.iran.accounting.log,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+odoolearn_iran_accounting_dashboard_comp_rule,OdooLearn Iran Accounting Dashboard Multi-Company,odoolearn.iran.accounting.dashboard,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
+odoolearn_iran_accounting_tut_comp_rule,OdooLearn Iran Accounting Tutorial Multi-Company,odoolearn.iran.accounting.tutorial,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"

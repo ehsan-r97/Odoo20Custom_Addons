@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- تعریف دسته‌بندی دسترسی‌های مدیریت چک -->
+    <record id="module_category_cheque_management" model="ir.module.category">
+        <field name="name">مدیریت چک و اسناد تجاری</field>
+        <field name="description">سطوح دسترسی به سامانه مدیریت چک‌های دریافتی و پرداختی</field>
+        <field name="sequence">15</field>
+    </record>
+
+    <!-- تعریف امتیاز (Privilege) مدیریت چک مطابق استاندارد اودو ۲۰ -->
+    <record id="res_groups_privilege_cheque_management" model="res.groups.privilege">
+        <field name="name">مدیریت چک و اسناد تجاری</field>
+        <field name="sequence">15</field>
+        <field name="category_id" ref="module_category_cheque_management"/>
+    </record>
+
+    <!-- گروه کاربر چک (ثبت و گردش کار) -->
+    <record id="group_cheque_user" model="res.groups">
+        <field name="name">کاربر چک</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_cheque_management"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!-- گروه مدیر چک (دسترسی کامل، ابطال و حذف) -->
+    <record id="group_cheque_manager" model="res.groups">
+        <field name="name">مدیر چک و اسناد تجاری</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="res_groups_privilege_cheque_management"/>
+        <field name="implied_ids" eval="[(4, ref('group_cheque_user')), (4, ref('account.group_account_user'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+</odoo>

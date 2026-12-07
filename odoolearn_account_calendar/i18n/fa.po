@@ -1,0 +1,17 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# * odoolearn_account_calendar
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: fa_IR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: odoolearn_account_calendar
+#: model:account.report.column,name:odoolearn_account_calendar.customer_statement_accounting_date
+#: model:account.report.column,name:odoolearn_account_calendar.followup_report_accounting_date
+#: model:account.report.column,name:odoolearn_account_calendar.partner_ledger_accounting_date
+msgid "Accounting Date"
+msgstr "تاریخ حسابداری"

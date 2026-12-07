@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Batch Send / Inquiry Wizard View -->
+    <record id="view_moadian_batch_wizard_form" model="ir.ui.view">
+        <field name="name">moadian.batch.wizard.form</field>
+        <field name="model">moadian.batch.wizard</field>
+        <field name="arch" type="xml">
+            <form string="عملیات گروهی سامانه مودیان">
+                <group>
+                    <field name="operation" widget="radio"/>
+                    <field name="move_count"/>
+                </group>
+                <field name="move_ids" readonly="1">
+                    <list>
+                        <field name="name"/>
+                        <field name="partner_id"/>
+                        <field name="invoice_date"/>
+                        <field name="amount_total_signed"/>
+                        <field name="moadian_status" widget="badge"/>
+                    </list>
+                </field>
+                <footer>
+                    <button name="action_execute"
+                            type="object"
+                            string="اجرای عملیات گروهی"
+                            class="btn-primary"/>
+                    <button string="انصراف" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_moadian_batch_wizard" model="ir.actions.act_window">
+        <field name="name">ارسال / استعلام گروهی سامانه مودیان</field>
+        <field name="res_model">moadian.batch.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="account.model_account_move"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+    <!-- JSON Preview Wizard View -->
+    <record id="view_moadian_json_preview_wizard_form" model="ir.ui.view">
+        <field name="name">moadian.json.preview.wizard.form</field>
+        <field name="model">moadian.json.preview.wizard</field>
+        <field name="arch" type="xml">
+            <form string="پیش‌نمایش بسته JSON سامانه مودیان">
+                <group>
+                    <field name="move_id"/>
+                    <field name="taxid"/>
+                </group>
+                <group string="ساختار دقیق JSON ارسالی به API v2">
+                    <field name="json_content" nolabel="1" widget="text" style="direction: ltr; text-align: left; font-family: monospace;"/>
+                </group>
+                <footer>
+                    <button name="action_send_now"
+                            type="object"
+                            string="ارسال فوری به سامانه مودیان"
+                            class="btn-primary"
+                            icon="fa-paper-plane"/>
+                    <button string="بستن" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

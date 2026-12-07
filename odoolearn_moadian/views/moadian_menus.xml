@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Action to open Moadian settings -->
+    <record id="action_moadian_settings" model="ir.actions.act_window">
+        <field name="name">تنظیمات سامانه مودیان</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'module': 'account'}</field>
+    </record>
+
+    <!-- Top-Level Application Menu -->
+    <menuitem id="menu_moadian_root"
+              name="سامانه مودیان"
+              web_icon="odoolearn_moadian,static/description/icon.png"
+              sequence="45"
+              groups="account.group_account_invoice"/>
+
+    <!-- Submenu: صورتحساب‌ها -->
+    <menuitem id="menu_moadian_invoices_cat"
+              name="صورتحساب‌های الکترونیکی"
+              parent="menu_moadian_root"
+              sequence="10"/>
+
+    <menuitem id="menu_moadian_invoices"
+              name="لیست صورتحساب‌های سامانه مودیان"
+              parent="menu_moadian_invoices_cat"
+              action="action_moadian_invoices"
+              sequence="10"/>
+
+    <menuitem id="menu_moadian_logs"
+              name="تاریخچه ارسال و استعلام (لاگ‌ها)"
+              parent="menu_moadian_invoices_cat"
+              action="action_moadian_logs"
+              sequence="20"/>
+
+    <!-- Submenu: پیکربندی -->
+    <menuitem id="menu_moadian_config_cat"
+              name="پیکربندی و تنظیمات"
+              parent="menu_moadian_root"
+              sequence="20"
+              groups="account.group_account_manager"/>
+
+    <menuitem id="menu_moadian_settings"
+              name="تنظیمات سامانه مودیان"
+              parent="menu_moadian_config_cat"
+              action="action_moadian_settings"
+              sequence="10"/>
+</odoo>
